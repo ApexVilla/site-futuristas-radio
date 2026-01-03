@@ -39,9 +39,9 @@ const Navbar: React.FC = () => {
             transition={{ delay: 0.2, duration: 0.5 }}
             className="flex items-center"
           >
-            <a href="#" className="flex items-center gap-2">
-              <div className={`p-2 rounded-full ${isScrolled ? 'bg-vinotinto text-white' : 'bg-white text-vinotinto'}`}>
-                <Mic size={24} />
+            <a href="#" className="flex items-center gap-3">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden shadow-md group-hover:shadow-lg transition-all duration-300 transform hover:scale-105 bg-white">
+                <img src="/logo.png" alt="Futuristas de la Radio Logo" className="w-full h-full object-cover" />
               </div>
               <span className={`font-serif font-bold text-xl md:text-2xl tracking-tight ${isScrolled ? 'text-vinotinto-dark' : 'text-white'
                 }`}>
@@ -72,8 +72,8 @@ const Navbar: React.FC = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.8, duration: 0.3 }}
               className={`px-5 py-2 rounded-full font-bold text-sm transition-transform hover:scale-105 ${isScrolled
-                  ? 'bg-vinotinto text-white hover:bg-vinotinto-dark'
-                  : 'bg-white text-vinotinto hover:bg-gray-100'
+                ? 'bg-vinotinto text-white hover:bg-vinotinto-dark'
+                : 'bg-white text-vinotinto hover:bg-gray-100'
                 }`}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

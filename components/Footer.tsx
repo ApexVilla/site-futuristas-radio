@@ -11,9 +11,14 @@ const Footer: React.FC = () => {
           {/* Brand */}
           <div className="space-y-6">
             <Reveal variant="fade-up">
-              <h3 className="font-serif text-2xl font-bold">
-                FUTURISTAS <br /><span className="text-red-brand">DE LA RADIO</span>
-              </h3>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-16 h-16 rounded-full bg-white p-1 shadow-lg">
+                  <img src="/logo.png" alt="Futuristas de la Radio Logo" className="w-full h-full object-contain rounded-full" />
+                </div>
+                <h3 className="font-serif text-xl font-bold leading-tight">
+                  FUTURISTAS <br /><span className="text-red-brand">DE LA RADIO</span>
+                </h3>
+              </div>
               <p className="text-gray-400 text-sm leading-relaxed">
                 21 años formando a los profesionales de la voz con ética, excelencia y pasión. Tu futuro comienza cuando decides hablar.
               </p>
