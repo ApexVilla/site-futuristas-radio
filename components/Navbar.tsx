@@ -45,7 +45,7 @@ const Navbar: React.FC = () => {
               </div>
               <span className={`font-serif font-bold text-xl md:text-2xl tracking-tight ${isScrolled ? 'text-vinotinto-dark' : 'text-white'
                 }`}>
-                FUTURISTAS <span className="text-red-brand">DE LA RADIO</span>
+                ACADEMIA FUTURISTA DE RADIO
               </span>
             </a>
           </motion.div>

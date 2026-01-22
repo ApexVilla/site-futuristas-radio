@@ -3,6 +3,9 @@ export interface Course {
   title: string;
   description: string;
   icon?: string;
+  image?: string;
+  rating?: number;
+  students?: number;
 }
 
 export interface NavItem {
@@ -13,4 +16,14 @@ export interface NavItem {
 export interface StatItem {
   value: string;
   label: string;
+}
+
+export type CommentType = 'sugerencia' | 'duda' | 'comentario';
+
+export interface Comment {
+  id: string;
+  author_name: string;
+  content: string;
+  type: CommentType;
+  created_at: string;
 }

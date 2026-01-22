@@ -8,7 +8,7 @@ const Hero: React.FC = () => {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2070&auto=format&fit=crop"
+          src="/hero-bg.png"
           alt="Estudio de radio profesional"
           className="w-full h-full object-cover"
         />
@@ -24,10 +24,7 @@ const Hero: React.FC = () => {
 
         <Reveal delay={0.2} variant="slide-right">
           <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
-            21 años formando <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-white">
-              las voces del futuro
-            </span>
+            Academia Futurista de Radio
           </h1>
         </Reveal>
 
