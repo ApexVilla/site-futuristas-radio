@@ -66,7 +66,7 @@ export const Reveal: React.FC<Props> = ({
         variants={selectedVariant}
         initial="hidden"
         animate={mainControls}
-        transition={{ duration, delay, ease: "easeOut" }}
+        transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }} // Custom "out-quart" style easing for smoothness
       >
         {children}
       </motion.div>

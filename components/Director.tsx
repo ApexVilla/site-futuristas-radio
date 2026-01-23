@@ -1,6 +1,7 @@
 import React from 'react';
 import { Star, CheckCircle } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { TextReveal } from './TextReveal';
 
 const Director: React.FC = () => {
   return (
@@ -31,7 +32,10 @@ const Director: React.FC = () => {
               </Reveal>
 
               <Reveal delay={0.2} variant="slide-left">
-                <h2 className="font-serif text-4xl font-bold text-gray-900 mb-2">Jhonny Gutiérrez</h2>
+                <TextReveal
+                  text="Jhonny Gutiérrez"
+                  className="font-serif text-4xl font-bold text-gray-900 mb-2 justify-start"
+                />
                 <p className="text-lg text-red-brand font-medium mb-6">El mentor de tu voz</p>
               </Reveal>
 

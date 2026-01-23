@@ -28,8 +28,10 @@ const Navbar: React.FC = () => {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-vinotinto shadow-lg py-3' : 'bg-transparent py-5'
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed w-full z-50 transition-all duration-500 ease-in-out border-b ${isScrolled
+        ? 'bg-vinotinto/95 backdrop-blur-md shadow-xl py-2 border-white/10'
+        : 'bg-transparent py-6 border-transparent'
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

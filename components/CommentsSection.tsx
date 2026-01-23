@@ -4,6 +4,7 @@ import CommentList from './CommentList';
 import { Comment, CommentType } from '../types';
 import { Users } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { TextReveal } from './TextReveal';
 
 const CommentsSection: React.FC = () => {
     // MOCK STATE - In a real app with Supabase, this would be fetched from the DB
@@ -44,9 +45,12 @@ const CommentsSection: React.FC = () => {
                         <div className="inline-flex items-center justify-center p-3 bg-red-50 text-vinotinto rounded-full mb-4">
                             <Users size={24} />
                         </div>
-                        <h2 className="font-serif text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-                            Comunidad Estudiantil
-                        </h2>
+                        <div className="flex justify-center mb-3">
+                            <TextReveal
+                                text="Comunidad Estudiantil"
+                                className="font-serif text-3xl md:text-4xl font-bold text-gray-900"
+                            />
+                        </div>
                         <p className="text-gray-600">
                             Espacio para tus dudas, sugerencias y comentarios. Tu voz es importante.
                         </p>

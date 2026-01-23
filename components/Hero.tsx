@@ -1,6 +1,8 @@
 import React from 'react';
 import { ChevronRight, PlayCircle } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { TextReveal } from './TextReveal';
+import { motion } from 'framer-motion';
 
 const Hero: React.FC = () => {
   return (
@@ -23,9 +25,12 @@ const Hero: React.FC = () => {
         </Reveal>
 
         <Reveal delay={0.2} variant="slide-right">
-          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
-            Academia Futuristas de Radio
-          </h1>
+          <div className="flex justify-center mb-6">
+            <TextReveal
+              text="Academia Futuristas de Radio"
+              className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold leading-tight"
+            />
+          </div>
         </Reveal>
 
         <Reveal delay={0.4} variant="blur-in">
@@ -37,13 +42,29 @@ const Hero: React.FC = () => {
 
         <Reveal delay={0.6} variant="fade-up">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="#contact"
-              className="group px-8 py-4 bg-red-brand text-white rounded-full font-bold text-lg transition-all hover:bg-red-700 hover:scale-105 hover:shadow-lg hover:shadow-red-900/50 flex items-center gap-2"
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              animate={{
+                boxShadow: ["0px 0px 0px rgba(230, 57, 70, 0)", "0px 0px 20px rgba(230, 57, 70, 0.5)", "0px 0px 0px rgba(230, 57, 70, 0)"]
+              }}
+              transition={{
+                boxShadow: {
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                },
+                scale: { duration: 0.2 }
+              }}
             >
-              Inscríbete ahora
-              <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </a>
+              <a
+                href="#contact"
+                className="group px-8 py-4 bg-red-brand text-white rounded-full font-bold text-lg transition-all hover:bg-red-700 flex items-center gap-2"
+              >
+                Inscríbete ahora
+                <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" />
+              </a>
+            </motion.div>
             <a
               href="#courses"
               className="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/30 text-white rounded-full font-semibold text-lg transition-all hover:bg-white/20 hover:scale-105 flex items-center gap-2"

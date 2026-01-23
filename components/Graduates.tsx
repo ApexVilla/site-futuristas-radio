@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { GraduationCap, Filter, Plus, Upload } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { TextReveal } from './TextReveal';
 import GraduateCard from './GraduateCard';
 import { courses, initialGraduates } from '../data';
 import { Graduate } from '../types';
@@ -50,9 +51,17 @@ const Graduates: React.FC = () => {
                         <div className="inline-flex items-center justify-center p-3 bg-red-50 text-vinotinto rounded-full mb-4">
                             <GraduationCap size={24} />
                         </div>
-                        <h2 className="font-serif text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                            Nuestros <span className="text-vinotinto">Graduados</span>
-                        </h2>
+                        <div className="flex flex-col items-center gap-2 mb-4">
+                            <TextReveal
+                                text="Nuestros"
+                                className="font-serif text-4xl md:text-5xl font-bold text-gray-900"
+                            />
+                            <TextReveal
+                                text="Graduados"
+                                className="font-serif text-4xl md:text-5xl font-bold text-vinotinto"
+                                delay={0.4}
+                            />
+                        </div>
                         <p className="text-lg text-gray-600">
                             Conoce a los profesionales que se han formado en nuestra academia y están triunfando en los medios.
                         </p>

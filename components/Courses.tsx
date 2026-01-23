@@ -1,6 +1,7 @@
 import React from 'react';
 import { Mic, Speech, BookA, Radio, Podcast, Tv, UserCheck, Newspaper, ArrowRight, Star, Users } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { TextReveal } from './TextReveal';
 import { courses } from '../data';
 
 const getIcon = (name: string) => {
@@ -23,9 +24,17 @@ const Courses: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <Reveal variant="zoom-in">
-            <h2 className="font-serif text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Nuestra Oferta <span className="text-vinotinto">Académica</span>
-            </h2>
+            <div className="flex flex-col items-center gap-2 mb-4">
+              <TextReveal
+                text="Nuestra Oferta"
+                className="font-serif text-4xl md:text-5xl font-bold text-gray-900"
+              />
+              <TextReveal
+                text="Académica"
+                className="font-serif text-4xl md:text-5xl font-bold text-vinotinto"
+                delay={0.5}
+              />
+            </div>
             <p className="text-lg text-gray-600">
               Programas diseñados para potenciar tus habilidades comunicativas al máximo nivel profesional.
             </p>

@@ -35,5 +35,21 @@ export const initialGraduates: Graduate[] = [
         graduationDate: '2024-03-15',
         comment: 'Orgulloso de formar parte de la familia de Futuristas de la Radio.',
         image: '/graduado-edgardo.png'
+    },
+    {
+        id: '4',
+        name: 'Nuevo Graduado',
+        courseId: '1',
+        graduationDate: '2024-04-20',
+        comment: 'Gracias por las herramientas brindadas.',
+        image: '/graduado-nuevo.jpg'
+    },
+    {
+        id: '5',
+        name: 'Nueva Graduada',
+        courseId: '1',
+        graduationDate: '2024-04-20',
+        comment: 'Una formación impecable y profesional.',
+        image: '/graduado-mujer.jpg'
     }
 ];
