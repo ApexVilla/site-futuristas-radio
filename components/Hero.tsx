@@ -24,7 +24,7 @@ const Hero: React.FC = () => {
 
         <Reveal delay={0.2} variant="slide-right">
           <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
-            Academia Futurista de Radio
+            Academia Futuristas de Radio
           </h1>
         </Reveal>
 

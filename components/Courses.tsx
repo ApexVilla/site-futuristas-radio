@@ -1,18 +1,7 @@
 import React from 'react';
 import { Mic, Speech, BookA, Radio, Podcast, Tv, UserCheck, Newspaper, ArrowRight, Star, Users } from 'lucide-react';
 import { Reveal } from './Reveal';
-import { Course } from '../types';
-
-const courses: Course[] = [
-  { id: '1', title: 'Locución Profesional', description: 'Domina las técnicas vocales para radio, TV y medios digitales.', icon: 'Mic', image: '/course-locution.png', rating: 4.9, students: 1250 },
-  { id: '2', title: 'Oratoria', description: 'Vence el miedo escénico y habla con seguridad ante cualquier público.', icon: 'Speech', image: '/course-oratory.png', rating: 4.8, students: 890 },
-  { id: '3', title: 'Dicción', description: 'Mejora tu pronunciación y elimina vicios del lenguaje.', icon: 'BookA', image: '/course-diction.png', rating: 4.7, students: 650 },
-  { id: '4', title: 'Comunicación Efectiva', description: 'Estrategias para transmitir mensajes claros, asertivos y persuasivos.', icon: 'UserCheck', image: '/course-communication.png', rating: 4.8, students: 720 },
-  { id: '5', title: 'Producción de Radio', description: 'Aprende a crear, estructurar y dirigir programas de radio exitosos.', icon: 'Radio', image: '/course-production.png', rating: 4.9, students: 450 },
-  { id: '6', title: 'Spot Publicitario', description: 'Técnicas de interpretación para comerciales de Radio y TV.', icon: 'Tv', image: '/course-spot.png', rating: 4.7, students: 340 },
-  { id: '7', title: 'Podcast', description: 'Crea, produce y monetiza tu propio contenido en audio.', icon: 'Podcast', image: '/course-podcast.png', rating: 4.8, students: 1100 },
-  { id: '8', title: 'Periodismo', description: 'Fundamentos para la investigación y presentación de noticias.', icon: 'Newspaper', image: '/course-journalism.png', rating: 4.6, students: 580 },
-];
+import { courses } from '../data';
 
 const getIcon = (name: string) => {
   const icons: { [key: string]: React.ReactNode } = {

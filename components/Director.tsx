@@ -13,7 +13,7 @@ const Director: React.FC = () => {
             <div className="relative h-96 md:h-auto overflow-hidden">
               <Reveal width="100%" variant="slide-right" duration={0.8} className="h-full">
                 <img
-                  src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=1974&auto=format&fit=crop"
+                  src="/director-jhonny.jpg"
                   alt="Jhonny Gutiérrez"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />

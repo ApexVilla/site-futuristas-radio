@@ -5,6 +5,8 @@ import About from './components/About';
 import Courses from './components/Courses';
 import Audience from './components/Audience';
 import Director from './components/Director';
+import Graduates from './components/Graduates';
+
 import CommentsSection from './components/CommentsSection';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
@@ -18,6 +20,7 @@ const App: React.FC = () => {
         <About />
         <Audience />
         <Courses />
+        <Graduates />
         <Director />
         <CommentsSection />
       </main>

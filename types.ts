@@ -27,3 +27,12 @@ export interface Comment {
   type: CommentType;
   created_at: string;
 }
+
+export interface Graduate {
+  id: string;
+  name: string;
+  courseId: string;
+  image?: string;
+  graduationDate: string;
+  comment?: string;
+}
