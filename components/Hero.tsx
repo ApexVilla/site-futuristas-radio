@@ -27,8 +27,8 @@ const Hero: React.FC = () => {
         <Reveal delay={0.2} variant="slide-right">
           <div className="flex justify-center mb-6">
             <TextReveal
-              text="Academia Futuristas de Radio"
-              className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight"
+              text='Academia " Futuristas de la Radio"'
+              className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-wide"
             />
           </div>
         </Reveal>

@@ -34,26 +34,26 @@ const Navbar: React.FC = () => {
         : 'bg-transparent py-6 border-transparent'
         }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
+      <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-12">
+        <div className="flex justify-between items-center gap-4">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="flex items-center"
+            className="flex items-center shrink-0"
           >
             <a href="#" className="flex items-center gap-3">
-              <div className="relative w-12 h-12 rounded-full overflow-hidden shadow-md group-hover:shadow-lg transition-all duration-300 transform hover:scale-105 bg-white shrink-0">
+              <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden shadow-md group-hover:shadow-lg transition-all duration-300 transform hover:scale-105 bg-white shrink-0">
                 <img src="/logo.png" alt="Futuristas de la Radio Logo" className="w-full h-full object-contain p-0.5" />
               </div>
-              <span className="font-serif font-bold text-xl md:text-2xl tracking-tight text-white">
-                ACADEMIA FUTURISTAS DE RADIO
+              <span className="font-serif font-bold text-base md:text-lg lg:text-2xl tracking-wider text-white ml-2 whitespace-nowrap">
+                Academia " Futuristas de la Radio"
               </span>
             </a>
           </motion.div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden md:flex md:space-x-4 lg:space-x-8 items-center">
             {navItems.map((item, index) => (
               <motion.a
                 key={item.label}
