@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight, PlayCircle } from 'lucide-react';
+import { ChevronRight, PlayCircle, Instagram, Facebook } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { TextReveal } from './TextReveal';
 import { motion } from 'framer-motion';
@@ -28,7 +28,7 @@ const Hero: React.FC = () => {
           <div className="flex justify-center mb-6">
             <TextReveal
               text="Academia Futuristas de Radio"
-              className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold leading-tight"
+              className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight"
             />
           </div>
         </Reveal>
@@ -71,6 +71,15 @@ const Hero: React.FC = () => {
             >
               <PlayCircle size={20} />
               Ver nuestros cursos
+            </a>
+          </div>
+
+          <div className="flex justify-center gap-4 mt-8">
+            <a href="#" className="p-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white hover:bg-white hover:text-red-brand transition-all duration-300 transform hover:scale-110" aria-label="Instagram">
+              <Instagram size={24} />
+            </a>
+            <a href="#" className="p-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-white hover:bg-white hover:text-red-brand transition-all duration-300 transform hover:scale-110" aria-label="Facebook">
+              <Facebook size={24} />
             </a>
           </div>
         </Reveal>

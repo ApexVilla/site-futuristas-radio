@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, CheckCircle } from 'lucide-react';
+import { Star, CheckCircle, Instagram, Facebook } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { TextReveal } from './TextReveal';
 
@@ -59,6 +59,18 @@ const Director: React.FC = () => {
                     <CheckCircle className="text-vinotinto" size={20} />
                     <span className="font-medium text-gray-800">Locutor y Productor Profesional Certificado</span>
                   </div>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.8} variant="fade-up">
+                <div className="flex gap-4 mt-8 pt-6 border-t border-gray-200">
+                  <a href="#" className="p-3 bg-gray-100 rounded-full text-vinotinto hover:bg-vinotinto hover:text-white transition-all duration-300 transform hover:scale-110 shadow-sm hover:shadow-md group" aria-label="Instagram">
+                    <Instagram size={24} />
+                  </a>
+                  <a href="#" className="p-3 bg-gray-100 rounded-full text-vinotinto hover:bg-vinotinto hover:text-white transition-all duration-300 transform hover:scale-110 shadow-sm hover:shadow-md group" aria-label="Facebook">
+                    <Facebook size={24} />
+                  </a>
+                  <span className="self-center text-sm font-medium text-gray-500 ml-2">Síguenos en redes</span>
                 </div>
               </Reveal>
             </div>
