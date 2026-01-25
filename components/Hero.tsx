@@ -10,7 +10,7 @@ const Hero: React.FC = () => {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/hero-bg.png"
+          src="/krystal_studio.png"
           alt="Estudio de radio profesional"
           className="w-full h-full object-cover"
         />
