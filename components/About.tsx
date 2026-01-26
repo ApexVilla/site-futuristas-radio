@@ -23,7 +23,7 @@ const About: React.FC = () => {
                   La Academia de Locución <strong>“Futuristas de la Radio”</strong> es una institución con más de 21 años de trayectoria dedicada a la formación integral de locutores, comunicadores, oradores, conferencistas, periodistas y productores de radio, comprometidos con la excelencia, la ética y el profesionalismo en el uso de la palabra.
                 </p>
                 <p>
-                  Nacimos con la misión de formar voces sólidas, seguras y elocuentes, capaces de comunicar con impacto, credibilidad y responsabilidad en los diferentes medios de comunicación tradicionales y digitales.
+                  Nacimos con la misión de formar profesionales en el área de la comunicación con voces sólidas, seguras y elocuentes. Capaces de Comunicar con impacto, credibilidad, responsabilidad y Profesionalismo en los diferentes medios de comunicación tradicional y digitales.
                 </p>
                 <p>
                   A lo largo de más de dos décadas, hemos preparado a jóvenes, adultos y profesionales que hoy se desempeñan en emisoras de radio, medios digitales, televisión, podcast, eventos corporativos, conferencias y proyectos comunicacionales, convirtiéndose en referentes de la comunicación efectiva.
@@ -59,23 +59,32 @@ const About: React.FC = () => {
           {/* Image/Visuals */}
           <div className="relative">
             <Reveal delay={0.4} variant="slide-left" duration={0.8}>
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-vinotinto/20">
-                <img
-                  src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=1000&auto=format&fit=crop"
-                  alt="Micrófono profesional"
-                  className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-8">
-                  <div className="text-white">
-                    <p className="font-serif text-2xl font-bold mb-1">Tu voz</p>
-                    <p className="text-gray-300">Es tu marca personal más poderosa</p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-vinotinto/20">
+                  <img
+                    src="/about-1.png"
+                    alt="Micrófono profesional"
+                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700 aspect-[3/4]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-4">
+                    <div className="text-white">
+                      <p className="font-serif text-xl font-bold mb-1">Tu voz</p>
+                      <p className="text-gray-300 text-sm">Es tu marca personal</p>
+                    </div>
                   </div>
+                </div>
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-vinotinto/20 mt-8">
+                  <img
+                    src="/about-2.png"
+                    alt="Estudiante en cabina"
+                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700 aspect-[3/4]"
+                  />
                 </div>
               </div>
             </Reveal>
 
             {/* Floating Stats */}
-            <div className="absolute -bottom-6 -left-6 md:-left-12 hidden md:block z-10">
+            <div className="absolute -bottom-24 -left-6 md:-left-12 hidden md:block z-10">
               <Reveal delay={0.8} variant="zoom-in">
                 <div className="bg-white p-6 rounded-xl shadow-xl border border-gray-100 max-w-xs">
                   <div className="flex items-center gap-4 mb-4">

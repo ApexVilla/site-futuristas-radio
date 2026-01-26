@@ -43,17 +43,14 @@ const Navbar: React.FC = () => {
             className="flex items-center shrink-0"
           >
             <a href="#" className="flex items-center gap-3">
-              <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden shadow-md group-hover:shadow-lg transition-all duration-300 transform hover:scale-105 bg-white shrink-0">
-                <img src="/logo.png" alt="Futuristas de la Radio Logo" className="w-full h-full object-contain p-0.5" />
+              <div className={`relative rounded-full overflow-hidden shadow-md group-hover:shadow-lg transition-all duration-300 transform hover:scale-105 bg-white shrink-0 ${isScrolled ? 'w-16 h-16 md:w-20 md:h-20' : 'w-24 h-24 md:w-36 md:h-36'}`}>
+                <img src="/logo.jpg?v=3" alt="Futuristas de la Radio Logo" className="w-full h-full object-cover" />
               </div>
-              <span className="font-serif font-bold text-base md:text-lg lg:text-2xl tracking-wider text-white ml-2 whitespace-nowrap">
-                Academia " Futuristas de la Radio"
-              </span>
             </a>
           </motion.div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex md:space-x-4 lg:space-x-8 items-center">
+          <div className="hidden md:flex flex-1 justify-center items-center md:space-x-4 lg:space-x-8">
             {navItems.map((item, index) => (
               <motion.a
                 key={item.label}

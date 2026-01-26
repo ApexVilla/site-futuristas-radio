@@ -17,7 +17,7 @@ const Hero: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-vinotinto-900/90 via-vinotinto-dark/80 to-black/60 mix-blend-multiply" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white pt-32">
         <Reveal variant="zoom-in" duration={0.8}>
           <div className="inline-block px-4 py-1.5 mb-6 border border-white/30 rounded-full bg-white/10 backdrop-blur-sm">
             <span className="text-sm font-medium tracking-wider uppercase text-red-100">La excelencia se aprende</span>
@@ -35,8 +35,8 @@ const Hero: React.FC = () => {
 
         <Reveal delay={0.4} variant="blur-in">
           <p className="text-xl md:text-2xl text-gray-200 mb-10 font-light max-w-3xl mx-auto">
-            Formación profesional en locución, oratoria y comunicación efectiva.
-            Potencia tu talento con los mejores.
+            Formación profesional en locución, Oratoria, Comunicación Efectiva, producción para Radio y Periodismo.
+            Fórmate y Potencia tú talento con los mejores.
           </p>
         </Reveal>
 

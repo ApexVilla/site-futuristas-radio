@@ -36,7 +36,7 @@ const Courses: React.FC = () => {
               />
             </div>
             <p className="text-lg text-gray-600">
-              Programas diseñados para potenciar tus habilidades comunicativas al máximo nivel profesional.
+              Programas de excelencia diseñados para que tú potencies tus habilidades comunicativas y alcances el máximo nivel profesional.
             </p>
           </Reveal>
         </div>
@@ -93,7 +93,7 @@ const Courses: React.FC = () => {
           ))}
         </div>
       </div>
-    </section>
+    </section >
   );
 };
 
