@@ -12,15 +12,15 @@ const Footer: React.FC = () => {
           <div className="space-y-6">
             <Reveal variant="fade-up">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-16 h-16 rounded-full bg-white p-1 shadow-lg">
-                  <img src="/logo.png" alt="Futuristas de la Radio Logo" className="w-full h-full object-contain rounded-full" />
+                <div className="w-20 h-20 rounded-full bg-white shadow-lg overflow-hidden shrink-0">
+                  <img src="/logo.jpg?v=3" alt="Futuristas de la Radio Logo" className="w-full h-full object-cover" />
                 </div>
                 <h3 className="font-serif text-xl font-bold leading-tight">
-                  FUTURISTAS <br /><span className="text-red-brand">DE LA RADIO</span>
+                  Academia <br /><span className="text-red-brand">"Futuristas de la Radio"</span>
                 </h3>
               </div>
               <p className="text-gray-400 text-sm leading-relaxed">
-                21 años formando a los profesionales de la voz con ética, excelencia y pasión. Tu futuro comienza cuando decides hablar.
+                21 años Formando al público en general y profesionales de la voz con ética, excelencia, pasión y Profesionalismo. Tú Futuro Comienza con Nosotros.
               </p>
             </Reveal>
           </div>
@@ -60,11 +60,25 @@ const Footer: React.FC = () => {
             <Reveal delay={0.6} variant="fade-up">
               <h4 className="font-bold text-lg mb-4 text-gray-200">Síguenos</h4>
               <div className="flex space-x-4">
-                <a href="https://instagram.com/futuristasdelaradio" target="_blank" rel="noopener noreferrer" className="bg-gray-800 p-3 rounded-full hover:bg-vinotinto transition-colors duration-300 transform hover:scale-110">
-                  <Instagram size={20} />
+                <a href="https://instagram.com/futuristasdelaradio" target="_blank" rel="noopener noreferrer" className="transition-transform duration-300 transform hover:scale-110 hover:shadow-lg rounded-xl overflow-hidden" aria-label="Instagram">
+                  <svg width="40" height="40" viewBox="0 0 132 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M96 0H36C16.1 0 0 16.1 0 36V96C0 115.9 16.1 132 36 132H96C115.9 132 132 115.9 132 96V36C132 16.1 115.9 0 96 0Z" fill="url(#instagram-gradient-footer)" />
+                    <defs>
+                      <radialGradient id="instagram-gradient-footer" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(38.5 137.5) rotate(-90) scale(143 148.5)">
+                        <stop stopColor="#FFDD55" />
+                        <stop offset="0.1" stopColor="#FFDD55" />
+                        <stop offset="0.5" stopColor="#FF543E" />
+                        <stop offset="1" stopColor="#C837AB" />
+                      </radialGradient>
+                    </defs>
+                    <path d="M66 32C47.2 32 32 47.2 32 66C32 84.8 47.2 100 66 100C84.8 100 100 84.8 100 66C100 47.2 84.8 32 66 32ZM66 88C53.8 88 44 78.2 44 66C44 53.8 53.8 44 66 44C78.2 44 88 53.8 88 66C88 78.2 78.2 88 66 88ZM109 31C109 35.4 105.4 39 101 39C96.6 39 93 35.4 93 31C93 26.6 96.6 23 101 23C105.4 23 109 26.6 109 31Z" fill="white" />
+                  </svg>
                 </a>
-                <a href="https://facebook.com/FuturistasDeLaRadio" target="_blank" rel="noopener noreferrer" className="bg-gray-800 p-3 rounded-full hover:bg-vinotinto transition-colors duration-300 transform hover:scale-110">
-                  <Facebook size={20} />
+                <a href="https://facebook.com/FuturistasDeLaRadio" target="_blank" rel="noopener noreferrer" className="transition-transform duration-300 transform hover:scale-110 hover:shadow-lg rounded-xl overflow-hidden" aria-label="Facebook">
+                  <svg width="40" height="40" viewBox="0 0 132 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M132 66C132 29.5 102.5 0 66 0C29.5 0 0 29.5 0 66C0 99 24.1 126.4 55.7 131.3V85.1H38.9V66H55.7V51.4C55.7 34.8 65.6 25.7 80.7 25.7C88 25.7 95.6 27 95.6 27V43.3H87.2C78.9 43.3 76.4 48.4 76.4 53.7V66H94.8L91.8 85.1H76.4V131.3C108 126.4 132 99 132 66Z" fill="#1877F2" />
+                    <path d="M91.8 85.1L94.8 66H76.4V53.7C76.4 48.4 78.9 43.3 87.2 43.3H95.6V27C95.6 27 88 25.7 80.7 25.7C65.6 25.7 55.7 34.8 55.7 51.4V66H38.9V85.1H55.7V131.3C59.1 131.9 62.5 132.1 66 132.1C69.5 132.1 72.9 131.9 76.3 131.3V85.1H91.8Z" fill="white" />
+                  </svg>
                 </a>
               </div>
             </Reveal>

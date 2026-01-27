@@ -51,7 +51,7 @@ const CommentsSection: React.FC = () => {
                                 className="font-serif text-3xl md:text-4xl font-bold text-gray-900"
                             />
                         </div>
-                        <p className="text-gray-600">
+                        <p className="text-vinotinto font-medium text-lg mt-2">
                             Espacio para tus dudas, sugerencias y comentarios. Tu voz es importante.
                         </p>
                     </Reveal>
