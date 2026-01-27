@@ -59,12 +59,14 @@ const About: React.FC = () => {
           {/* Image/Visuals */}
           <div className="relative">
             <Reveal delay={0.4} variant="slide-left" duration={0.8}>
-              <div className="mb-6 text-center">
-                <p className="font-serif italic font-bold text-gray-800 text-lg leading-relaxed">
-                  "Porque de tal manera amó Dios al mundo, que ha dado a su hijo unigenito, para que todo aquel que en él creé, no se pierda, mas tenga vida eterna."
-                </p>
-                <p className="font-serif font-bold text-vinotinto mt-2">Juan 3: 16</p>
-              </div>
+              <Reveal variant="zoom-in" delay={0.3}>
+                <div className="mb-6 text-center">
+                  <p className="font-serif italic font-bold text-gray-800 text-lg leading-relaxed">
+                    "Porque de tal manera amó Dios al mundo, que ha dado a su hijo unigenito, para que todo aquel que en él creé, no se pierda, mas tenga vida eterna."
+                  </p>
+                  <p className="font-serif font-bold text-vinotinto mt-2">Juan 3: 16</p>
+                </div>
+              </Reveal>
               <div className="grid grid-cols-2 gap-4 items-center">
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-vinotinto/20">
                   <img
