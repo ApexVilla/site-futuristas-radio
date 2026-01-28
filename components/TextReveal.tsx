@@ -54,7 +54,7 @@ export const TextReveal: React.FC<Props> = ({
     return (
         <motion.h2
             ref={ref}
-            style={{ overflow: "hidden", display: "flex", flexWrap: "wrap", justifyContent: "center" }} // Flex wrap for multiple lines
+            style={{ overflow: "hidden", display: "flex", flexWrap: "wrap", justifyContent: "center", paddingBottom: "0.2em" }} // Added padding to prevent descender clipping
             variants={container}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}

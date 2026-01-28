@@ -19,8 +19,11 @@ const Audience: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <Reveal variant="zoom-in">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">¿Para quién es nuestra academia?</h2>
-            <p className="text-gray-300 max-w-2xl mx-auto">La comunicación no tiene límites de edad ni profesión. Si quieres mejorar tu voz, ¡este es tu lugar!</p>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Para quien es nuestra academia?</h2>
+            <p className="text-gray-300 max-w-2xl mx-auto">
+              La Comunicación y el aprender no tienen límites de edad, ni Profesión . Si quieres aprender y mejorar tú voz .
+              !Está es la academia adecuada..!
+            </p>
           </div>
         </Reveal>
 

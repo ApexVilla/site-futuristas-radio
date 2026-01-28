@@ -72,7 +72,7 @@ const About: React.FC = () => {
                   <img
                     src="/about-1.png"
                     alt="Micrófono profesional"
-                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700 aspect-[3/4]"
+                    className="w-full h-full object-cover object-top transform hover:scale-105 transition-transform duration-700 aspect-[3/4]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-4">
                     <div className="text-white">

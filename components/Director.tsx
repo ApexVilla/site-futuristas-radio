@@ -11,15 +11,28 @@ const Director: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2">
 
             {/* Image Side */}
-            <div className="relative h-96 md:h-auto overflow-hidden">
-              <Reveal width="100%" variant="slide-right" duration={0.8} className="h-full">
-                <img
-                  src="/director.png"
-                  alt="Lcdo. Jhonny Gutiérrez"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-gray-900/10"></div>
-              </Reveal>
+            {/* Image Side */}
+            <div className="relative flex flex-col h-full">
+              <div className="relative h-96 md:h-full min-h-[400px] overflow-hidden">
+                <Reveal width="100%" variant="slide-right" duration={0.8} className="h-full">
+                  <img
+                    src="/director.png"
+                    alt="Lcdo. Jhonny Gutiérrez"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-gray-900/10"></div>
+                </Reveal>
+              </div>
+              <div className="p-8 bg-vinotinto text-white text-center">
+                <Reveal variant="fade-up" delay={0.2}>
+                  <p className="font-serif italic font-bold text-lg md:text-xl leading-relaxed">
+                    "Hoy confieso con gratitud:
+                    todo lo que soy, todo lo que sé y todo lo que tengo
+                    nace únicamente de la gracia de mi Señor Jesucristo.
+                    A Él sea toda la gloria, hoy y siempre."
+                  </p>
+                </Reveal>
+              </div>
             </div>
 
             {/* Content Side */}
@@ -36,7 +49,7 @@ const Director: React.FC = () => {
                   text="Lcdo. Jhonny Gutiérrez"
                   className="font-serif text-4xl font-bold text-gray-900 mb-2 justify-start"
                 />
-                <p className="text-lg text-red-brand font-medium mb-6">El mentor de tu voz</p>
+                <p className="text-lg text-vinotinto font-medium mb-6">El mentor de tú voz</p>
               </Reveal>
 
               <Reveal delay={0.4} variant="fade-up">
@@ -88,6 +101,12 @@ const Director: React.FC = () => {
                     <svg width="40" height="40" viewBox="0 0 132 132" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M132 66C132 29.5 102.5 0 66 0C29.5 0 0 29.5 0 66C0 99 24.1 126.4 55.7 131.3V85.1H38.9V66H55.7V51.4C55.7 34.8 65.6 25.7 80.7 25.7C88 25.7 95.6 27 95.6 27V43.3H87.2C78.9 43.3 76.4 48.4 76.4 53.7V66H94.8L91.8 85.1H76.4V131.3C108 126.4 132 99 132 66Z" fill="#1877F2" />
                       <path d="M91.8 85.1L94.8 66H76.4V53.7C76.4 48.4 78.9 43.3 87.2 43.3H95.6V27C95.6 27 88 25.7 80.7 25.7C65.6 25.7 55.7 34.8 55.7 51.4V66H38.9V85.1H55.7V131.3C59.1 131.9 62.5 132.1 66 132.1C69.5 132.1 72.9 131.9 76.3 131.3V85.1H91.8Z" fill="white" />
+                    </svg>
+                  </a>
+                  <a href="https://wa.me/584121110878" target="_blank" rel="noopener noreferrer" className="transition-all duration-300 transform hover:scale-110 hover:shadow-lg rounded-xl overflow-hidden" aria-label="WhatsApp">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="12" fill="#25D366" />
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="white" />
                     </svg>
                   </a>
                   <span className="self-center text-sm font-medium text-gray-500 ml-2">Síguenos en redes</span>

@@ -6,6 +6,10 @@ export interface Course {
   image?: string;
   rating?: number;
   students?: number;
+  benefits?: string[];
+  learningOutcomes?: string[];
+  price?: number;
+  isPromo?: boolean;
 }
 
 export interface NavItem {
