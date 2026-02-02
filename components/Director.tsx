@@ -53,7 +53,7 @@ const Director: React.FC = () => {
               </Reveal>
 
               <Reveal delay={0.4} variant="fade-up">
-                <p className="text-gray-600 mb-8 leading-relaxed">
+                <p className="text-gray-600 mb-8 leading-relaxed font-bold">
                   Con una destacada trayectoria en los medios, Lcdo. Jhonny Gutiérrez lidera Futuristas de la Radio con la visión de potenciar el talento de cada estudiante. Su experiencia garantiza una formación de alto nivel, práctica y orientada al éxito profesional. Egresado y Certificado por dos prestigiosas universidades en Venezuela 🇻🇪 La Universidad Central de Venezuela y la Universidad del Zulia, así como de la Universidad Tecnológica Metropolitana de Potosí y la Universidad Bolivariana de Ecuador.
                 </p>
               </Reveal>
