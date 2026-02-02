@@ -1,18 +1,18 @@
 import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, HTMLMotionProps } from "framer-motion";
 
 interface Props {
     text: string;
     className?: string; // For font styling (size, weight, color)
-    delay?: number;
-    duration?: number;
+    as?: React.ElementType; // Better type than keyof JSX.IntrinsicElements
 }
 
 export const TextReveal: React.FC<Props> = ({
     text,
     className = "",
     delay = 0,
-    duration = 0.5
+    duration = 0.5,
+    ...props
 }) => {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, amount: 0.5 }); // Trigger when 50% visible
@@ -51,20 +51,19 @@ export const TextReveal: React.FC<Props> = ({
         },
     };
 
+    const Tag = (props.as || 'h2') as any; // Polymorphic tag, default to h2
+
     return (
-        <motion.h2
+        <Tag
             ref={ref}
             style={{ overflow: "hidden", display: "flex", flexWrap: "wrap", justifyContent: "center", paddingBottom: "0.2em" }} // Added padding to prevent descender clipping
-            variants={container}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
             className={className}
         >
             {letters.map((letter, index) => (
-                <motion.span variants={child} key={index}>
+                <motion.span variants={child} key={index} style={{ display: "inline-block" }}>
                     {letter === " " ? "\u00A0" : letter}
                 </motion.span>
             ))}
-        </motion.h2>
+        </Tag>
     );
 };

@@ -11,14 +11,14 @@ const Director: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2">
 
             {/* Image Side */}
-            {/* Image Side */}
             <div className="relative flex flex-col h-full">
               <div className="relative h-96 md:h-full min-h-[400px] overflow-hidden">
                 <Reveal width="100%" variant="slide-right" duration={0.8} className="h-full">
                   <img
                     src="/director.png"
                     alt="Lcdo. Jhonny Gutiérrez"
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-gray-900/10"></div>
                 </Reveal>

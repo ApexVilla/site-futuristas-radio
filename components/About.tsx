@@ -85,7 +85,7 @@ const About: React.FC = () => {
                   <img
                     src="/about-2.png"
                     alt="Estudiante en cabina"
-                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700 aspect-[3/4]"
+                    className="w-full h-full object-cover object-top transform hover:scale-105 transition-transform duration-700 aspect-[3/4]"
                   />
                 </div>
               </div>

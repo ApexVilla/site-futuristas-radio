@@ -85,6 +85,7 @@ const Navbar: React.FC = () => {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="focus:outline-none text-white"
+              aria-label="Menú principal"
             >
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
