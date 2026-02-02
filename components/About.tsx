@@ -12,7 +12,7 @@ const About: React.FC = () => {
           <div className="space-y-6">
             <Reveal variant="slide-right">
               <h4 className="text-vinotinto font-bold uppercase tracking-wider text-sm mb-2">¿Quiénes somos?</h4>
-              <h2 className="font-serif text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              <h2 className="font-serif text-3xl md:text-5xl font-bold text-gray-900 mb-6">
                 Pasión, Ética y <span className="text-vinotinto">Profesionalismo</span>
               </h2>
             </Reveal>

@@ -17,7 +17,7 @@ const Hero: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-vinotinto-900/90 via-vinotinto-dark/80 to-black/60 mix-blend-multiply" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white pt-24 pb-12 md:pt-32">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white pt-36 pb-12 md:pt-32">
         <Reveal variant="zoom-in" duration={0.8}>
           <div className="inline-block px-4 py-1.5 mb-6 border border-white/30 rounded-full bg-white/10 backdrop-blur-sm shadow-lg">
             <span className="text-sm font-medium tracking-wider uppercase text-red-100">La excelencia se aprende</span>
@@ -29,7 +29,7 @@ const Hero: React.FC = () => {
             <TextReveal
               text='Academia " Futuristas de la Radio"'
               as="h1"
-              className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-wide text-balance drop-shadow-lg"
+              className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-wide text-balance drop-shadow-lg"
             />
           </div>
         </Reveal>

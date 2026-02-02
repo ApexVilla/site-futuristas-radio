@@ -42,16 +42,16 @@ const Courses: React.FC = () => {
             <div className="flex flex-col items-center gap-2 mb-4">
               <TextReveal
                 text="Nuestra Oferta"
-                className="font-serif text-4xl md:text-5xl font-bold text-gray-900"
+                className="font-serif text-3xl md:text-5xl font-bold text-gray-900"
               />
               <TextReveal
                 text="Académica"
-                className="font-serif text-4xl md:text-5xl font-bold text-vinotinto"
+                className="font-serif text-3xl md:text-5xl font-bold text-vinotinto"
                 delay={0.5}
               />
               <TextReveal
                 text="Cursos Presenciales y Online"
-                className="font-serif text-4xl md:text-5xl font-bold text-vinotinto"
+                className="font-serif text-2xl md:text-5xl font-bold text-vinotinto"
                 delay={0.7}
               />
             </div>

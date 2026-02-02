@@ -47,7 +47,7 @@ const Director: React.FC = () => {
               <Reveal delay={0.2} variant="slide-left">
                 <TextReveal
                   text="Lcdo. Jhonny Gutiérrez"
-                  className="font-serif text-4xl font-bold text-gray-900 mb-2 justify-start"
+                  className="font-serif text-3xl font-bold text-gray-900 mb-2 justify-start"
                 />
                 <p className="text-lg text-vinotinto font-medium mb-6">El mentor de tú voz</p>
               </Reveal>

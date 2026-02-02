@@ -43,7 +43,7 @@ const Navbar: React.FC = () => {
             className="flex items-center shrink-0"
           >
             <a href="#" className="flex items-center gap-3">
-              <div className={`relative rounded-full overflow-hidden shadow-md group-hover:shadow-lg transition-all duration-300 transform hover:scale-105 bg-white shrink-0 ${isScrolled ? 'w-16 h-16 md:w-20 md:h-20' : 'w-24 h-24 md:w-36 md:h-36'}`}>
+              <div className={`relative rounded-full overflow-hidden shadow-md group-hover:shadow-lg transition-all duration-300 transform hover:scale-105 bg-white shrink-0 ${isScrolled ? 'w-16 h-16 md:w-20 md:h-20' : 'w-20 h-20 md:w-36 md:h-36'}`}>
                 <img src="/logo.jpg?v=3" alt="Futuristas de la Radio Logo" className="w-full h-full object-cover" />
               </div>
             </a>
