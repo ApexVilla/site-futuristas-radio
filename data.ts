@@ -4,7 +4,7 @@ export const courses: Course[] = [
     {
         id: '1',
         title: 'Locución, Oratoria y Producción', // Shortened title for card, long one in modal maybe? Or just use long one.
-        description: 'Oferta Única: Domina la Locución, Oratoria y Producción para Radio Profesional en un solo programa integral.',
+        description: 'Curso completo, redactado y preparado estilo universitario, con la finalidad de que el alumno aprenda conceptos y técnicas importantes de Comunicación Social, Locución, Oratoria, Dicción, Periodismo y Comunicación Efectiva.',
         icon: 'Mic',
         image: '/course-locution.png',
         rating: 5.0,
@@ -12,16 +12,41 @@ export const courses: Course[] = [
         price: 0,
         isPromo: true,
         benefits: [
-            'Formación integral 3 en 1',
-            'Certificación de alto nivel',
-            'Prácticas intensivas en cabina',
-            'Mentoria personalizada con el Director'
+            'Mejora tu comunicación al hablar frente al público y ante el micrófono',
+            'Desarrollo de habilidades expresivas en el ámbito de la locución y comunicación personal',
+            'Modalidad: Online',
+            'Certificación de alto nivel'
         ],
         learningOutcomes: [
             'Técnicas avanzadas de locución y manejo de voz',
             'Dominio del miedo escénico y oratoria persuasiva',
             'Producción y dirección de programas radiales',
             'Desarrollo de marca personal en medios'
+        ],
+        pensum: [
+            'Locución.',
+            'Oratoria, Dicción.',
+            'Inadecuaciones Léxicas al Hablar.',
+            'Cómo Utilizar Conectores al Hablar.',
+            'La Improvisación.',
+            'Identificaciones de la Radio.',
+            'Leer Correctamente en lo Personal y en Radio (Práctica y Corrección).',
+            'Decodificación de La Lectura.',
+            'Hablar Correctamente y con Elocuencia (Palabras Correctas e Incorrectas).',
+            'Corregir y Perfeccionar las inadecuaciones léxicas al hablar (Ejercicios, Audios y Práctica).',
+            'Periodismo: Tipos de Noticiarios en Radio y Narración de Noticias (Práctica).',
+            'Redactar y Grabar varias formas de Spot Publicitario para Radio.',
+            'Producción y Redacción de Diferentes Tipos de Programas de Radio.',
+            'Redactar, producir y grabar un programa de Radio.',
+            'Ética de un Comunicador y Locutor(a) Profesional.',
+            'Legislación de la Radio en Venezuela.',
+            'Práctica de Ejercicios de Lectura, Dicción, Articulación, Oratoria, Respiración Diafragmática, Tips y Mucho Más.'
+        ],
+        observations: [
+            'El alumno trabajará con cada guía en físico por materia enviada digitalmente.',
+            'Se enviarán audios con explicación de cada punto por materias y ejemplos grabados por el Profesor Jhonny Gutiérrez.',
+            'Utilizamos material audiovisual: Videos explicativos y diapositivas.',
+            'Al final del curso, el alumno debe realizar y entregar 2 asignaciones como proyecto final para graduarse.'
         ]
     },
     {

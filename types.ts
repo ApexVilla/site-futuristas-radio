@@ -8,6 +8,8 @@ export interface Course {
   students?: number;
   benefits?: string[];
   learningOutcomes?: string[];
+  pensum?: string[];
+  observations?: string[];
   price?: number;
   isPromo?: boolean;
 }
