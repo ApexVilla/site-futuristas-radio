@@ -16,7 +16,7 @@ const Director: React.FC = () => {
                 <Reveal width="100%" variant="slide-right" duration={0.8} className="h-full">
                   <img
                     src="/director.png"
-                    alt="Lcdo. Jhonny Gutiérrez"
+                    alt="El Lcdo. Jhonny Gutiérrez"
                     loading="lazy"
                     className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
                   />
@@ -46,7 +46,7 @@ const Director: React.FC = () => {
 
               <Reveal delay={0.2} variant="slide-left">
                 <TextReveal
-                  text="Lcdo. Jhonny Gutiérrez"
+                  text="El Lcdo. Jhonny Gutiérrez"
                   className="font-serif text-2xl font-bold text-gray-900 mb-2 justify-start"
                 />
                 <p className="text-lg text-vinotinto font-medium mb-6">El mentor de tú voz</p>
@@ -54,7 +54,7 @@ const Director: React.FC = () => {
 
               <Reveal delay={0.4} variant="fade-up">
                 <p className="text-gray-600 mb-8 leading-relaxed font-bold">
-                  Con una destacada trayectoria en los medios, Lcdo. Jhonny Gutiérrez lidera Futuristas de la Radio con la visión de potenciar el talento de cada estudiante. Su experiencia garantiza una formación de alto nivel, práctica y orientada al éxito profesional. Egresado y Certificado por dos prestigiosas universidades en Venezuela 🇻🇪 La Universidad Central de Venezuela y la Universidad del Zulia, así como de la Universidad Tecnológica Metropolitana de Potosí y la Universidad Bolivariana de Ecuador.
+                  Con una destacada trayectoria en los medios, El Lcdo. Jhonny Gutiérrez lidera Futuristas de la Radio con la visión de potenciar el talento de cada estudiante. Su experiencia garantiza una formación de alto nivel, práctica y orientada al éxito profesional. Egresado y Certificado por dos prestigiosas universidades en Venezuela La Universidad Central de Venezuela y la Universidad del Zulia, así como de la Universidad Tecnológica Metropolitana de Potosí y la Universidad Bolivariana de Ecuador.
                 </p>
               </Reveal>
 

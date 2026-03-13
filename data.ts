@@ -180,4 +180,12 @@ export const initialGraduates: Graduate[] = [
         comment: 'Excelentes profesores y ambiente de aprendizaje.',
         image: '/graduado-3.png'
     },
+    {
+        id: '8',
+        name: 'Graduado',
+        courseId: '1',
+        graduationDate: '2025-01-15',
+        comment: 'Una experiencia única que transformó mi carrera.',
+        image: '/9b562520-ea63-48d5-ac2e-eb784b8031f5.jpeg'
+    },
 ];
