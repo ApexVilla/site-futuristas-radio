@@ -93,28 +93,7 @@ export const courses: Course[] = [
             'Entrevistas y guiones para audio'
         ]
     },
-    {
-        id: '6',
-        title: 'Spot Publicitario',
-        description: 'Técnicas de interpretación comercial para Radio, TV y Redes Sociales.',
-        icon: 'Tv',
-        image: '/course-spot.png',
-        rating: 4.7,
-        students: 340,
-        price: 0,
-        benefits: [
-            'Portafolio de demos comerciales',
-            'Trabajo como talento de voz freelance',
-            'Versatilidad de estilos (Promo, Institucional, Caracterización)',
-            'Manejo de intenciones de venta'
-        ],
-        learningOutcomes: [
-            'Interpretación de guiones publicitarios',
-            'Matices y colores de la voz',
-            'Sincronización (Lip-sync)',
-            'Grabación de demos de alta calidad'
-        ]
-    },
+
     {
         id: '8',
         title: 'Periodismo',
