@@ -92,9 +92,6 @@ const Courses: React.FC = () => {
                     className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-70 group-hover:opacity-50 transition-opacity duration-500" />
-                  <div className="absolute top-6 right-6 bg-white/10 backdrop-blur-xl border border-white/20 p-4 rounded-2xl text-white shadow-2xl z-10 transform group-hover:rotate-12 transition-all duration-500">
-                    {course.icon && getIcon(course.icon)}
-                  </div>
                 </div>
 
                 <div className="p-10 flex flex-col flex-grow">
