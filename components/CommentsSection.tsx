@@ -58,36 +58,8 @@ const CommentsSection: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                    {/* Left Info Card */}
-                    <div className="lg:col-span-4 xl:col-span-3">
-                        <Reveal variant="fade-right">
-                            <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.05)] h-full">
-                                <div className="bg-vinotinto p-4 rounded-2xl inline-block mb-6 shadow-lg shadow-vinotinto/20">
-                                    <h3 className="text-white font-serif text-2xl font-bold">¡Participa!</h3>
-                                </div>
-                                <p className="text-gray-600 text-lg mb-8 leading-relaxed">
-                                    Estamos aquí para escucharte. Tu retroalimentación nos ayuda a ofrecerte una formación de excelencia.
-                                </p>
-                                <div className="space-y-4">
-                                    <div className="flex items-center gap-4 p-4 rounded-xl bg-blue-50/50 border border-blue-100 group hover:bg-blue-50 transition-colors">
-                                        <div className="w-3 h-3 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
-                                        <span className="text-blue-900 font-bold uppercase tracking-widest text-[10px]">Comentarios generales</span>
-                                    </div>
-                                    <div className="flex items-center gap-4 p-4 rounded-xl bg-yellow-50/50 border border-yellow-100 group hover:bg-yellow-50 transition-colors">
-                                        <div className="w-3 h-3 rounded-full bg-yellow-500 shadow-[0_0_10px_rgba(234,179,8,0.5)]"></div>
-                                        <span className="text-yellow-900 font-bold uppercase tracking-widest text-[10px]">Sugerencias Directas</span>
-                                    </div>
-                                    <div className="flex items-center gap-4 p-4 rounded-xl bg-orange-50/50 border border-orange-100 group hover:bg-orange-50 transition-colors">
-                                        <div className="w-3 h-3 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div>
-                                        <span className="text-orange-900 font-bold uppercase tracking-widest text-[10px]">Dudas y Preguntas</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </Reveal>
-                    </div>
-
-                    {/* Right Form & List Area */}
-                    <div className="lg:col-span-8 xl:col-span-9 space-y-12">
+                    {/* Center Form & List Area */}
+                    <div className="lg:col-span-12 max-w-4xl mx-auto w-full space-y-12">
                         <Reveal variant="fade-up" delay={0.2}>
                             <div className="bg-white rounded-3xl shadow-[0_20px_50px_-20px_rgba(0,0,0,0.08)] border border-gray-100 overflow-hidden">
                                 <div className="bg-gray-50 border-b border-gray-100 px-8 py-4">
