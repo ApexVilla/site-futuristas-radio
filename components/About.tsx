@@ -1,5 +1,6 @@
 import React from 'react';
 import { Mic2, Award, Users, BookOpen } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { Reveal } from './Reveal';
 
 const About: React.FC = () => {
@@ -94,26 +95,46 @@ const About: React.FC = () => {
             {/* Floating Stats */}
             <div className="absolute -bottom-24 -left-6 md:-left-12 hidden md:block z-10">
               <Reveal delay={0.8} variant="zoom-in">
-                <div className="bg-white p-6 rounded-xl shadow-xl border border-gray-100 max-w-xs">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="bg-red-50 p-3 rounded-full text-vinotinto">
-                      <Award size={24} />
+                <motion.div
+                  whileHover={{ y: -5, scale: 1.02 }}
+                  className="relative group lg:max-w-xs"
+                >
+                  {/* Decorative Gradient Border Glow */}
+                  <div className="absolute -inset-0.5 bg-gradient-to-r from-vinotinto to-red-500 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+
+                  <div className="relative bg-white/80 backdrop-blur-xl p-8 rounded-2xl shadow-[0_20px_50px_rgba(114,47,55,0.15)] border border-white/50 flex flex-col gap-6">
+                    {/* Stat 1 */}
+                    <div className="flex items-center gap-5">
+                      <div className="relative">
+                        <div className="absolute inset-0 bg-vinotinto/20 blur-lg rounded-full"></div>
+                        <div className="relative bg-gradient-to-br from-vinotinto/10 to-red-50 p-4 rounded-xl text-vinotinto shadow-inner border border-vinotinto/5">
+                          <Award size={28} strokeWidth={1.5} />
+                        </div>
+                      </div>
+                      <div className="flex flex-col">
+                        <span className="text-4xl font-bold text-gray-900 tracking-tighter">21+</span>
+                        <span className="text-[10px] text-vinotinto/60 font-bold uppercase tracking-[0.2em]">Años de experiencia</span>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-3xl font-bold text-gray-900">21+</p>
-                      <p className="text-xs text-gray-500 uppercase tracking-wide">Años de experiencia</p>
+
+                    {/* Divider */}
+                    <div className="h-px w-full bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+
+                    {/* Stat 2 */}
+                    <div className="flex items-center gap-5">
+                      <div className="relative">
+                        <div className="absolute inset-0 bg-red-500/10 blur-lg rounded-full"></div>
+                        <div className="relative bg-gradient-to-br from-red-50 to-white p-4 rounded-xl text-vinotinto shadow-inner border border-red-100">
+                          <Users size={28} strokeWidth={1.5} />
+                        </div>
+                      </div>
+                      <div className="flex flex-col">
+                        <span className="text-4xl font-bold text-gray-900 tracking-tighter">1000+</span>
+                        <span className="text-[10px] text-vinotinto/60 font-bold uppercase tracking-[0.2em]">Egresados Exitosos</span>
+                      </div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4">
-                    <div className="bg-red-50 p-3 rounded-full text-vinotinto">
-                      <Users size={24} />
-                    </div>
-                    <div>
-                      <p className="text-3xl font-bold text-gray-900">1000+</p>
-                      <p className="text-xs text-gray-500 uppercase tracking-wide">Egresados Exitosos</p>
-                    </div>
-                  </div>
-                </div>
+                </motion.div>
               </Reveal>
             </div>
           </div>

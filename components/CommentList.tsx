@@ -42,7 +42,7 @@ const CommentList: React.FC<CommentListProps> = ({ comments }) => {
     }
 
     return (
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {comments.map((comment, index) => (
                 <Reveal key={comment.id} delay={index * 0.1} variant="fade-up">
                     <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">

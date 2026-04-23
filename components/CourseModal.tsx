@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle2, BookOpen, Star } from 'lucide-react';
+import { X, CheckCircle2, BookOpen, Star, ArrowRight } from 'lucide-react';
 import { Course } from '../types';
 
 interface CourseModalProps {
@@ -34,129 +34,134 @@ const CourseModal: React.FC<CourseModalProps> = ({ course, isOpen, onClose }) =>
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={onClose}
-                        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto"
+                        className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 md:p-8"
                     >
                         {/* Modal Container */}
                         <motion.div
-                            initial={{ scale: 0.9, opacity: 0, y: 20 }}
+                            initial={{ scale: 0.9, opacity: 0, y: 40 }}
                             animate={{ scale: 1, opacity: 1, y: 0 }}
-                            exit={{ scale: 0.9, opacity: 0, y: 20 }}
+                            exit={{ scale: 0.9, opacity: 0, y: 40 }}
+                            transition={{ type: "spring", damping: 25, stiffness: 300 }}
                             onClick={(e) => e.stopPropagation()}
-                            className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden relative flex flex-col md:flex-row max-h-[90vh]"
+                            className="bg-white w-full max-w-5xl rounded-[2rem] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] overflow-hidden relative flex flex-col md:flex-row max-h-[90vh] border border-white/20"
                         >
                             {/* Close Button */}
                             <button
                                 onClick={onClose}
-                                className="absolute top-4 right-4 z-10 p-2 bg-black/20 hover:bg-black/40 rounded-full text-white transition-colors"
+                                className="absolute top-6 right-6 z-50 p-3 bg-white hover:bg-gray-100 shadow-xl rounded-full text-gray-900 border border-gray-100 transition-all duration-300 active:scale-90 group"
+                                aria-label="Cerrar modal"
                             >
-                                <X size={20} />
+                                <X size={24} className="group-hover:rotate-90 transition-transform duration-300" />
                             </button>
 
                             {/* Image Section (Left/Top) */}
-                            <div className="w-full md:w-2/5 relative h-48 md:h-auto">
+                            <div className="w-full md:w-[40%] relative min-h-[300px] md:h-auto overflow-hidden">
                                 <img
                                     src={course.image}
                                     alt={course.title}
-                                    className="w-full h-full object-cover"
+                                    className="w-full h-full object-cover scale-105 transition-transform duration-[2s] hover:scale-100"
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6 md:p-8">
-                                    <h3 className="text-white font-serif text-2xl md:text-3xl font-bold mb-2">
+                                <div className="absolute inset-0 bg-gradient-to-t from-vinotinto/90 via-vinotinto/40 to-transparent flex flex-col justify-end p-8 md:p-12">
+                                    <motion.h3 
+                                        initial={{ opacity: 0, x: -20 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        transition={{ delay: 0.2 }}
+                                        className="text-white font-serif text-3xl md:text-5xl font-bold mb-6 leading-tight drop-shadow-2xl"
+                                    >
                                         {course.title}
-                                    </h3>
-                                    <div className="flex flex-col gap-1">
-                                        <div className="flex items-center gap-2 text-yellow-400 font-bold">
-                                            <Star size={18} fill="currentColor" />
-                                            <span>{course.rating} / 5.0</span>
+                                    </motion.h3>
+                                    <div className="flex flex-col gap-4">
+                                        <div className="flex items-center gap-3 text-yellow-400 font-black text-lg">
+                                            <Star size={20} fill="currentColor" />
+                                            <span className="tracking-tighter">{course.rating} / 5.0 Rating</span>
                                         </div>
-                                        <div className="text-white font-medium bg-red-600/80 backdrop-blur-sm px-3 py-1 rounded-full self-start inline-block">
-                                            Valor: ${course.price}
+                                        <div className="group relative self-start">
+                                            <div className="absolute -inset-1 bg-gradient-to-r from-red-500 to-yellow-500 rounded-2xl blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                                            <div className="relative text-white font-black bg-black/40 backdrop-blur-xl px-6 py-3 rounded-2xl border border-white/20 text-xl tracking-tighter">
+                                                Valor: <span className="text-red-400">${course.price}</span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Content Section (Right/Bottom) */}
-                            <div className="w-full md:w-3/5 p-6 md:p-8 overflow-y-auto custom-scrollbar">
-
-                                <h4 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                                    <BookOpen className="text-vinotinto" size={24} />
-                                    Lo que aprenderás
-                                </h4>
-
-                                {course.learningOutcomes && course.learningOutcomes.length > 0 ? (
-                                    <ul className="grid grid-cols-1 gap-3 mb-8">
-                                        {course.learningOutcomes.map((item, idx) => (
-                                            <li key={idx} className="flex items-start gap-3 text-gray-700 text-sm md:text-base bg-gray-50 p-3 rounded-lg border border-gray-100">
-                                                <CheckCircle2 className="text-green-600 flex-shrink-0 mt-0.5" size={18} />
-                                                <span>{item}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                ) : (
-                                    <p className="text-gray-500 italic mb-8">Contenido detallado próximamente.</p>
-                                )}
-
-                                {course.pensum && course.pensum.length > 0 && (
-                                    <>
-                                        <h4 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-book-text text-vinotinto"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /><path d="M8 7h6" /><path d="M8 11h8" /></svg>
-                                            Pensum
+                            <div className="w-full md:w-[60%] p-8 md:p-16 overflow-y-auto custom-scrollbar bg-gradient-to-br from-white to-gray-50/50">
+                                <div className="space-y-12">
+                                    {/* Learning Outcomes */}
+                                    <section>
+                                        <h4 className="text-xs font-black text-vinotinto/40 uppercase tracking-[0.4em] mb-6 flex items-center gap-4">
+                                            <span>Capacidades</span>
+                                            <div className="h-px flex-grow bg-vinotinto/10"></div>
                                         </h4>
-                                        <ul className="grid grid-cols-1 gap-3 mb-8">
-                                            {course.pensum.map((item, idx) => (
-                                                <li key={idx} className="flex items-start gap-3 text-gray-700 text-sm md:text-base bg-gray-50 p-3 rounded-lg border border-gray-100">
-                                                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-vinotinto/10 text-vinotinto font-bold flex-shrink-0 text-xs mt-0.5">{idx + 1}</span>
-                                                    <span>{item}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </>
-                                )}
-
-                                <h4 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                                    <Star className="text-yellow-500" size={24} />
-                                    Beneficios del curso
-                                </h4>
-
-                                {course.benefits && course.benefits.length > 0 ? (
-                                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-                                        {course.benefits.map((item, idx) => (
-                                            <li key={idx} className="flex items-center gap-2 text-gray-700 text-sm font-medium">
-                                                <span className="w-2 h-2 bg-vinotinto rounded-full flex-shrink-0"></span>
-                                                {item}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                ) : (
-                                    <p className="text-gray-500 italic mb-8">Información de beneficios detallada próximamente.</p>
-                                )}
-
-                                {course.observations && course.observations.length > 0 && (
-                                    <>
-                                        <h4 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-info text-blue-500"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
-                                            Observaciones y Modalidad
+                                        <h4 className="text-2xl font-serif font-bold text-gray-900 mb-6 flex items-center gap-3">
+                                            <BookOpen className="text-vinotinto" size={28} />
+                                            Lo que aprenderás
                                         </h4>
-                                        <ul className="grid grid-cols-1 gap-3 mb-8">
-                                            {course.observations.map((item, idx) => (
-                                                <li key={idx} className="flex items-start gap-3 text-gray-700 text-sm md:text-base bg-blue-50 p-3 rounded-lg border border-blue-100">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right text-blue-500 flex-shrink-0 mt-0.5"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-                                                    <span>{item}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </>
-                                )}
 
-                                <div className="mt-auto pt-6 border-t border-gray-100 flex justify-end">
-                                    <a
-                                        href="https://wa.me/584121110878?text=Hola,%20me%20interesa%20inscribirme%20en%20el%20curso%20de%20"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="px-6 py-3 bg-vinotinto text-white rounded-lg font-bold hover:bg-vinotinto-dark transition-colors shadow-lg shadow-vinotinto/30 flex items-center gap-2"
-                                    >
-                                        Inscribirme ahora
-                                    </a>
+                                        {course.learningOutcomes && course.learningOutcomes.length > 0 ? (
+                                            <div className="grid grid-cols-1 gap-4">
+                                                {course.learningOutcomes.map((item, idx) => (
+                                                    <motion.div
+                                                        key={idx}
+                                                        initial={{ opacity: 0, y: 10 }}
+                                                        animate={{ opacity: 1, y: 0 }}
+                                                        transition={{ delay: 0.1 * idx + 0.3 }}
+                                                        className="flex items-start gap-4 text-gray-700 text-base bg-white p-5 rounded-2xl shadow-sm border border-gray-100/50 hover:shadow-md hover:border-vinotinto/10 transition-all duration-300 group"
+                                                    >
+                                                        <div className="bg-green-50 p-1 rounded-full group-hover:bg-green-100 transition-colors">
+                                                            <CheckCircle2 className="text-green-600 flex-shrink-0" size={20} />
+                                                        </div>
+                                                        <span className="leading-relaxed">{item}</span>
+                                                    </motion.div>
+                                                ))}
+                                            </div>
+                                        ) : (
+                                            <p className="text-gray-400 italic">Contenido detallado próximamente.</p>
+                                        )}
+                                    </section>
+
+                                    {/* Pensum Section */}
+                                    {course.pensum && course.pensum.length > 0 && (
+                                        <section>
+                                            <h4 className="text-xs font-black text-vinotinto/40 uppercase tracking-[0.4em] mb-6 flex items-center gap-4">
+                                                <span>Programa del Curso</span>
+                                                <div className="h-px flex-grow bg-vinotinto/10"></div>
+                                            </h4>
+                                            <div className="space-y-3">
+                                                {course.pensum.map((item, idx) => (
+                                                    <motion.li
+                                                        key={idx}
+                                                        initial={{ opacity: 0, x: -10 }}
+                                                        animate={{ opacity: 1, x: 0 }}
+                                                        transition={{ delay: 0.05 * idx + 0.4 }}
+                                                        className="flex items-center gap-4 text-gray-700 font-medium list-none bg-gray-50/50 p-4 rounded-xl border border-transparent hover:border-vinotinto/20 hover:bg-white transition-all"
+                                                    >
+                                                        <span className="flex items-center justify-center w-8 h-8 rounded-xl bg-vinotinto text-white font-bold flex-shrink-0 text-sm shadow-lg shadow-vinotinto/20">{idx + 1}</span>
+                                                        <span className="text-sm md:text-base">{item}</span>
+                                                    </motion.li>
+                                                ))}
+                                            </div>
+                                        </section>
+                                    )}
+
+                                    {/* Footer / CTA */}
+                                    <div className="sticky bottom-0 bg-gradient-to-t from-gray-50 via-gray-50 to-transparent pt-12 pb-2">
+                                        <div className="relative group">
+                                            <div className="absolute -inset-1 bg-gradient-to-r from-vinotinto to-red-500 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000 group-hover:duration-200"></div>
+                                            <a
+                                                href={`https://wa.me/584121110878?text=Hola,%20me%20interesa%20inscribirme%20en%20el%20curso%20de%20${encodeURIComponent(course.title)}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="relative w-full py-5 bg-vinotinto text-white rounded-2xl font-black text-lg hover:bg-vinotinto-dark transition-all duration-300 shadow-2xl flex items-center justify-center gap-3 uppercase tracking-widest overflow-hidden"
+                                            >
+                                                <span>Inscribirme ahora</span>
+                                                <div className="bg-white/20 p-2 rounded-lg">
+                                                    <ArrowRight size={20} />
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </motion.div>
