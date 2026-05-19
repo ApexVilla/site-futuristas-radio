@@ -46,7 +46,7 @@ const Director: React.FC = () => {
               </Reveal>
 
               <Reveal delay={0.2} variant="fade-up">
-                <h2 className="font-serif text-3xl md:text-5xl font-bold text-gray-900 mb-2 leading-tight">
+                <h2 className="font-serif text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-2 leading-tight whitespace-nowrap">
                   Lcdo. Jhonny Gutiérrez
                 </h2>
                 <p className="text-xl text-vinotinto font-semibold mb-8 tracking-tight">El mentor de tu voz</p>

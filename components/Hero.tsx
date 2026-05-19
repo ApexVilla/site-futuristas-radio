@@ -26,18 +26,17 @@ const Hero: React.FC = () => {
 
         <Reveal delay={0.2} variant="slide-right">
           <div className="flex justify-center mb-6">
-            <TextReveal
-              text='Academia " Futuristas de la Radio"'
-              as="h1"
-              className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-wide text-balance drop-shadow-lg"
-            />
+            <h1 className="font-serif font-bold leading-tight tracking-wide drop-shadow-lg text-center">
+              <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl whitespace-nowrap">Academia de Locución</span>
+              <span className="block text-3xl sm:text-5xl md:text-6xl lg:text-7xl whitespace-nowrap">"Futuristas de la Radio"</span>
+            </h1>
           </div>
         </Reveal>
 
         <Reveal delay={0.4} variant="blur-in">
           <p className="text-lg md:text-2xl text-gray-200 mb-10 font-light max-w-3xl mx-auto text-balance leading-relaxed">
             Formación profesional en locución, Oratoria, Comunicación Efectiva, producción para Radio y Periodismo.
-            <strong className="block mt-2 font-medium text-white">Fórmate y Potencia tú talento con los mejores.</strong>
+            <strong className="block mt-2 font-medium text-white">Fórmate y potencia tu talento con los mejores.</strong>
           </p>
         </Reveal>
 
