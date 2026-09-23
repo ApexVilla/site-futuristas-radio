@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Mic, Speech, BookA, Radio, Podcast, Tv, UserCheck, Newspaper, ArrowRight, Star, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Reveal } from './Reveal';
 import { TextReveal } from './TextReveal';
 import { courses } from '../data';
-import CourseModal from './CourseModal';
-import { Course } from '../types';
+import { Link } from './Router';
 
 const getIcon = (name: string) => {
   const icons: { [key: string]: React.ReactNode } = {
@@ -21,44 +20,31 @@ const getIcon = (name: string) => {
   return icons[name] || <Mic size={24} />;
 };
 
-const Courses: React.FC = () => {
-  const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleOpenModal = (course: Course) => {
-    setSelectedCourse(course);
-    setIsModalOpen(true);
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-    setTimeout(() => setSelectedCourse(null), 300); // Clear data after animation
-  };
-
+export const Courses: React.FC = () => {
   return (
-    <section id="courses" className="py-24 bg-gray-50">
+    <section id="courses" className="py-24 bg-gradient-to-b from-[#1C1D21] to-[#121316] text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <Reveal variant="zoom-in">
             <div className="flex flex-col items-center gap-2 mb-4">
-              <TextReveal
-                text="Nuestra Oferta"
-                className="font-serif text-3xl md:text-5xl font-bold text-gray-900"
-              />
-              <TextReveal
-                text="Académica"
-                className="font-serif text-3xl md:text-5xl font-bold text-vinotinto"
-                delay={0.5}
-              />
-              <TextReveal
-                text="Cursos Presenciales y Online"
-                className="font-serif text-2xl md:text-5xl font-bold text-vinotinto"
-                delay={0.7}
-              />
+              <span className="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#800020]/25 text-[#D4AF37] border border-[#D4AF37]/20 inline-block mb-2">
+                Programas de Capacitación
+              </span>
+              <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 mb-2">
+                <TextReveal
+                  text="Nuestra Oferta"
+                  className="font-serif text-3xl md:text-5xl font-bold text-white"
+                />
+                <TextReveal
+                  text="Académica"
+                  className="font-serif text-3xl md:text-5xl font-bold text-[#D4AF37]"
+                  delay={0.5}
+                />
+              </div>
+              <p className="text-lg text-gray-400">
+                Programas de excelencia certificada, presenciales y online, diseñados para potenciar tus habilidades de locución, oratoria y contenidos digitales.
+              </p>
             </div>
-            <p className="text-lg text-gray-600">
-              Programas de excelencia diseñados para que tú potencies tus habilidades comunicativas y alcances el máximo nivel profesional.
-            </p>
           </Reveal>
         </div>
 
@@ -67,18 +53,18 @@ const Courses: React.FC = () => {
             <Reveal key={course.id} delay={0.1 * index} variant="fade-up" className="h-full">
               <motion.div
                 whileHover={{ y: -12, transition: { duration: 0.4, ease: "easeOut" } }}
-                className={`group bg-white rounded-3xl shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-[0_40px_80px_-15px_rgba(114,47,55,0.3)] transition-all duration-500 border h-full flex flex-col overflow-hidden relative ${course.isPromo ? 'border-red-500 ring-8 ring-red-500/5 md:scale-[1.02] z-10' : 'border-gray-100'}`}
+                className={`group bg-[#1C1D21]/90 rounded-3xl shadow-[0_10px_40px_-15px_rgba(0,0,0,0.3)] hover:shadow-[0_40px_80px_-15px_rgba(128,0,32,0.4)] transition-all duration-500 border h-full flex flex-col overflow-hidden relative ${course.isPromo ? 'border-[#D4AF37]/60 ring-8 ring-[#D4AF37]/5 md:scale-[1.02] z-10' : 'border-white/5'}`}
               >
                 {/* Promo Badge */}
                 {course.isPromo && (
-                  <div className="absolute top-0 inset-x-0 bg-gradient-to-r from-red-600 via-vinotinto to-red-600 text-white text-[11px] font-black py-2 text-center uppercase tracking-[0.3em] shadow-lg z-30 animate-gradient-x">
-                    Oferta Única 3 en 1
+                  <div className="absolute top-0 inset-x-0 bg-gradient-to-r from-[#800020] via-[#D4AF37] to-[#800020] text-[#121316] text-[11px] font-black py-2 text-center uppercase tracking-[0.3em] shadow-lg z-30 font-semibold">
+                    Oferta Única de Temporada
                   </div>
                 )}
 
                 {/* Popular Badge */}
                 {!course.isPromo && course.students && course.students > 800 && (
-                  <div className="absolute top-6 left-6 z-20 bg-yellow-400 text-yellow-900 text-[11px] font-black px-4 py-2 rounded-full shadow-[0_6px_16px_rgba(250,204,21,0.5)] uppercase tracking-wider">
+                  <div className="absolute top-6 left-6 z-20 bg-[#D4AF37] text-[#121316] text-[11px] font-black px-4 py-2 rounded-full shadow-lg uppercase tracking-wider font-semibold">
                     Más Solicitado
                   </div>
                 )}
@@ -90,56 +76,53 @@ const Courses: React.FC = () => {
                     alt={course.title}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = '/course-locution.png';
+                    }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-70 group-hover:opacity-50 transition-opacity duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1C1D21] via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500" />
                   <div className="absolute top-6 right-6 bg-white/10 backdrop-blur-xl border border-white/20 p-4 rounded-2xl text-white shadow-2xl z-10 transform group-hover:rotate-12 transition-all duration-500">
                     {course.icon && getIcon(course.icon)}
                   </div>
                 </div>
 
-                <div className="p-10 flex flex-col flex-grow">
-                  <div className="flex items-center gap-6 mb-6 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400">
-                    <div className="flex items-center gap-2 text-yellow-500">
-                      <Star size={16} fill="currentColor" />
-                      <span>{course.rating.toFixed(1)}</span>
+                <div className="p-8 md:p-10 flex flex-col flex-grow">
+                  <div className="flex items-center gap-6 mb-6 text-[12px] font-black uppercase tracking-[0.2em] text-gray-500">
+                    <div className="flex items-center gap-2 text-[#D4AF37]">
+                      <Star size={16} fill="currentColor" className="text-[#D4AF37]" />
+                      <span>{(course.rating || 5.0).toFixed(1)}</span>
                     </div>
-                    <div className="flex items-center gap-2 grayscale group-hover:grayscale-0 transition-all duration-700">
-                      <Users size={16} className="text-vinotinto" />
-                      <span>{course.students} alumnos</span>
+                    <div className="flex items-center gap-2">
+                      <Users size={16} className="text-[#D4AF37]" />
+                      <span>{course.students || 100}+ alumnos</span>
                     </div>
                   </div>
 
-                  <h3 className="font-serif font-bold text-2xl md:text-3xl text-gray-900 mb-4 group-hover:text-vinotinto transition-colors duration-300 leading-tight">
+                  <h3 className="font-serif font-bold text-2xl md:text-3xl text-white mb-4 group-hover:text-[#D4AF37] transition-colors duration-300 leading-tight">
                     {course.title}
                   </h3>
-                  <p className="text-gray-500 mb-10 text-base leading-relaxed flex-grow line-clamp-3">
+                  <p className="text-gray-400 mb-10 text-sm leading-relaxed flex-grow line-clamp-3">
                     {course.description}
                   </p>
                   
-                  <button
-                    onClick={() => handleOpenModal(course)}
-                    className="group/btn relative flex items-center justify-between w-full p-5 rounded-2xl bg-gray-50 hover:bg-vinotinto transition-all duration-500 mt-auto border border-gray-100 overflow-hidden"
+                  <Link
+                    to={`/cursos/${course.slug}`}
+                    className="group/btn relative flex items-center justify-between w-full p-5 rounded-2xl bg-[#121316] hover:bg-[#800020] transition-all duration-500 mt-auto border border-white/5 overflow-hidden"
                   >
-                    <div className="absolute inset-0 bg-white/10 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-500"></div>
-                    <span className="relative z-10 text-xs font-black text-gray-900 group-hover/btn:text-white uppercase tracking-[0.2em] transition-colors">
-                      Más información
+                    <div className="absolute inset-0 bg-white/5 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-500"></div>
+                    <span className="relative z-10 text-xs font-black text-white uppercase tracking-[0.2em] transition-colors group-hover/btn:text-[#D4AF37] font-semibold">
+                      Ver Detalles del Curso
                     </span>
-                    <div className="relative z-10 bg-white group-hover/btn:bg-white/20 p-3 rounded-xl transition-all duration-500 shadow-sm">
-                      <ArrowRight size={20} className="text-vinotinto group-hover/btn:text-white transform group-hover/btn:translate-x-1 transition-all" />
+                    <div className="relative z-10 bg-white/5 group-hover/btn:bg-white/20 p-3 rounded-xl transition-all duration-500 shadow-sm">
+                      <ArrowRight size={20} className="text-[#D4AF37] group-hover/btn:text-white transform group-hover/btn:translate-x-1 transition-all" />
                     </div>
-                  </button>
+                  </Link>
                 </div>
               </motion.div>
             </Reveal>
           ))}
         </div>
       </div>
-
-      <CourseModal
-        course={selectedCourse}
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-      />
     </section >
   );
 };

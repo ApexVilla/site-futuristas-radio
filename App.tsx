@@ -1,32 +1,30 @@
 import React from 'react';
+import { RouterProvider, Routes, Route } from './components/Router';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Courses from './components/Courses';
-import Audience from './components/Audience';
-import Director from './components/Director';
-import Graduates from './components/Graduates';
-
-import CommentsSection from './components/CommentsSection';
+import { Homepage } from './pages/Homepage';
+import { CourseDetail } from './pages/CourseDetail';
+import { BlogMain } from './pages/BlogMain';
+import { BlogPost } from './pages/BlogPost';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 
 const App: React.FC = () => {
   return (
-    <div className="font-sans text-gray-900 bg-white">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Audience />
-        <Courses />
-        <Graduates />
-        <Director />
-        <CommentsSection />
-      </main>
-      <Footer />
-      <FloatingWhatsApp />
-    </div>
+    <RouterProvider>
+      <div className="font-sans text-white bg-[#121316] min-h-screen flex flex-col justify-between">
+        <Navbar />
+        <main className="flex-grow">
+          <Routes fallback={<Homepage />}>
+            <Route path="/" element={<Homepage />} />
+            <Route path="/cursos/:slug" element={<CourseDetail />} />
+            <Route path="/blog" element={<BlogMain />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+          </Routes>
+        </main>
+        <Footer />
+        <FloatingWhatsApp />
+      </div>
+    </RouterProvider>
   );
 };
 

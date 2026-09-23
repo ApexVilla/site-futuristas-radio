@@ -12,11 +12,19 @@ export interface Course {
   observations?: string[];
   price?: number;
   isPromo?: boolean;
+  duration?: string;
+  modality?: string;
+  hours?: string;
+  certificateType?: string;
+  slug: string;
+  seoKeywords?: string;
+  seoDescription?: string;
 }
 
 export interface NavItem {
   label: string;
   href: string;
+  isExternalSPA?: boolean;
 }
 
 export interface StatItem {
@@ -41,4 +49,20 @@ export interface Graduate {
   image?: string;
   graduationDate: string;
   comment?: string;
+  rating?: number;
+  role?: string;
+}
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  content: string;
+  category: string;
+  author: string;
+  date: string;
+  image: string;
+  readTime: string;
+  keywords: string;
 }
