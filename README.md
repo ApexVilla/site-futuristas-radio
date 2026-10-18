@@ -15,6 +15,12 @@ View your app in AI Studio: https://ai.studio/apps/drive/1hkfziOXzF3E_CaDGEkqLg2
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Run the app:
    `npm run dev`
+
+This static site does not need an API key. Keep private keys out of frontend
+configuration and browser bundles; any future authenticated integration must
+keep its private credentials on a backend.
+
+To check that the Vite configuration does not inject private API keys:
+`npm run test:security`
