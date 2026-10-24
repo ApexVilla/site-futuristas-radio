@@ -72,10 +72,11 @@ for (const mode of ['development', 'production']) {
     assert.equal(config.define?.['process.env.GEMINI_API_KEY'], undefined);
   });
 
-  test(`${mode}: normal server, React plugin and alias are preserved`, () => {
+  test(`${mode}: local servers use loopback; React plugin and alias are preserved`, () => {
     const { config, reactPlugin } = resolveConfig(mode);
     assert.equal(config.server.port, 3000);
-    assert.equal(config.server.host, '0.0.0.0');
+    assert.equal(config.server.host, '127.0.0.1');
+    assert.equal(config.preview.host, '127.0.0.1');
     assert.equal(config.plugins.length, 1);
     assert.equal(config.plugins[0], reactPlugin);
     assert.equal(config.resolve.alias['@'], projectRoot);

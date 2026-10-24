@@ -5,8 +5,9 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
       server: {
         port: 3000,
-        host: '0.0.0.0',
+        host: '127.0.0.1',
       },
+      preview: { host: '127.0.0.1' },
       plugins: [react()],
       resolve: {
         alias: {
