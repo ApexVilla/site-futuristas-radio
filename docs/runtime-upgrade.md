@@ -262,3 +262,43 @@ fases a partir de `dist-vivo-backup/`, que tem os 31 arquivos de `9653efd`.
 
 **Não verificado:** a versão exata do Tailwind servida pelo CDN. O vivo usava
 o v3 «latest» do Play CDN, e a prova usa 3.4.19.
+
+## CSP na borda (PRJ-000466), publicada em 27/10/2026, 20:16 CET
+
+A política fica no middleware `futuristas-radio-security-headers` do Traefik,
+em `deploy/traefik/dynamic/futuristas-radio.yml` do apex-erp, com guarda em
+`deploy/edge/test_central_ingress_contract.py`. Foi publicada pelo merge
+`cc139879a` na `main`, depois que o dono autorizou na sessão.
+
+```
+default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://api.dicebear.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+```
+
+Ela não leva `'unsafe-inline'` nem `'unsafe-eval'`:
+
+- nada injeta `<style>`, porque o React e o framer-motion usam CSSOM;
+- o JSON-LD do SEO é `application/ld+json`, que não é executado;
+- `api.dicebear.com` é a reserva do `onError` dos depoimentos.
+
+**Prova antes de publicar,** em Traefik v3.7.15 + nginx 1.30.6 isolados
+(`--network none`). Evidência em
+`/root/apex-erp/build/seguranca-futuristas-466-20261027/`.
+
+- Só o header novo muda, em 9 respostas (200/301/403/404), sem erro do Traefik.
+- O e2e em chromium, firefox e webkit, desktop e mobile, percorreu as 15 rotas
+  e os fluxos locais com zero violação.
+  - No WebKit, o `page.screenshot()` do Playwright injeta um `<style>` que a
+    CSP barra; sem screenshot, zero.
+- O controle com política mais estrita gera violação real nos 3 motores.
+- O contrato tem as mesmas 8 falhas pré-existentes, e a guarda nova passa.
+
+**Depois do merge:**
+
+- o Traefik recarregou em cerca de 5 s;
+- a CSP saiu exata em `/`, `/blog`, no JS e no 403;
+- pelo Cloudflare chega um header só;
+- o e2e no domínio real, com o Google Fonts verdadeiro, deu zero violação nos
+  3 motores.
+
+Rollback: `ROLLBACK=1 bash /root/apex-erp/build/seguranca-futuristas-466-20261027/publicar-466.sh`,
+que faz o `git revert -m 1` do merge.
