@@ -96,3 +96,37 @@ Rollback do runtime: restaurar o compose guardado fixando a imagem anterior em
 e repetir a comutação coordenada. O patch reverso deve ser verificado antes de
 qualquer aplicação. A reversão não envolve banco, dados de clientes ou schema.
 Nenhuma dessas ações de publicação/rollback foi executada nesta sessão.
+
+## Publicado em 27/10/2026, 18:55 CET
+
+O dono autorizou a publicação na sessão («pode publicar a 448 no Futuristas»).
+Ela rodou por `/root/apex-erp/build/seguranca-futuristas-448-20261027/publicar-448.sh`,
+que tem três modos: sem argumento só confere as guardas, `APLICAR=1` publica e
+`ROLLBACK=1` volta.
+
+**Guardas, todas por conteúdo:**
+- patch `830db0b6…`;
+- compose vivo `134da4f9…`;
+- container na `65645c7b…`, healthy e criado por este compose;
+- imagem nova presente no host;
+- `nginx:1.27-alpine` local ainda na `65645c7b…`, para o rollback;
+- smoke pela origem local.
+
+**Aplicação:**
+- backup em `compose-backup-20261027-185516.yml`;
+- `git apply` deste patch, conferido pelo hash `f19d30b9…`;
+- `compose config` e `compose up -d futuristas-radio-web`, sem `--remove-orphans`.
+
+**Parada:** o único container foi recriado, com aval explícito do dono e sem
+segunda instância na borda. A medição foi de 7 de 54 GETs com 502, em 0,87 s.
+
+**Depois da troca:**
+- container `8d9827e0` healthy em 1.30.6, `nginx -t` ok;
+- 7 rotas 200 com `server: nginx/1.30.6`, HSTS da borda e `/.git/config` 403;
+- vhost, router e dist (31 arquivos) com os mesmos hashes de antes;
+- pelo Cloudflare, 200 nas rotas;
+- smoke Playwright no domínio real idêntico antes × depois: 30/30 rotas e
+  10/10 fluxos, sem método não GET.
+
+**Rollback:** `ROLLBACK=1 bash …/publicar-448.sh`. Ele confere se o compose
+ainda está no estado publicado, aplica o patch reverso e recria o container.
