@@ -206,3 +206,59 @@ Depois da troca:
 
 Rollback: `ROLLBACK=1 bash …/publicar-464.sh`, que volta o vhost `025d7a2e…`
 com reload.
+
+## Dist da auditoria (PRJ-000465), publicado em 27/10/2026, 19:40 CET
+
+O dist servido passou a ser o build do commit `10201ad`, com Tailwind 3.4.19
+compilado, sem `cdn.tailwindcss.com` e sem o import map do `esm.sh`. Ele
+substituiu o build de `9653efd`.
+
+**Procedência.** Um build limpo (`git archive 10201ad` + o lock do commit)
+reproduz os 31 arquivos byte a byte. Entre os dois dists:
+
+- o JS é idêntico (`859dd33b…`), só muda o nome;
+- as 28 imagens/PDF são idênticas;
+- mudam apenas o CSS (406 B com `@tailwind` cru → 55 KB compilado) e o
+  `index.html`.
+
+**Paridade com o CDN.** O CDN não foi acessado: dá 403 a esta máquina, e
+não se contorna. A prova foi por cobertura.
+
+- O DOM é o mesmo nos dois sites, porque o JS é o mesmo.
+- O Play CDN gera CSS para as classes que observa no DOM.
+- Foram coletadas as 630 classes que o DOM usou nas 15 rotas, em desktop e
+  mobile, com rolagem, menu, abas, filtros e formulários locais.
+- O mesmo motor e a mesma config, com essas classes como `content`, geram 686
+  regras. Depois do mesmo minificador do Vite (esbuild, alvo `modules`), as 686
+  estão todas no CSS do candidato.
+- Nenhuma classe com CSS ficou de fora. As 43 classes sem CSS não geram regra em
+  nenhum dos dois: marcadores `lucide-*`, `prose*` (o vivo não carregava o
+  plugin typography) e `duration-400`.
+- As regras próprias do `index.css` não conflitam com utilitários.
+
+**Navegação.** O smoke Playwright passa limpo no candidato e, depois da troca,
+em produção (resultado idêntico):
+
+- 30/30 rotas e 10 fluxos;
+- 0 erro de JS, 0 script externo, 0 overflow.
+
+O vivo antigo falhava por depender do CDN.
+
+**Troca.** Pelo
+`/root/apex-erp/build/seguranca-futuristas-465-20261027/publicar-465.sh`, com
+aval do dono. O compose monta o diretório, então a troca foi por conteúdo e em
+fases:
+
+1. assets novos;
+2. `index.html` por rename atômico;
+3. 60 s de carência;
+4. remoção dos assets antigos.
+
+A troca foi ensaiada antes numa cópia montada da mesma forma. Não houve parada:
+0 de 440 GETs sem 200.
+
+**Rollback:** `ROLLBACK=1 bash …/publicar-465.sh`. Ele faz a mesma troca em
+fases a partir de `dist-vivo-backup/`, que tem os 31 arquivos de `9653efd`.
+
+**Não verificado:** a versão exata do Tailwind servida pelo CDN. O vivo usava
+o v3 «latest» do Play CDN, e a prova usa 3.4.19.
