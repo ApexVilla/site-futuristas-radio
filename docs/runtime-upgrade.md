@@ -71,7 +71,8 @@ imagem:
 - sem `absolute_redirect off`, `/assets` responde 301 para `http://<host>/assets/`.
 
 Os sites irmãos corrigiram os dois em 26/10. Aqui, isso exige recorte próprio,
-porque mexe no vhost vivo.
+porque mexe no vhost vivo. Esse recorte foi publicado em 27/10 pela PRJ-000463:
+ver a última seção.
 
 ## Publicação futura e rollback
 
@@ -130,3 +131,36 @@ segunda instância na borda. A medição foi de 7 de 54 GETs com 502, em 0,87 s.
 
 **Rollback:** `ROLLBACK=1 bash …/publicar-448.sh`. Ele confere se o compose
 ainda está no estado publicado, aplica o patch reverso e recria o container.
+
+## Vhost: server_tokens e absolute_redirect (PRJ-000463), publicado em 27/10/2026, 19:05 CET
+
+O [patch do vhost](runtime-vhost.candidate.patch) acrescenta só `server_tokens off`
+e `absolute_redirect off` ao `default.conf` vivo. Ele leva o sha256 `f3ae0dfe…` a
+`025d7a2e…`, e o reverso volta byte a byte.
+
+A prova foi feita em dois containers isolados na imagem 1.30.6, com o mesmo dist
+vivo, um com o vhost vivo e outro com o candidato. Evidência em
+`/root/apex-erp/build/seguranca-futuristas-463-20261027/prova/`.
+
+- `nginx -T` difere só nas duas diretivas.
+- Dos 49 casos HTTP, 41 são idênticos. Os 8 restantes são páginas de erro e o
+  redirect de diretório, e mudam só no que se pretendia:
+  - sem versão no `Server` e no corpo (7 bytes a menos);
+  - `Location: /assets/` relativo.
+- Nenhum status mudou, e a navegação Playwright é idêntica.
+
+O dono autorizou a publicação na sessão. Ela rodou por
+`/root/apex-erp/build/seguranca-futuristas-463-20261027/publicar-463.sh`, com
+`nginx -t` e reload gracioso, sem recriar o container e sem parada medida
+(0 de 16 GETs sem 200).
+
+Depois da troca:
+
+- pela origem local, as rotas dão 200 com `server: nginx`, HSTS da borda e
+  `/.git/config` 403;
+- `/assets` responde 301 para `/assets/` também pelo Cloudflare;
+- a página de erro não mostra versão;
+- a UI no domínio real ficou idêntica à de antes.
+
+Rollback: `ROLLBACK=1 bash …/publicar-463.sh`, que volta o vhost `f3ae0dfe…`
+com reload.

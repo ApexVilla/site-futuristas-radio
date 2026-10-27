@@ -1,0 +1,17 @@
+--- a/nginx/default.conf
++++ b/nginx/default.conf
+@@ -14,6 +14,14 @@
+ 
+     charset utf-8;
+ 
++    # Nao anunciar a versao do nginx no header Server nem nas paginas de erro
++    # (o Cloudflare ja troca o header, mas a origem responde direto ao Traefik).
++    server_tokens off;
++
++    # Redirect de diretorio (/assets -> /assets/) com Location relativo: o nginx
++    # so ouve http na rede interna, e o Location absoluto saia como http://.
++    absolute_redirect off;
++
+     # ─── Cache ────────────────────────────────────────────────────────────────
+     # HTML sempre revalidado: e o ponto de entrada do SPA e referencia os
+     # assets com hash — cachear forte aqui atrasaria qualquer deploy novo.
