@@ -31,6 +31,48 @@ leitura do vhost atual, publicado apenas em `127.0.0.1`:
 - A suíte de navegação está registrada no relatório da auditoria e em
   `/root/audit-artifacts/futuristas-322-20261024/nginx-candidate-smoke/`.
 
+## Comparação 1.27.5 × 1.30.6 (27/10/2026)
+
+Dois containers descartáveis, um com o digest vivo `65645c7b…` e outro com o
+candidato `47928bf6…`, serviram o **mesmo dist e o mesmo vhost vivos**
+(read-only, só em `127.0.0.1`). Assim, a única variável é a imagem. Evidência em
+`/root/audit-artifacts/futuristas-322-20261024/nginx-compare-20261027/`.
+
+- **Configuração efetiva:** `nginx -T` idêntico byte a byte. Isso inclui
+  `nginx.conf`, `mime.types` e o vhost.
+- **Build:** `nginx -V` difere só na versão, no GCC (14.2 → 15.2) e no OpenSSL
+  (3.3.3 → 3.5.8/3.5.9). O conjunto de módulos compilados é o mesmo.
+- **HTTP:** 49 casos de navegação normal, com GET/HEAD, gzip, `Range`,
+  `If-None-Match`/`If-Modified-Since` e as regras de deny do vhost.
+  - 41 casos têm status, headers (menos `Date`) e corpo idênticos.
+  - Os outros 8 são as páginas de erro embutidas (404/403/301). Elas diferem só
+    no texto `nginx/<versão>`; com a versão normalizada, o corpo é igual.
+  - O header `Server` muda de `nginx/1.27.5` para `nginx/1.30.6`.
+- **Navegação:** o mesmo smoke Playwright, desktop e mobile, deu resultado
+  idêntico nos dois runtimes depois de normalizar a porta: 30/30 rotas 200 e
+  10/10 fluxos.
+  - Os erros `tailwind is not defined` e o overflow aparecem nos dois.
+  - A causa é o dist vivo (9653efd) carregar o Tailwind por CDN, e o smoke
+    bloqueia script externo. Não depende da imagem; o build desta branch já
+    compila o CSS localmente.
+- **Patch:** `git apply --check`, aplicação e reverso refeitos sobre uma cópia
+  do compose vivo (sha256 `134da4f9…`, igual ao snapshot). A cópia volta byte a
+  byte ao original.
+- **Upstream:** em 27/10, `nginx:1.30-alpine` e `nginx:1.30.6-alpine` apontam
+  para o mesmo `47928bf6…`, então o digest fixado é o build mais novo da
+  linha 1.30. É o mesmo digest que roda healthy desde 26/10 em
+  `carlyle-executive-web`, `elsangelamelo-web`, `elsangela-estetica-lp-web` e
+  `apexvilla-web`.
+
+Dois resíduos de vhost são iguais nas duas versões e ficam fora desta troca de
+imagem:
+
+- sem `server_tokens off`, a versão aparece no `Server` e nas páginas de erro;
+- sem `absolute_redirect off`, `/assets` responde 301 para `http://<host>/assets/`.
+
+Os sites irmãos corrigiram os dois em 26/10. Aqui, isso exige recorte próprio,
+porque mexe no vhost vivo.
+
 ## Publicação futura e rollback
 
 Esta etapa termina na entrega do patch local. Para publicar, coordenar primeiro
