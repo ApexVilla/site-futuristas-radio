@@ -164,3 +164,45 @@ Depois da troca:
 
 Rollback: `ROLLBACK=1 bash …/publicar-463.sh`, que volta o vhost `f3ae0dfe…`
 com reload.
+
+## Vhost: bloqueio amplo de dotfiles (PRJ-000464), publicado em 27/10/2026, 19:14 CET
+
+O [patch](runtime-vhost-dotfiles.candidate.patch) põe
+`location ~ /\.(?!well-known/) { deny all; }` como **primeira** regex e retira a
+lista `.htaccess|.htpasswd|.git`, que ficava por último. O sha256 do vhost vai
+de `025d7a2e…` a `c5a6bb85…`, e o reverso volta byte a byte.
+
+Antes, como o nginx usa a primeira regex que casa:
+
+- um dotfile terminado em `.png`/`.html` caía nas regras de cache;
+- qualquer outro dotfile caía no fallback do SPA.
+
+Controle positivo, num docroot descartável com dotfiles fictícios: o vhost
+antigo servia `/.segredo.png`, `/.env` e `/sub/.config.html` com 200 e
+conteúdo; o candidato devolve 403. O dist vivo não tem dotfiles, então não
+havia exposição real.
+
+Prova em containers isolados na 1.30.6, com o mesmo dist vivo. Evidência em
+`/root/apex-erp/build/seguranca-futuristas-464-20261027/prova/`.
+
+- `nginx -T` difere só na regra.
+- Dos 57 casos HTTP, 51 são idênticos. Os 6 restantes são caminhos ocultos
+  que passam a 403:
+  - `/.env` e `/blog/.oculto` (antes 200 do SPA);
+  - `/.oculto.png`, `/.oculto.html`, `/assets/.oculto.js` e `/.oculto/logo.png`
+    (antes 404).
+- `/.well-known/` segue igual e a navegação é idêntica.
+
+O dono autorizou a publicação na sessão. Ela rodou por
+`/root/apex-erp/build/seguranca-futuristas-464-20261027/publicar-464.sh`, com
+`nginx -t` e reload gracioso, sem recriar o container e sem parada medida
+(0 de 16 GETs sem 200).
+
+Depois da troca:
+
+- pelo Cloudflare, `/.env` e `/.git/config` dão 403 e `/.well-known/…` dá 200;
+- as rotas dão 200;
+- a UI no domínio real ficou idêntica à de antes.
+
+Rollback: `ROLLBACK=1 bash …/publicar-464.sh`, que volta o vhost `025d7a2e…`
+com reload.

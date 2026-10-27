@@ -1,0 +1,22 @@
+--- a/nginx/default.conf
++++ b/nginx/default.conf
+@@ -22,6 +22,11 @@
+     # so ouve http na rede interna, e o Location absoluto saia como http://.
+     absolute_redirect off;
+ 
++    # Dotfiles nunca sao servidos. E a PRIMEIRA regex de proposito: o nginx usa
++    # a primeira regex que casa, e as de html/imagem abaixo pegariam
++    # /.alguma-coisa/x.png antes de um deny posto no fim.
++    location ~ /\.(?!well-known/) { deny all; }
++
+     # ─── Cache ────────────────────────────────────────────────────────────────
+     # HTML sempre revalidado: e o ponto de entrada do SPA e referencia os
+     # assets com hash — cachear forte aqui atrasaria qualquer deploy novo.
+@@ -58,6 +63,6 @@
+     }
+ 
+     # Arquivos de config que possam sobrar no dist/: nao servir publicamente.
+-    location ~ /\.(htaccess|htpasswd|git) { deny all; }
++    # (.htaccess/.htpasswd/.git ficam com a regra de dotfiles la em cima.)
+     location = /_redirects { deny all; }
+ }
