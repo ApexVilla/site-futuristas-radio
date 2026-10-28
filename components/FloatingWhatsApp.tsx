@@ -3,9 +3,10 @@ import { m } from 'framer-motion';
 import { MotionProvider } from './MotionProvider';
 import { FOCO_ESCURO } from './foco';
 
-// A distância do rodapé da tela soma --cookie-banner-altura: um banner fixo no fim da tela
-// (ex.: aviso de cookies) pode definir essa variável no <html> enquanto estiver visível,
-// e o botão sobe para não ficar por cima dele. Sem a variável, fica como antes (1.5rem).
+// No celular, a distância do rodapé da tela soma --cookie-banner-altura, que o aviso de
+// cookies (CookieConsent) define no <html> enquanto está aberto: o botão sobe e não fica
+// escondido atrás do aviso. A partir de 640 px o aviso fica à esquerda e o botão à direita,
+// então não há sobreposição. Sem a variável, fica como antes (1.5rem).
 // A escala no hover é só do framer-motion (whileHover); a classe CSS de transição/escala
 // anterior brigava com o transform inline e animava `bottom` fora do compositor.
 const FloatingWhatsApp: React.FC = () => {
@@ -17,7 +18,7 @@ const FloatingWhatsApp: React.FC = () => {
         href="https://wa.me/584121110878?text=Hola,%20quisiera%20más%20información%20sobre%20los%20cursos%20de%20Futuristas%20de%20la%20Radio."
         target="_blank"
         rel="noopener noreferrer"
-        className={`fixed bottom-[calc(1.5rem+var(--cookie-banner-altura,0px))] right-6 z-50 p-0 rounded-full shadow-2xl flex items-center justify-center group ${FOCO_ESCURO}`}
+        className={`fixed bottom-[calc(1.5rem+var(--cookie-banner-altura,0px))] sm:bottom-6 right-6 z-50 p-0 rounded-full shadow-2xl flex items-center justify-center group ${FOCO_ESCURO}`}
         aria-label="Contactar por WhatsApp"
         title="Contactar por WhatsApp"
         initial={{ scale: 0, opacity: 0 }}

@@ -27,8 +27,9 @@ const Footer: React.FC = () => {
 
   return (
     <MotionProvider>
-    {/* pb-28 no celular: o botão flutuante do WhatsApp não cobre a última linha do rodapé. */}
-    <footer id="contact" className="bg-[#121316] text-white pt-20 pb-28 md:pb-10 border-t border-white/5 relative overflow-hidden">
+    {/* pb-28 no celular: o botão flutuante do WhatsApp não cobre a última linha do rodapé.
+        + --cookie-banner-altura: com o aviso de cookies aberto, o fim do rodapé ainda rola para cima dele. */}
+    <footer id="contact" className="bg-[#121316] text-white pt-20 pb-[calc(7rem+var(--cookie-banner-altura,0px))] md:pb-[calc(2.5rem+var(--cookie-banner-altura,0px))] border-t border-white/5 relative overflow-hidden">
       {/* Decorative backdrop glow */}
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#800020]/5 rounded-full blur-[120px] pointer-events-none" />
 

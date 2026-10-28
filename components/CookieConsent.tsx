@@ -80,6 +80,29 @@ const CookieConsent: React.FC = () => {
     restoreFocus(false);
   };
 
+  // Altura del aviso en --cookie-banner-altura (en <html>) mientras está abierto: en el celular
+  // el botón flotante de WhatsApp sube por encima del aviso, el pie de página gana ese espacio
+  // al final y el foco del teclado no queda tapado (scroll-padding-bottom en index.css).
+  // Contrato con components/FloatingWhatsApp.tsx y components/Footer.tsx (agente de UI).
+  useEffect(() => {
+    const raiz = document.documentElement;
+    const aviso = bannerRef.current;
+    if (!bannerOpen || !aviso || typeof ResizeObserver === 'undefined') {
+      raiz.style.removeProperty('--cookie-banner-altura');
+      return;
+    }
+    const observador = new ResizeObserver(([entrada]) => {
+      const alto = entrada.borderBoxSize?.[0]?.blockSize ?? entrada.contentRect.height;
+      // + 12 px del bottom-3 del aviso.
+      raiz.style.setProperty('--cookie-banner-altura', `${Math.ceil(alto) + 12}px`);
+    });
+    observador.observe(aviso);
+    return () => {
+      observador.disconnect();
+      raiz.style.removeProperty('--cookie-banner-altura');
+    };
+  }, [bannerOpen, mounted]);
+
   // Panel modal: foco inicial, bloqueo de scroll y Esc.
   useEffect(() => {
     if (!settingsOpen) return;

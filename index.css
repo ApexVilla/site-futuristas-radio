@@ -46,3 +46,9 @@ body {
         scroll-behavior: auto;
     }
 }
+
+/* Com o aviso de cookies aberto (fixo embaixo), o navegador rola o elemento focado pelo
+   teclado para cima do aviso, em vez de deixá-lo escondido atrás (WCAG 2.4.11). */
+html {
+    scroll-padding-bottom: var(--cookie-banner-altura, 0px);
+}
