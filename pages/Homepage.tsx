@@ -72,7 +72,7 @@ export const Homepage: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Preguntas, Sugerencias y Comentarios</h2>
-            <p className="text-gray-400">¿Tienes dudas sobre las fechas de inscripción o el temario? Déjanos tu mensaje en tiempo real y te responderemos al instante.</p>
+            <p className="text-gray-400">¿Tienes dudas sobre las fechas de inscripción o el temario? Escríbenos desde este formulario y te responderemos por WhatsApp.</p>
           </div>
           <CommentsSection />
         </div>

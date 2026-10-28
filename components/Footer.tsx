@@ -2,6 +2,8 @@ import React from 'react';
 import { Mail, Instagram, Facebook, Phone, MapPin, Globe } from 'lucide-react';
 import { useRouter, Link } from './Router';
 import { Reveal } from './Reveal';
+import { LEGAL_PAGES } from './legalInfo';
+import { openCookieSettings } from './consent';
 
 const Footer: React.FC = () => {
   const { path, navigate } = useRouter();
@@ -125,6 +127,20 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="border-t border-white/5 pt-8 text-center text-gray-500 text-xs">
+          <nav aria-label="Información legal" className="mb-5">
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-gray-400">
+              {LEGAL_PAGES.map((page) => (
+                <li key={page.to}>
+                  <Link to={page.to} className="hover:text-[#D4AF37] transition-colors">{page.label}</Link>
+                </li>
+              ))}
+              <li>
+                <button type="button" onClick={() => openCookieSettings()} className="hover:text-[#D4AF37] transition-colors" aria-haspopup="dialog">
+                  Configurar cookies
+                </button>
+              </li>
+            </ul>
+          </nav>
           <Reveal variant="blur-in" delay={0.8}>
             <p>&copy; {new Date().getFullYear()} Academia Futuristas de la Radio. Todos los derechos reservados. Optimizado para Venezuela y América Latina.</p>
           </Reveal>
