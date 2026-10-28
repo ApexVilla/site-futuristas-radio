@@ -2,6 +2,10 @@ import React from 'react';
 import { Mic2, Award, Users, BookOpen } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Reveal } from './Reveal';
+import { imageProps } from '../images';
+
+// Cada foto ocupa meia coluna: ~290 px a partir de lg, metade da tela abaixo disso.
+const ABOUT_SIZES = '(min-width: 1024px) 290px, 50vw';
 
 const About: React.FC = () => {
   return (
@@ -71,8 +75,10 @@ const About: React.FC = () => {
               <div className="grid grid-cols-2 gap-4 items-center">
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-vinotinto/20">
                   <img
-                    src="/about-1.png"
-                    alt="Micrófono profesional"
+                    {...imageProps('/img/about-1.webp', ABOUT_SIZES)}
+                    alt="Micrófono de condensador con filtro antipop en un estudio de grabación"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top transform hover:scale-105 transition-transform duration-700 aspect-[3/4]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-4">
@@ -84,8 +90,10 @@ const About: React.FC = () => {
                 </div>
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-vinotinto/20">
                   <img
-                    src="/about-2.png"
-                    alt="Estudiante en cabina"
+                    {...imageProps('/img/about-2.webp', ABOUT_SIZES)}
+                    alt="Estudiante de locución grabando en la cabina de Futuristas de la Radio"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top transform hover:scale-105 transition-transform duration-700 aspect-[3/4]"
                   />
                 </div>

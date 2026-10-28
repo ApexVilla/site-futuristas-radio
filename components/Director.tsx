@@ -1,6 +1,7 @@
 import React from 'react';
 import { Star, CheckCircle, Instagram, Facebook } from 'lucide-react';
 import { Reveal } from './Reveal';
+import { imageProps } from '../images';
 
 const Director: React.FC = () => {
   return (
@@ -14,9 +15,10 @@ const Director: React.FC = () => {
               <div className="relative h-96 md:h-full min-h-[400px] overflow-hidden">
                 <Reveal width="100%" variant="slide-right" duration={0.8} className="h-full">
                   <img
-                    src="/director.png"
-                    alt="El Lcdo. Jhonny Gutiérrez"
+                    {...imageProps('/img/director.webp', '(min-width: 768px) 860px, 100vw')}
+                    alt="Lcdo. Jhonny Gutiérrez, director de la Academia de Locución Futuristas de la Radio"
                     loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-gray-900/10"></div>
