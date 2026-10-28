@@ -204,7 +204,7 @@ export const BlogPost: React.FC = () => {
                   rel="noopener noreferrer"
                   className={`px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-[#121316] font-bold transition-all text-sm uppercase tracking-wider flex items-center gap-2 shrink-0 shadow-lg ${FOCO_ESCURO}`}
                 >
-                  <MessageCircle className="w-4 h-4 fill-current" aria-hidden="true" />
+                  <MessageCircle className="w-4 h-4 fill-current shrink-0" aria-hidden="true" />
                   <span>Consultar Cursos</span>
                 </a>
               </div>

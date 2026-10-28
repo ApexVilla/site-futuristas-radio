@@ -249,7 +249,7 @@ const Navbar: React.FC = () => {
                           href={item.href}
                           onClick={(e) => aoClicarMovel(e, item.href)}
                           aria-current={ativo ? atual!.tipo : undefined}
-                          className={`block px-3 py-3 text-base font-bold border-b w-full text-center tracking-wider uppercase rounded-sm ${FOCO_ESCURO} ${ativo ? 'text-[#D4AF37] border-[#D4AF37]/50' : 'text-white hover:text-[#D4AF37] border-white/5'}`}
+                          className={`block px-3 py-3 text-base font-bold border-b w-full text-center tracking-wider uppercase rounded-sm ${FOCO_ESCURO} ${ativo ? 'text-[#D4AF37] border-[#D4AF37]/50 underline decoration-2 underline-offset-8 decoration-[#D4AF37]/60' : 'text-white hover:text-[#D4AF37] border-white/5'}`}
                         >
                           {item.label}
                         </a>

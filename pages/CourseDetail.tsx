@@ -319,7 +319,7 @@ export const CourseDetail: React.FC = () => {
                     rel="noopener noreferrer"
                     className={`w-full py-4 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-[#121316] flex items-center justify-center gap-2 font-bold transition-all shadow-lg hover:shadow-[#25D366]/20 shadow-none uppercase text-sm tracking-wider ${FOCO_ESCURO}`}
                   >
-                    <MessageCircle className="w-5 h-5 fill-current" aria-hidden="true" />
+                    <MessageCircle className="w-5 h-5 fill-current shrink-0" aria-hidden="true" />
                     <span>Inscribirme por WhatsApp</span>
                   </a>
                   <p className="text-center text-gray-400 text-xs">Atención al instante y soporte personalizado por asesores académicos de Venezuela.</p>
