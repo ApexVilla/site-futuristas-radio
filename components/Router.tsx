@@ -113,7 +113,15 @@ export const RouterProvider: React.FC<RouterProviderProps> = ({ children, initia
       // window.scrollY ainda é o da página que está saindo.
       salvarAtual();
       const chave = (e.state as { key?: string } | null)?.key;
-      if (chave) chaveAtual.current = chave;
+      if (!chave) {
+        // Entrada nova criada pelo próprio navegador num link de âncora nativo (href="#contact"):
+        // ganha chave para o voltar funcionar depois; a rolagem até a âncora já foi feita.
+        chaveAtual.current = novaChave();
+        window.history.replaceState({ ...((e.state as object) || {}), key: chaveAtual.current }, '');
+        setPath(normalizePath(window.location.pathname));
+        return;
+      }
+      chaveAtual.current = chave;
       const salva = chave ? posicoes.current[chave] : undefined;
       if (typeof salva === 'number') {
         pendingScroll.current = salva;

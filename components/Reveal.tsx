@@ -34,7 +34,12 @@ export const Reveal: React.FC<Props> = ({
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   // O alvo observado é o invólucro sem transformação, então o deslocamento inicial não atrasa o disparo.
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const visivel20 = useInView(ref, { once: true, amount: 0.2 });
+  // Um bloco mais alto que ~5 telas nunca chega a 20% visível (ex.: a lista de perguntas
+  // frequentes no celular) e ficaria invisível para sempre: para ele basta o topo passar de
+  // 3/4 da tela. O critério de 20% continua valendo para o que está no fim da página.
+  const topoEntrou = useInView(ref, { once: true, margin: '0px 0px -25% 0px' });
+  const isInView = visivel20 || topoEntrou;
 
   // Quando o invólucro tem altura definida (h-full), o filho animado também precisa ocupá-la:
   // sem isso os cartões de uma mesma linha ficam com alturas diferentes e, durante a animação,

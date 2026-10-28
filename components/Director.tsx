@@ -50,9 +50,10 @@ const Director: React.FC = () => {
               </Reveal>
 
               <Reveal delay={0.2} variant="fade-up">
-                {/* Sem quebra no celular (ajuste anterior); entre 768 e 1279 px a coluna é estreita para
-                    o tamanho md:text-5xl e o nome era cortado pelo overflow-hidden do cartão. */}
-                <h2 className="font-serif text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-2 leading-tight whitespace-nowrap md:whitespace-normal xl:whitespace-nowrap">
+                {/* Sem quebra no celular a partir de 360 px (ajuste anterior). Em 320 px (zoom de 400%)
+                    e entre 768 e 1279 px a coluna é estreita para o tamanho do título, e o nome era
+                    cortado pelo overflow-hidden do cartão: ali ele quebra. */}
+                <h2 className="font-serif text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-2 leading-tight min-[360px]:whitespace-nowrap md:whitespace-normal xl:whitespace-nowrap">
                   Lcdo. Jhonny Gutiérrez
                 </h2>
                 <p className="text-xl text-vinotinto font-semibold mb-8 tracking-tight">El mentor de tu voz</p>
