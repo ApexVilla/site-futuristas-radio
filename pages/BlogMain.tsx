@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { Link } from '../components/Router';
 import { blogPosts } from '../data';
 import { SEO } from '../components/SEO';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { formatDateEs } from '../lib/format';
+import { absoluteUrl, DIRECTOR_ID, ORGANIZATION_ID, SITE_NAME, SITE_URL } from '../lib/site';
 import { motion } from 'framer-motion';
 import { Calendar, User, Clock, ArrowRight } from 'lucide-react';
 
@@ -19,28 +22,52 @@ export const BlogMain: React.FC = () => {
   // Get featured post (the first one)
   const featuredPost = blogPosts[0];
 
+  const breadcrumbs = [{ name: 'Inicio', path: '/' }, { name: 'Blog' }];
+
+  const blogSchema = {
+    '@type': 'Blog',
+    '@id': `${SITE_URL}/blog#blog`,
+    'name': `Blog de ${SITE_NAME}`,
+    'url': `${SITE_URL}/blog`,
+    'inLanguage': 'es',
+    'publisher': { '@id': ORGANIZATION_ID },
+    'blogPost': blogPosts.map(post => ({
+      '@type': 'BlogPosting',
+      '@id': `${SITE_URL}/blog/${post.slug}#article`,
+      'headline': post.title,
+      'url': `${SITE_URL}/blog/${post.slug}`,
+      'image': absoluteUrl(post.image),
+      'datePublished': post.date,
+      'author': { '@id': DIRECTOR_ID },
+    })),
+  };
+
   return (
     <>
-      <SEO 
-        title="Blog Educativo y Consejos de Locución"
-        description="Aprende técnicas profesionales de locución, dicción, oratoria y podcast con nuestros artículos educativos redactados por expertos en comunicación en Venezuela."
-        keywords="Curso de locución en Venezuela, técnicas de locución comercial, ejercicios de dicción, hablar en público oratoria, producir podcast, radio digital"
+      <SEO
+        title="Blog de Locución, Oratoria y Podcast"
+        description="Consejos de locución, ejercicios de dicción, oratoria y podcast: guías prácticas de la academia Futuristas de la Radio para entrenar tu voz paso a paso."
+        schemaJson={blogSchema}
+        breadcrumbs={breadcrumbs}
       />
 
-      <div className="bg-[#121316] min-h-screen pt-24 pb-20 text-white relative">
+      <div className="bg-[#121316] min-h-screen pt-24 md:pt-36 pb-20 text-white relative">
         {/* Glow decorative graphics */}
         <div className="absolute top-20 left-0 w-96 h-96 bg-[#800020]/10 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-20 right-0 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
+
+          {/* Breadcrumbs */}
+          <Breadcrumbs items={breadcrumbs} />
+
           {/* Header Portal Title */}
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#800020]/25 text-[#D4AF37] border border-[#D4AF37]/20 inline-block mb-4">
               Academia & Conocimiento
             </span>
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              El Blog de los <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#FFF] to-[#D4AF37]">Futuristas de la Radio</span>
+              El Blog de Locución de los <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#FFF] to-[#D4AF37]">Futuristas de la Radio</span>
             </h1>
             <p className="text-gray-400 text-lg">
               Recursos premium, consejos prácticos de oratoria, guías de locución comercial y tendencias digitales para dominar el uso de tu voz.
@@ -74,7 +101,7 @@ export const BlogMain: React.FC = () => {
                 <div className="lg:col-span-5 p-8 md:p-12 flex flex-col justify-center space-y-6">
                   <div className="flex items-center gap-4 text-xs text-gray-400">
                     <span className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" /> {featuredPost.date}
+                      <Calendar className="w-3.5 h-3.5" /> <time dateTime={featuredPost.date}>{formatDateEs(featuredPost.date)}</time>
                     </span>
                     <span className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" /> {featuredPost.readTime}
@@ -99,7 +126,7 @@ export const BlogMain: React.FC = () => {
                       to={`/blog/${featuredPost.slug}`}
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#800020] hover:bg-[#a00028] text-white font-bold transition-all text-sm uppercase tracking-wider"
                     >
-                      <span>Leer Artículo Completo</span>
+                      <span>Leer Artículo Completo<span className="sr-only">: {featuredPost.title}</span></span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
@@ -151,7 +178,7 @@ export const BlogMain: React.FC = () => {
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 text-[11px] text-gray-500">
                       <span className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3" /> {post.date}
+                        <Calendar className="w-3 h-3" /> <time dateTime={post.date}>{formatDateEs(post.date)}</time>
                       </span>
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3" /> {post.readTime}
@@ -176,7 +203,7 @@ export const BlogMain: React.FC = () => {
                       to={`/blog/${post.slug}`}
                       className="text-xs font-bold text-[#D4AF37] flex items-center gap-1 group-hover:underline"
                     >
-                      <span>Leer Más</span>
+                      <span>Leer Más<span className="sr-only"> sobre {post.title}</span></span>
                       <ArrowRight className="w-3 h-3" />
                     </Link>
                   </div>

@@ -27,7 +27,7 @@ const Hero: React.FC = () => {
         <Reveal delay={0.2} variant="slide-right">
           <div className="flex justify-center mb-6">
             <h1 className="font-serif font-bold leading-tight tracking-wide drop-shadow-lg text-center">
-              <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl whitespace-nowrap">Academia de Locución</span>
+              <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl whitespace-nowrap">Academia de Locución</span>{' '}
               <span className="block text-3xl sm:text-5xl md:text-6xl lg:text-7xl whitespace-nowrap">"Futuristas de la Radio"</span>
             </h1>
           </div>

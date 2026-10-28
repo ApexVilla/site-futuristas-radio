@@ -5,10 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build.mjs",
+    "build:client": "vite build",
     "preview": "vite preview",
     "test:security": "node --test tests/vite-config.test.cjs",
-    "test:build": "node --test tests/build-output.test.cjs"
+    "test:build": "node --test tests/*-output.test.cjs",
+    "test:seo": "node --test tests/seo-output.test.cjs",
+    "test:e2e": "node tests/e2e/prerender-csp.e2e.cjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.26",

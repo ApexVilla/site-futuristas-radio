@@ -65,13 +65,17 @@ export const TextReveal: React.FC<Props> = ({
                 style={{ overflow: "hidden", display: "flex", flexWrap: "wrap", justifyContent: "center", paddingBottom: "0.2em" }} // Added padding to prevent descender clipping
             >
                 {words.map((word, wordIndex) => (
-                    <span key={wordIndex} style={{ display: "inline-block", whiteSpace: "nowrap" }} className="mr-[0.25em] last:mr-0">
-                        {Array.from(word).map((letter, letterIndex) => (
-                            <motion.span variants={child} key={`${wordIndex}-${letterIndex}`} style={{ display: "inline-block" }}>
-                                {letter}
-                            </motion.span>
-                        ))}
-                    </span>
+                    <React.Fragment key={wordIndex}>
+                        {/* Espaço real entre palavras: no flex ele não ocupa lugar, mas buscadores e leitores de tela leem "Nuestra Oferta", não "NuestraOferta". */}
+                        {wordIndex > 0 && ' '}
+                        <span style={{ display: "inline-block", whiteSpace: "nowrap" }} className="mr-[0.25em] last:mr-0">
+                            {Array.from(word).map((letter, letterIndex) => (
+                                <motion.span variants={child} key={`${wordIndex}-${letterIndex}`} style={{ display: "inline-block" }}>
+                                    {letter}
+                                </motion.span>
+                            ))}
+                        </span>
+                    </React.Fragment>
                 ))}
             </motion.span>
         </Tag>
