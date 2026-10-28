@@ -1,5 +1,6 @@
 import React from 'react';
 import { SEO } from '../components/SEO';
+import { MotionProvider } from '../components/MotionProvider';
 import Hero from '../components/Hero';
 import About from '../components/About';
 import Audience from '../components/Audience';
@@ -49,7 +50,7 @@ export const Homepage: React.FC = () => {
   };
 
   return (
-    <>
+    <MotionProvider>
       <SEO 
         title={pageTitle} 
         description={pageDescription} 
@@ -77,6 +78,6 @@ export const Homepage: React.FC = () => {
           <CommentsSection />
         </div>
       </section>
-    </>
+    </MotionProvider>
   );
 };

@@ -1,36 +1,31 @@
-import React from 'react';
-import { Mail, Instagram, Facebook, Phone, MapPin, Globe } from 'lucide-react';
-import { useRouter, Link } from './Router';
+import React, { useSyncExternalStore } from 'react';
+import { Mail, Phone, MapPin, Globe } from 'lucide-react';
+import { useRouter } from './Router';
 import { Reveal } from './Reveal';
+import { MotionProvider } from './MotionProvider';
+import { handleInternalLink } from './sectionNav';
+import { FOCO_ESCURO, AREA_TOQUE } from './foco';
+
+// Ano do copyright: na pré-renderização não há ano (null) e o cliente completa depois da
+// hidratação, sem divergência entre o HTML do servidor e o primeiro render do cliente.
+const semAssinatura = () => () => {};
+const useAnoAtual = () => useSyncExternalStore(semAssinatura, () => new Date().getFullYear(), () => null);
+
+// Links rápidos: área de toque maior (py) sem mudar o espaçamento desenhado (-my).
+const LINK_RAPIDO = `inline-block py-1 -my-1 rounded-sm hover:text-[#D4AF37] transition-colors ${FOCO_ESCURO}`;
 
 const Footer: React.FC = () => {
   const { path, navigate } = useRouter();
+  const ano = useAnoAtual();
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (href.includes('#')) {
-      e.preventDefault();
-      const [routePath, hash] = href.split('#');
-      const targetId = hash;
-      
-      if (path !== '/' && routePath === '/') {
-        navigate('/');
-        setTimeout(() => {
-          const el = document.getElementById(targetId);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth' });
-          }
-        }, 150);
-      } else {
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    }
+    handleInternalLink(e, href, path, navigate);
   };
 
   return (
-    <footer id="contact" className="bg-[#121316] text-white pt-20 pb-10 border-t border-white/5 relative overflow-hidden">
+    <MotionProvider>
+    {/* pb-28 no celular: o botão flutuante do WhatsApp não cobre a última linha do rodapé. */}
+    <footer id="contact" className="bg-[#121316] text-white pt-20 pb-28 md:pb-10 border-t border-white/5 relative overflow-hidden">
       {/* Decorative backdrop glow */}
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#800020]/5 rounded-full blur-[120px] pointer-events-none" />
 
@@ -44,9 +39,9 @@ const Footer: React.FC = () => {
                 <div className="w-16 h-16 rounded-full bg-white shadow-lg overflow-hidden shrink-0">
                   <img src="/logo.jpg?v=3" alt="Futuristas de la Radio Logo" className="w-full h-full object-cover" />
                 </div>
-                <h3 className="font-serif text-lg font-bold leading-tight">
+                <h2 className="font-serif text-lg font-bold leading-tight">
                   Academia <br /><span className="text-[#D4AF37]">"Futuristas de la Radio"</span>
-                </h3>
+                </h2>
               </div>
               <p className="text-gray-400 text-sm leading-relaxed">
                 Más de 21 años formando oradores, locutores y podcasters con ética, excelencia y máximo profesionalismo académico en Venezuela y toda Latinoamérica.
@@ -57,7 +52,7 @@ const Footer: React.FC = () => {
           {/* Column 2: Contact & Locations (Local SEO value) */}
           <div className="space-y-6">
             <Reveal delay={0.2} variant="fade-up">
-              <h4 className="font-bold text-lg mb-4 text-[#D4AF37] uppercase tracking-wider text-sm">Contacto y Sedes</h4>
+              <h3 className="font-bold text-lg mb-4 text-[#D4AF37] uppercase tracking-wider text-sm">Contacto y Sedes</h3>
               <ul className="space-y-3 text-sm text-gray-400">
                 <li className="flex items-center gap-3">
                   <Phone className="text-[#D4AF37] shrink-0" size={16} />
@@ -82,13 +77,13 @@ const Footer: React.FC = () => {
           {/* Column 3: Quick Links */}
           <div className="space-y-6">
             <Reveal delay={0.4} variant="fade-up">
-              <h4 className="font-bold text-lg mb-4 text-[#D4AF37] uppercase tracking-wider text-sm">Enlaces Rápidos</h4>
+              <h3 className="font-bold text-lg mb-4 text-[#D4AF37] uppercase tracking-wider text-sm">Enlaces Rápidos</h3>
               <ul className="space-y-2.5 text-sm text-gray-400">
-                <li><Link to="/" onClick={(e) => handleNavClick(e, '/')} className="hover:text-[#D4AF37] transition-colors">Inicio</Link></li>
-                <li><Link to="/#about" onClick={(e) => handleNavClick(e, '/#about')} className="hover:text-[#D4AF37] transition-colors">Nosotros</Link></li>
-                <li><Link to="/#courses" onClick={(e) => handleNavClick(e, '/#courses')} className="hover:text-[#D4AF37] transition-colors">Nuestros Cursos</Link></li>
-                <li><Link to="/#beneficios" onClick={(e) => handleNavClick(e, '/#beneficios')} className="hover:text-[#D4AF37] transition-colors">Beneficios</Link></li>
-                <li><Link to="/blog" className="hover:text-[#D4AF37] transition-colors font-semibold">Blog Educativo</Link></li>
+                <li><a href="/" onClick={(e) => handleNavClick(e, '/')} className={LINK_RAPIDO}>Inicio</a></li>
+                <li><a href="/#about" onClick={(e) => handleNavClick(e, '/#about')} className={LINK_RAPIDO}>Nosotros</a></li>
+                <li><a href="/#courses" onClick={(e) => handleNavClick(e, '/#courses')} className={LINK_RAPIDO}>Nuestros Cursos</a></li>
+                <li><a href="/#beneficios" onClick={(e) => handleNavClick(e, '/#beneficios')} className={LINK_RAPIDO}>Beneficios</a></li>
+                <li><a href="/blog" onClick={(e) => handleNavClick(e, '/blog')} className={`${LINK_RAPIDO} font-semibold`}>Blog Educativo</a></li>
               </ul>
             </Reveal>
           </div>
@@ -96,10 +91,10 @@ const Footer: React.FC = () => {
           {/* Column 4: Social media connect */}
           <div className="space-y-6">
             <Reveal delay={0.6} variant="fade-up">
-              <h4 className="font-bold text-lg mb-4 text-[#D4AF37] uppercase tracking-wider text-sm">Síguenos</h4>
+              <h3 className="font-bold text-lg mb-4 text-[#D4AF37] uppercase tracking-wider text-sm">Síguenos</h3>
               <p className="text-gray-400 text-xs leading-relaxed mb-4">Acompáñanos en nuestras redes sociales y mantente al día con tips y promociones semanales.</p>
               <div className="flex space-x-4">
-                <a href="https://instagram.com/futuristasdelaradio" target="_blank" rel="noopener noreferrer" className="transition-transform duration-300 transform hover:scale-110" aria-label="Instagram">
+                <a href="https://www.instagram.com/futuristasdelaradio/" target="_blank" rel="noopener noreferrer" className={`transition-transform duration-300 transform hover:scale-110 rounded-lg ${AREA_TOQUE} ${FOCO_ESCURO}`} aria-label="Instagram de Futuristas de la Radio">
                   <svg width="36" height="36" viewBox="0 0 132 132" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M96 0H36C16.1 0 0 16.1 0 36V96C0 115.9 16.1 132 36 132H96C115.9 132 132 115.9 132 96V36C132 16.1 115.9 0 96 0Z" fill="url(#instagram-gradient-footer)" />
                     <defs>
@@ -113,7 +108,7 @@ const Footer: React.FC = () => {
                     <path d="M66 32C47.2 32 32 47.2 32 66C32 84.8 47.2 100 66 100C84.8 100 100 84.8 100 66C100 47.2 84.8 32 66 32ZM66 88C53.8 88 44 78.2 44 66C44 53.8 53.8 44 66 44C78.2 44 88 53.8 88 66C88 78.2 78.2 88 66 88ZM109 31C109 35.4 105.4 39 101 39C96.6 39 93 35.4 93 31C93 26.6 96.6 23 101 23C105.4 23 109 26.6 109 31Z" fill="white" />
                   </svg>
                 </a>
-                <a href="https://facebook.com/FuturistasDeLaRadio" target="_blank" rel="noopener noreferrer" className="transition-transform duration-300 transform hover:scale-110" aria-label="Facebook">
+                <a href="https://www.facebook.com/FuturistasdelaRadio" target="_blank" rel="noopener noreferrer" className={`transition-transform duration-300 transform hover:scale-110 rounded-full ${AREA_TOQUE} ${FOCO_ESCURO}`} aria-label="Facebook de Futuristas de la Radio">
                   <svg width="36" height="36" viewBox="0 0 132 132" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M132 66C132 29.5 102.5 0 66 0C29.5 0 0 29.5 0 66C0 99 24.1 126.4 55.7 131.3V85.1H38.9V66H55.7V51.4C55.7 34.8 65.6 25.7 80.7 25.7C88 25.7 95.6 27 95.6 27V43.3H87.2C78.9 43.3 76.4 48.4 76.4 53.7V66H94.8L91.8 85.1H76.4V131.3C108 126.4 132 99 132 66Z" fill="#1877F2" />
                     <path d="M91.8 85.1L94.8 66H76.4V53.7C76.4 48.4 78.9 43.3 87.2 43.3H95.6V27C95.6 27 88 25.7 80.7 25.7C65.6 25.7 55.7 34.8 55.7 51.4V66H38.9V85.1H55.7V131.3C59.1 131.9 62.5 132.1 66 132.1C69.5 132.1 72.9 131.9 76.3 131.3V85.1H91.8Z" fill="white" />
@@ -124,13 +119,14 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="border-t border-white/5 pt-8 text-center text-gray-500 text-xs">
+        <div className="border-t border-white/5 pt-8 text-center text-gray-400 text-xs">
           <Reveal variant="blur-in" delay={0.8}>
-            <p>&copy; {new Date().getFullYear()} Academia Futuristas de la Radio. Todos los derechos reservados. Optimizado para Venezuela y América Latina.</p>
+            <p>&copy; {ano ? `${ano} ` : ''}Academia Futuristas de la Radio. Todos los derechos reservados. Optimizado para Venezuela y América Latina.</p>
           </Reveal>
         </div>
       </div>
     </footer>
+    </MotionProvider>
   );
 };
 

@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { motion, useInView, useAnimation, Variant } from 'framer-motion';
+import React, { useRef } from 'react';
+import { m, useInView, Variant } from 'framer-motion';
 
 interface Props {
   children: React.ReactNode;
@@ -10,6 +10,20 @@ interface Props {
   className?: string; // Allow custom classes for layout
 }
 
+type Variantes = { hidden: Variant; visible: Variant };
+
+// Só opacidade e transformações: são animadas no compositor (sem repintar a cada quadro).
+const VARIANTES: Record<NonNullable<Props['variant']>, Variantes> = {
+  "fade-up": { hidden: { opacity: 0, y: 75 }, visible: { opacity: 1, y: 0 } },
+  "fade-down": { hidden: { opacity: 0, y: -75 }, visible: { opacity: 1, y: 0 } },
+  "slide-left": { hidden: { opacity: 0, x: -75 }, visible: { opacity: 1, x: 0 } },
+  "slide-right": { hidden: { opacity: 0, x: 75 }, visible: { opacity: 1, x: 0 } },
+  "zoom-in": { hidden: { opacity: 0, scale: 0.8 }, visible: { opacity: 1, scale: 1 } },
+  // Antes animava filter: blur(10px) -> 0, que o navegador não consegue compor
+  // ("non-composited animation" no Lighthouse). Agora é um fade com leve aproximação.
+  "blur-in": { hidden: { opacity: 0, scale: 0.97 }, visible: { opacity: 1, scale: 1 } },
+};
+
 export const Reveal: React.FC<Props> = ({
   children,
   width = "100%",
@@ -18,58 +32,27 @@ export const Reveal: React.FC<Props> = ({
   variant = "fade-up",
   className = ""
 }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 }); // Trigger when 20% visible
-  const mainControls = useAnimation();
+  const ref = useRef<HTMLDivElement>(null);
+  // O alvo observado é o invólucro sem transformação, então o deslocamento inicial não atrasa o disparo.
+  const isInView = useInView(ref, { once: true, amount: 0.2 });
 
-  useEffect(() => {
-    if (isInView) {
-      mainControls.start("visible");
-    }
-  }, [isInView, mainControls]);
-
-  const getVariants = () => {
-    const variants: { [key: string]: { hidden: Variant; visible: Variant } } = {
-      "fade-up": {
-        hidden: { opacity: 0, y: 75 },
-        visible: { opacity: 1, y: 0 },
-      },
-      "fade-down": {
-        hidden: { opacity: 0, y: -75 },
-        visible: { opacity: 1, y: 0 },
-      },
-      "slide-left": {
-        hidden: { opacity: 0, x: -75 },
-        visible: { opacity: 1, x: 0 },
-      },
-      "slide-right": {
-        hidden: { opacity: 0, x: 75 },
-        visible: { opacity: 1, x: 0 },
-      },
-      "zoom-in": {
-        hidden: { opacity: 0, scale: 0.8 },
-        visible: { opacity: 1, scale: 1 },
-      },
-      "blur-in": {
-        hidden: { opacity: 0, filter: "blur(10px)" },
-        visible: { opacity: 1, filter: "blur(0px)" },
-      },
-    };
-    return variants[variant] || variants["fade-up"];
-  };
-
-  const selectedVariant = getVariants();
+  // Quando o invólucro tem altura definida (h-full), o filho animado também precisa ocupá-la:
+  // sem isso os cartões de uma mesma linha ficam com alturas diferentes e, durante a animação,
+  // imagens absolute (ex.: foto do diretor) ficam com altura 0, porque o transform cria um
+  // novo bloco de contenção.
+  const preencher = /(^|\s)h-full(\s|$)/.test(className);
 
   return (
     <div ref={ref} style={{ position: "relative", width }} className={className}>
-      <motion.div
-        variants={selectedVariant}
+      <m.div
+        variants={VARIANTES[variant] || VARIANTES["fade-up"]}
         initial="hidden"
-        animate={mainControls}
+        animate={isInView ? "visible" : "hidden"}
         transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }} // Custom "out-quart" style easing for smoothness
+        className={preencher ? 'h-full' : undefined}
       >
         {children}
-      </motion.div>
+      </m.div>
     </div>
   );
 };

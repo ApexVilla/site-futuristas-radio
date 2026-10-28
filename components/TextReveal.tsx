@@ -1,10 +1,10 @@
 import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { m, useInView, Variants } from "framer-motion";
 
 interface Props {
     text: string;
     className?: string; // For font styling (size, weight, color)
-    as?: React.ElementType; // Better type than keyof JSX.IntrinsicElements
+    as?: React.ElementType; // Polymorphic tag, default h2
     delay?: number;
     duration?: number;
 }
@@ -12,17 +12,17 @@ interface Props {
 export const TextReveal: React.FC<Props> = ({
     text,
     className = "",
+    as: Tag = 'h2',
     delay = 0,
     duration = 0.5,
-    ...props
 }) => {
-    const ref = useRef(null);
+    const ref = useRef<HTMLSpanElement>(null);
     const isInView = useInView(ref, { once: true, amount: 0.5 }); // Trigger when 50% visible
 
     // Split text into words
     const words = text.split(" ");
 
-    const container = {
+    const container: Variants = {
         hidden: { opacity: 0 },
         visible: {
             opacity: 1,
@@ -30,35 +30,20 @@ export const TextReveal: React.FC<Props> = ({
         },
     };
 
-    const child = {
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                type: "spring",
-                damping: 12,
-                stiffness: 100,
-                duration: duration,
-            },
-        },
-        hidden: {
-            opacity: 0,
-            y: 20,
-            transition: {
-                type: "spring",
-                damping: 12,
-                stiffness: 100,
-                duration: duration,
-            },
-        },
+    const spring = { type: "spring" as const, damping: 12, stiffness: 100, duration };
+    const child: Variants = {
+        visible: { opacity: 1, y: 0, transition: spring },
+        hidden: { opacity: 0, y: 20, transition: spring },
     };
-
-    const Tag = (props.as || 'h2') as any; // Polymorphic tag, default to h2
 
     return (
         <Tag className={className}>
-            <motion.span
+            {/* Texto inteiro para leitores de tela e buscadores: as letras animadas abaixo
+                ficam fora da árvore de acessibilidade (senão o título é lido letra por letra). */}
+            <span className="sr-only">{text}</span>
+            <m.span
                 ref={ref}
+                aria-hidden="true"
                 variants={container}
                 initial="hidden"
                 animate={isInView ? "visible" : "hidden"}
@@ -67,13 +52,13 @@ export const TextReveal: React.FC<Props> = ({
                 {words.map((word, wordIndex) => (
                     <span key={wordIndex} style={{ display: "inline-block", whiteSpace: "nowrap" }} className="mr-[0.25em] last:mr-0">
                         {Array.from(word).map((letter, letterIndex) => (
-                            <motion.span variants={child} key={`${wordIndex}-${letterIndex}`} style={{ display: "inline-block" }}>
+                            <m.span variants={child} key={`${wordIndex}-${letterIndex}`} style={{ display: "inline-block" }}>
                                 {letter}
-                            </motion.span>
+                            </m.span>
                         ))}
                     </span>
                 ))}
-            </motion.span>
+            </m.span>
         </Tag>
     );
 };

@@ -1,6 +1,6 @@
 import React from 'react';
-import { Mic2, Award, Users, BookOpen } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Award, Users, BookOpen } from 'lucide-react';
+import { m } from 'framer-motion';
 import { Reveal } from './Reveal';
 
 const About: React.FC = () => {
@@ -12,7 +12,8 @@ const About: React.FC = () => {
           {/* Text Content */}
           <div className="space-y-6">
             <Reveal variant="slide-right">
-              <h4 className="text-vinotinto font-bold uppercase tracking-wider text-sm mb-2">¿Quiénes somos?</h4>
+              {/* Antetítulo, não um título: um h4 antes do h2 quebrava a ordem dos títulos. */}
+              <p className="text-vinotinto font-bold uppercase tracking-wider text-sm mb-2">¿Quiénes somos?</p>
               <h2 className="font-serif text-3xl md:text-5xl font-bold text-gray-900 mb-6">
                 Pasión, Ética y <span className="text-vinotinto">Profesionalismo</span>
               </h2>
@@ -36,13 +37,13 @@ const About: React.FC = () => {
             <Reveal delay={0.4} variant="zoom-in">
               <div className="mt-8 bg-gray-50 p-6 rounded-xl border-l-4 border-vinotinto shadow-sm">
                 <h3 className="font-bold text-lg mb-4 text-gray-800 flex items-center gap-2">
-                  <BookOpen className="text-red-brand" size={20} />
+                  <BookOpen className="text-red-brand" size={20} aria-hidden="true" />
                   Nuestra metodología teórica y práctica
                 </h3>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-gray-700">
-                  {['Correcta dicción y vocalización', 'Dominio de la voz y la expresión oral', 'Comunicación efectiva y persuasiva', 'Producción radial y multimedia', 'Desarrollo de la confianza'].map((item, idx) => (
-                    <li key={idx} className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-vinotinto rounded-full"></span>
+                  {['Correcta dicción y vocalización', 'Dominio de la voz y la expresión oral', 'Comunicación efectiva y persuasiva', 'Producción radial y multimedia', 'Desarrollo de la confianza'].map((item) => (
+                    <li key={item} className="flex items-center gap-2">
+                      <span aria-hidden="true" className="w-1.5 h-1.5 bg-vinotinto rounded-full shrink-0"></span>
                       {item}
                     </li>
                   ))}
@@ -95,7 +96,7 @@ const About: React.FC = () => {
             {/* Floating Stats */}
             <div className="absolute -bottom-24 -left-6 md:-left-12 hidden md:block z-10">
               <Reveal delay={0.8} variant="zoom-in">
-                <motion.div
+                <m.div
                   whileHover={{ y: -5, scale: 1.02 }}
                   className="relative group lg:max-w-xs"
                 >
@@ -108,12 +109,12 @@ const About: React.FC = () => {
                       <div className="relative">
                         <div className="absolute inset-0 bg-vinotinto/20 blur-lg rounded-full"></div>
                         <div className="relative bg-gradient-to-br from-vinotinto/10 to-red-50 p-4 rounded-xl text-vinotinto shadow-inner border border-vinotinto/5">
-                          <Award size={28} strokeWidth={1.5} />
+                          <Award size={28} strokeWidth={1.5} aria-hidden="true" />
                         </div>
                       </div>
                       <div className="flex flex-col">
                         <span className="text-4xl font-bold text-gray-900 tracking-tighter">21+</span>
-                        <span className="text-[10px] text-vinotinto/60 font-bold uppercase tracking-[0.2em]">Años de experiencia</span>
+                        <span className="text-[10px] text-vinotinto font-bold uppercase tracking-[0.2em]">Años de experiencia</span>
                       </div>
                     </div>
 
@@ -125,16 +126,16 @@ const About: React.FC = () => {
                       <div className="relative">
                         <div className="absolute inset-0 bg-red-500/10 blur-lg rounded-full"></div>
                         <div className="relative bg-gradient-to-br from-red-50 to-white p-4 rounded-xl text-vinotinto shadow-inner border border-red-100">
-                          <Users size={28} strokeWidth={1.5} />
+                          <Users size={28} strokeWidth={1.5} aria-hidden="true" />
                         </div>
                       </div>
                       <div className="flex flex-col">
                         <span className="text-4xl font-bold text-gray-900 tracking-tighter">1000+</span>
-                        <span className="text-[10px] text-vinotinto/60 font-bold uppercase tracking-[0.2em]">Egresados Exitosos</span>
+                        <span className="text-[10px] text-vinotinto font-bold uppercase tracking-[0.2em]">Egresados Exitosos</span>
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               </Reveal>
             </div>
           </div>

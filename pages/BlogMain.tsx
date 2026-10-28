@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { Link } from '../components/Router';
 import { blogPosts } from '../data';
 import { SEO } from '../components/SEO';
-import { motion } from 'framer-motion';
-import { Calendar, User, Clock, ArrowRight } from 'lucide-react';
+import { m } from 'framer-motion';
+import { Calendar, User, Clock, ArrowRight, Check } from 'lucide-react';
+import { MotionProvider } from '../components/MotionProvider';
+import { FOCO_ESCURO, AREA_TOQUE } from '../components/foco';
 
 export const BlogMain: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
@@ -20,17 +22,19 @@ export const BlogMain: React.FC = () => {
   const featuredPost = blogPosts[0];
 
   return (
-    <>
+    <MotionProvider>
       <SEO 
         title="Blog Educativo y Consejos de Locución"
         description="Aprende técnicas profesionales de locución, dicción, oratoria y podcast con nuestros artículos educativos redactados por expertos en comunicación en Venezuela."
         keywords="Curso de locución en Venezuela, técnicas de locución comercial, ejercicios de dicción, hablar en público oratoria, producir podcast, radio digital"
       />
 
-      <div className="bg-[#121316] min-h-screen pt-24 pb-20 text-white relative">
+      {/* md:pt-36: o header no topo mede 128 px a partir de 768 px. overflow-x-clip: os brilhos de
+          384 px vazavam da tela de 360 px. */}
+      <div className="bg-[#121316] min-h-screen pt-24 md:pt-36 pb-20 text-white relative overflow-x-clip">
         {/* Glow decorative graphics */}
-        <div className="absolute top-20 left-0 w-96 h-96 bg-[#800020]/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-20 right-0 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-[120px] pointer-events-none" />
+        <div aria-hidden="true" className="absolute top-20 left-0 w-96 h-96 bg-[#800020]/10 rounded-full blur-[120px] pointer-events-none" />
+        <div aria-hidden="true" className="absolute bottom-20 right-0 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
@@ -49,15 +53,15 @@ export const BlogMain: React.FC = () => {
 
           {/* Featured Post (Visual Wow) */}
           {featuredPost && selectedCategory === 'Todos' && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="bg-[#1C1D21]/80 backdrop-blur-md rounded-3xl border border-white/5 overflow-hidden shadow-2xl mb-16 hover:border-[#D4AF37]/25 transition-all duration-300 group"
+              className="bg-[#1C1D21]/80 backdrop-blur-md rounded-3xl border border-white/5 overflow-hidden shadow-2xl mb-16 hover:border-[#D4AF37]/25 transition-colors duration-300 group"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                 <div className="lg:col-span-7 h-64 lg:h-auto overflow-hidden relative">
-                  <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#121316]/80 via-transparent to-transparent z-10" />
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#121316]/80 via-transparent to-transparent z-10" />
                   <img
                     src={featuredPost.image}
                     alt={featuredPost.title}
@@ -74,10 +78,10 @@ export const BlogMain: React.FC = () => {
                 <div className="lg:col-span-5 p-8 md:p-12 flex flex-col justify-center space-y-6">
                   <div className="flex items-center gap-4 text-xs text-gray-400">
                     <span className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" /> {featuredPost.date}
+                      <Calendar className="w-3.5 h-3.5" aria-hidden="true" /> <time dateTime={featuredPost.date}>{featuredPost.date}</time>
                     </span>
                     <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" /> {featuredPost.readTime}
+                      <Clock className="w-3.5 h-3.5" aria-hidden="true" /> {featuredPost.readTime}
                     </span>
                   </div>
                   
@@ -89,49 +93,57 @@ export const BlogMain: React.FC = () => {
                     {featuredPost.description}
                   </p>
 
-                  <div className="flex items-center gap-2 text-xs text-gray-500 font-semibold pb-4">
-                    <User className="w-4 h-4 text-[#D4AF37]" />
+                  <div className="flex items-center gap-2 text-xs text-gray-400 font-semibold pb-4">
+                    <User className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
                     <span>Por {featuredPost.author}</span>
                   </div>
 
                   <div>
                     <Link
                       to={`/blog/${featuredPost.slug}`}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#800020] hover:bg-[#a00028] text-white font-bold transition-all text-sm uppercase tracking-wider"
+                      className={`inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#800020] hover:bg-[#a00028] text-white font-bold transition-all text-sm uppercase tracking-wider ${FOCO_ESCURO}`}
                     >
-                      <span>Leer Artículo Completo</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <span>Leer Artículo Completo<span className="sr-only">: {featuredPost.title}</span></span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           )}
 
-          {/* Categories Filtering tabs */}
-          <div className="flex items-center justify-center gap-2 flex-wrap mb-12">
-            {categories.map(cat => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 border ${selectedCategory === cat ? 'bg-[#D4AF37] text-[#121316] border-[#D4AF37]' : 'bg-[#1C1D21] text-gray-400 border-white/5 hover:border-white/20 hover:text-white'}`}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* Categories Filtering tabs: o filtro ativo tem aria-pressed e um ícone de check
+              (não depende só da cor). Área de toque de 44 px invisível (::after), sem mudar o desenho. */}
+          <div role="group" aria-label="Filtrar artículos por categoría" className="flex items-center justify-center gap-2 flex-wrap mb-12">
+            {categories.map(cat => {
+              const ativo = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  aria-pressed={ativo}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 border ${AREA_TOQUE} ${FOCO_ESCURO} ${ativo ? 'bg-[#D4AF37] text-[#121316] border-[#D4AF37]' : 'bg-[#1C1D21] text-gray-400 border-white/5 hover:border-white/20 hover:text-white'}`}
+                >
+                  {ativo && <Check className="w-3.5 h-3.5" strokeWidth={3} aria-hidden="true" />}
+                  {cat}
+                </button>
+              );
+            })}
           </div>
+          <p className="sr-only" aria-live="polite">{filteredPosts.length} artículos en {selectedCategory}</p>
 
           {/* Blog posts Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredPosts.map((post, index) => (
-              <motion.article
+              <m.article
                 key={post.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
                 whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className="bg-[#1C1D21]/80 backdrop-blur-md rounded-2xl border border-white/5 overflow-hidden shadow-xl hover:border-[#D4AF37]/25 transition-all duration-300 flex flex-col h-full group"
+                className="bg-[#1C1D21]/80 backdrop-blur-md rounded-2xl border border-white/5 overflow-hidden shadow-xl hover:border-[#D4AF37]/25 transition-colors duration-300 flex flex-col h-full group"
               >
                 <div className="h-48 overflow-hidden relative">
                   <img
@@ -149,12 +161,13 @@ export const BlogMain: React.FC = () => {
 
                 <div className="p-6 flex flex-col flex-grow justify-between space-y-4">
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3 text-[11px] text-gray-500">
+                    {/* Metadados em text-gray-400 (já usado no site): o gray-500 a 11 px tinha contraste ~3,5:1. */}
+                    <div className="flex items-center gap-3 text-[11px] text-gray-400">
                       <span className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3" /> {post.date}
+                        <Calendar className="w-3 h-3" aria-hidden="true" /> <time dateTime={post.date}>{post.date}</time>
                       </span>
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" /> {post.readTime}
+                        <Clock className="w-3 h-3" aria-hidden="true" /> {post.readTime}
                       </span>
                     </div>
 
@@ -168,25 +181,26 @@ export const BlogMain: React.FC = () => {
                   </div>
 
                   <div className="pt-4 border-t border-white/5 flex items-center justify-between">
-                    <span className="text-[11px] text-gray-500 flex items-center gap-1.5 font-medium">
-                      <User className="w-3.5 h-3.5 text-[#D4AF37]" />
+                    <span className="text-[11px] text-gray-400 flex items-center gap-1.5 font-medium">
+                      <User className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
                       <span>{post.author}</span>
                     </span>
+                    {/* Área de toque de 44 px (py-3 -my-3) e nome único: os 6 "Leer Más" levavam a artigos diferentes. */}
                     <Link
                       to={`/blog/${post.slug}`}
-                      className="text-xs font-bold text-[#D4AF37] flex items-center gap-1 group-hover:underline"
+                      className={`text-xs font-bold text-[#D4AF37] flex items-center gap-1 py-3 -my-3 group-hover:underline rounded-sm ${FOCO_ESCURO}`}
                     >
-                      <span>Leer Más</span>
-                      <ArrowRight className="w-3 h-3" />
+                      <span>Leer Más<span className="sr-only">: {post.title}</span></span>
+                      <ArrowRight className="w-3 h-3" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
-              </motion.article>
+              </m.article>
             ))}
           </div>
 
         </div>
       </div>
-    </>
+    </MotionProvider>
   );
 };

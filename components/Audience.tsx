@@ -43,8 +43,9 @@ const AudienceCard: React.FC<{ target: typeof targets[0]; index: number }> = ({ 
 
   return (
     <Reveal delay={0.15 * index} variant="zoom-in">
+      {/* Cartão informativo (não é clicável): sem cursor de link. */}
       <div
-        className="group relative flex flex-col items-center cursor-pointer select-none"
+        className="group relative flex flex-col items-center select-none"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
@@ -88,6 +89,7 @@ const AudienceCard: React.FC<{ target: typeof targets[0]; index: number }> = ({ 
             />
 
             <Icon
+              aria-hidden="true"
               size={38}
               strokeWidth={1.4}
               className="relative z-10 transition-all duration-500"
@@ -108,12 +110,12 @@ const AudienceCard: React.FC<{ target: typeof targets[0]; index: number }> = ({ 
           {target.label}
         </h3>
 
-        {/* Sublabel – appears on hover */}
+        {/* Sublabel – destaca no hover. Antes ficava em branco 40% com opacidade 0,5 (contraste ~1,7:1,
+            ilegível e sem hover no celular); agora é legível sempre e o hover só a aproxima. */}
         <p
-          className="text-xs tracking-widest uppercase mt-1 transition-all duration-300 text-center"
+          className="text-xs tracking-widest uppercase mt-1 transition-transform duration-300 text-center"
           style={{
-            color: 'rgba(255,255,255,0.4)',
-            opacity: hovered ? 1 : 0.5,
+            color: 'rgba(255,255,255,0.7)',
             transform: hovered ? 'translateY(0)' : 'translateY(4px)',
           }}
         >
@@ -136,7 +138,7 @@ const AudienceCard: React.FC<{ target: typeof targets[0]; index: number }> = ({ 
 
 const Audience: React.FC = () => {
   return (
-    <section className="py-24 bg-vinotinto-900 text-white relative overflow-hidden">
+    <section id="publico" aria-labelledby="publico-titulo" className="py-24 bg-vinotinto-900 text-white relative overflow-hidden">
       {/* Atmospheric BG blobs */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-red-700 rounded-full mix-blend-multiply filter blur-[120px] opacity-10 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-[120px] opacity-10 translate-x-1/2 translate-y-1/2 pointer-events-none" />
@@ -154,10 +156,10 @@ const Audience: React.FC = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <Reveal variant="zoom-in">
           <div className="text-center mb-16">
-            <span className="inline-block text-[10px] uppercase tracking-[0.35em] font-bold text-red-400/70 mb-4">
+            <span className="inline-block text-[10px] uppercase tracking-[0.35em] font-bold text-red-400 mb-4">
               ¿Para quién?
             </span>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-5 leading-tight">
+            <h2 id="publico-titulo" className="font-serif text-3xl md:text-4xl font-bold mb-5 leading-tight">
               Para quien es nuestra academia
             </h2>
             <p className="text-gray-400 max-w-xl mx-auto text-sm leading-relaxed">
@@ -170,11 +172,13 @@ const Audience: React.FC = () => {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-6">
+        <ul className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-6">
           {targets.map((target, index) => (
-            <AudienceCard key={index} target={target} index={index} />
+            <li key={target.label}>
+              <AudienceCard target={target} index={index} />
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

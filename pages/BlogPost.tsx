@@ -2,8 +2,8 @@ import React from 'react';
 import { useParams, Link } from '../components/Router';
 import { blogPosts, courses } from '../data';
 import { SEO } from '../components/SEO';
-import { motion } from 'framer-motion';
-import { Calendar, User, Clock, ArrowLeft, BookOpen, MessageCircle, ChevronRight } from 'lucide-react';
+import { Calendar, User, Clock, ArrowLeft, BookOpen, MessageCircle } from 'lucide-react';
+import { FOCO_ESCURO } from '../components/foco';
 
 export const BlogPost: React.FC = () => {
   const { slug } = useParams('/blog/:slug');
@@ -16,7 +16,7 @@ export const BlogPost: React.FC = () => {
         <p className="text-gray-400 mb-8 max-w-md">Lo sentimos, el artículo del blog que buscas no existe o ha sido movido.</p>
         <Link 
           to="/blog" 
-          className="px-6 py-3 rounded-full bg-[#800020] text-white hover:bg-[#a00028] transition-colors font-semibold"
+          className={`px-6 py-3 rounded-full bg-[#800020] text-white hover:bg-[#a00028] transition-colors font-semibold ${FOCO_ESCURO}`}
         >
           Volver al Blog
         </Link>
@@ -126,17 +126,19 @@ export const BlogPost: React.FC = () => {
         schemaJson={articleSchema}
       />
 
-      <div className="bg-[#121316] min-h-screen pt-24 pb-20 text-white relative">
+      {/* md:pt-36: o header no topo mede 128 px a partir de 768 px e cobria o "Volver al Blog".
+          overflow-x-clip: os brilhos de 384 px vazavam da tela de 360 px. */}
+      <div className="bg-[#121316] min-h-screen pt-24 md:pt-36 pb-20 text-white relative overflow-x-clip">
         {/* Glow graphics */}
-        <div className="absolute top-40 right-0 w-96 h-96 bg-[#800020]/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-40 left-0 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-[120px] pointer-events-none" />
+        <div aria-hidden="true" className="absolute top-40 right-0 w-96 h-96 bg-[#800020]/10 rounded-full blur-[120px] pointer-events-none" />
+        <div aria-hidden="true" className="absolute bottom-40 left-0 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
           {/* Back button */}
           <div className="mb-8">
-            <Link to="/blog" className="inline-flex items-center gap-2 text-gray-400 hover:text-[#D4AF37] transition-colors font-medium text-sm">
-              <ArrowLeft className="w-4 h-4" />
+            <Link to="/blog" className={`inline-flex items-center gap-2 py-3 -my-3 text-gray-400 hover:text-[#D4AF37] transition-colors font-medium text-sm rounded-sm ${FOCO_ESCURO}`}>
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Volver al Blog</span>
             </Link>
           </div>
@@ -156,17 +158,18 @@ export const BlogPost: React.FC = () => {
                 </h1>
 
                 {/* Meta details bar */}
-                <div className="flex items-center gap-6 text-xs md:text-sm text-gray-400 pb-6 border-b border-white/10">
+                {/* flex-wrap: no celular autor + data + leitura não cabiam numa linha. */}
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs md:text-sm text-gray-400 pb-6 border-b border-white/10">
                   <span className="flex items-center gap-1.5">
-                    <User className="w-4 h-4 text-[#D4AF37]" />
+                    <User className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
                     <span>Por {post.author}</span>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-[#D4AF37]" />
-                    <span>{post.date}</span>
+                    <Calendar className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+                    <time dateTime={post.date}>{post.date}</time>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Clock className="w-4 h-4 text-[#D4AF37]" />
+                    <Clock className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
                     <span>{post.readTime}</span>
                   </span>
                 </div>
@@ -192,16 +195,16 @@ export const BlogPost: React.FC = () => {
               {/* Social share & help box */}
               <div className="bg-[#1C1D21]/80 backdrop-blur-md p-8 rounded-3xl border border-[#D4AF37]/20 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl mt-12">
                 <div className="space-y-2 text-center md:text-left">
-                  <h4 className="text-xl font-bold text-white">¿Te ha gustado este contenido educacional?</h4>
+                  <h2 className="text-xl font-bold text-white">¿Te ha gustado este contenido educacional?</h2>
                   <p className="text-sm text-gray-400">Si quieres dar el salto profesional, inscríbete hoy y entrena tu voz con profesionales certificados.</p>
                 </div>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white font-bold transition-all text-sm uppercase tracking-wider flex items-center gap-2 shrink-0 shadow-lg"
+                  className={`px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-[#121316] font-bold transition-all text-sm uppercase tracking-wider flex items-center gap-2 shrink-0 shadow-lg ${FOCO_ESCURO}`}
                 >
-                  <MessageCircle className="w-4 h-4 fill-current" />
+                  <MessageCircle className="w-4 h-4 fill-current" aria-hidden="true" />
                   <span>Consultar Cursos</span>
                 </a>
               </div>
@@ -216,45 +219,45 @@ export const BlogPost: React.FC = () => {
                 <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#D4AF37] text-[#121316] uppercase tracking-wider">
                   Curso Relacionado
                 </span>
-                <h4 className="text-2xl font-bold text-white leading-tight">
+                <h2 className="text-2xl font-bold text-white leading-tight">
                   Conviértete en Experto en {recommendedCourse.title}
-                </h4>
+                </h2>
                 <p className="text-gray-300 text-xs md:text-sm leading-relaxed">
                   Lleva tus habilidades al siguiente nivel con clases presenciales en cabina y asesorías online.
                 </p>
                 <div className="pt-2">
                   <Link
                     to={`/cursos/${recommendedCourse.slug}`}
-                    className="w-full py-3.5 rounded-full bg-[#D4AF37] hover:bg-[#c49e27] text-[#121316] font-bold text-center block text-sm uppercase tracking-wider transition-colors"
+                    className={`w-full py-3.5 rounded-full bg-[#D4AF37] hover:bg-[#c49e27] text-[#121316] font-bold text-center block text-sm uppercase tracking-wider transition-colors ${FOCO_ESCURO}`}
                   >
-                    Ver Detalles del Curso
+                    Ver Detalles del Curso<span className="sr-only">: {recommendedCourse.title}</span>
                   </Link>
                 </div>
               </div>
 
               {/* Recent posts feed */}
               <div className="bg-[#1C1D21]/80 backdrop-blur-md p-6 rounded-3xl border border-white/5 space-y-6 shadow-xl">
-                <h4 className="text-lg font-bold text-white flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-[#D4AF37]" />
+                <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-[#D4AF37]" aria-hidden="true" />
                   <span>Otros Artículos</span>
-                </h4>
+                </h2>
                 
                 <div className="space-y-6">
                   {recentPosts.map(p => (
                     <Link 
                       key={p.id} 
                       to={`/blog/${p.slug}`}
-                      className="block group border-b border-white/5 pb-4 last:border-0 last:pb-0"
+                      className={`block group border-b border-white/5 pb-4 last:border-0 last:pb-0 rounded-sm ${FOCO_ESCURO}`}
                     >
                       <span className="text-[10px] uppercase font-bold text-[#D4AF37] tracking-wider block mb-1">
                         {p.category}
                       </span>
-                      <h5 className="text-white font-bold text-sm group-hover:text-[#D4AF37] transition-colors duration-200 line-clamp-2 leading-snug">
+                      <h3 className="text-white font-bold text-sm group-hover:text-[#D4AF37] transition-colors duration-200 line-clamp-2 leading-snug">
                         {p.title}
-                      </h5>
-                      <div className="flex items-center gap-2 text-[10px] text-gray-500 mt-2">
-                        <span>{p.date}</span>
-                        <span>•</span>
+                      </h3>
+                      <div className="flex items-center gap-2 text-[10px] text-gray-400 mt-2">
+                        <time dateTime={p.date}>{p.date}</time>
+                        <span aria-hidden="true">•</span>
                         <span>{p.readTime}</span>
                       </div>
                     </Link>

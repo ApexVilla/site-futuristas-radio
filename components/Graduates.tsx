@@ -48,20 +48,23 @@ const Graduates: React.FC = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center max-w-3xl mx-auto mb-16">
                     <Reveal variant="zoom-in">
-                        <div className="inline-flex items-center justify-center p-3 bg-red-50 text-vinotinto rounded-full mb-4">
+                        <div aria-hidden="true" className="inline-flex items-center justify-center p-3 bg-red-50 text-vinotinto rounded-full mb-4">
                             <GraduationCap size={24} />
                         </div>
-                        <div className="flex flex-col items-center gap-2 mb-4">
+                        {/* Um único h2 (antes eram dois: "Nuestros" e "Graduados"). */}
+                        <h2 className="flex flex-col items-center gap-2 mb-4">
                             <TextReveal
+                                as="span"
                                 text="Nuestros"
                                 className="font-serif text-4xl md:text-5xl font-bold text-gray-900"
                             />
                             <TextReveal
+                                as="span"
                                 text="Graduados"
                                 className="font-serif text-4xl md:text-5xl font-bold text-vinotinto"
                                 delay={0.4}
                             />
-                        </div>
+                        </h2>
                         <p className="text-lg text-gray-600">
                             Conoce a los profesionales que se han formado en nuestra academia y están triunfando en los medios.
                         </p>

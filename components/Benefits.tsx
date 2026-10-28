@@ -1,36 +1,36 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Award, Mic, BookOpen, Briefcase, Sparkles, MapPin } from 'lucide-react';
 
 export const Benefits: React.FC = () => {
   const benefitsList = [
     {
-      icon: <Award className="w-8 h-8 text-[#D4AF37]" />,
+      icon: <Award className="w-8 h-8 text-[#D4AF37]" aria-hidden="true" />,
       title: 'Docentes UCV y LUZ',
       description: 'Aprende directamente de profesionales activos con títulos universitarios oficiales y más de 20 años de experiencia en las principales emisoras de Venezuela.'
     },
     {
-      icon: <Mic className="w-8 h-8 text-[#D4AF37]" />,
+      icon: <Mic className="w-8 h-8 text-[#D4AF37]" aria-hidden="true" />,
       title: 'Prácticas Reales en Cabina',
       description: 'Entrena desde el primer día en estudios reales de grabación. Micrófonos de condensador Shure y Røde y consolas de transmisión profesional.'
     },
     {
-      icon: <BookOpen className="w-8 h-8 text-[#D4AF37]" />,
+      icon: <BookOpen className="w-8 h-8 text-[#D4AF37]" aria-hidden="true" />,
       title: 'Material Premium Exclusivo',
       description: 'Recibe guías teóricas completas, cuadernillos de trabalenguas y prácticas de dicción tanto en formato digital de por vida como impresos.'
     },
     {
-      icon: <Briefcase className="w-8 h-8 text-[#D4AF37]" />,
+      icon: <Briefcase className="w-8 h-8 text-[#D4AF37]" aria-hidden="true" />,
       title: 'Bolsa de Empleo y Castings',
       description: 'Acceso a castings comerciales exclusivos y bolsa de trabajo activa para agencias de publicidad nacionales e internacionales y radios locales.'
     },
     {
-      icon: <MapPin className="w-8 h-8 text-[#D4AF37]" />,
+      icon: <MapPin className="w-8 h-8 text-[#D4AF37]" aria-hidden="true" />,
       title: 'Sedes y Cobertura Nacional',
       description: 'Sedes presenciales equipadas en Caracas, Valencia, Maracay, Barquisimeto y Maracaibo, además de nuestra plataforma interactiva online.'
     },
     {
-      icon: <Sparkles className="w-8 h-8 text-[#D4AF37]" />,
+      icon: <Sparkles className="w-8 h-8 text-[#D4AF37]" aria-hidden="true" />,
       title: 'Certificación Profesional',
       description: 'Certificado de validez curricular internacional, avalado por marcas del grupo radial de capacitación y firmas de locutores certificados.'
     }
@@ -44,7 +44,7 @@ export const Benefits: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -59,22 +59,22 @@ export const Benefits: React.FC = () => {
             <p className="text-gray-400 text-lg">
               No solo enseñamos oratoria y locución; transformamos por completo tu seguridad, expresión corporal e identidad vocal con un estándar académico riguroso y de alto nivel.
             </p>
-          </motion.div>
+          </m.div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {benefitsList.map((benefit, index) => (
-            <motion.div
-              key={index}
+            <m.div
+              key={benefit.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               whileHover={{ y: -8, transition: { duration: 0.2 } }}
-              className="bg-[#1C1D21]/80 backdrop-blur-md p-8 rounded-2xl border border-white/5 hover:border-[#D4AF37]/35 transition-all duration-300 shadow-xl group relative overflow-hidden"
+              className="bg-[#1C1D21]/80 backdrop-blur-md p-8 rounded-2xl border border-white/5 hover:border-[#D4AF37]/35 transition-colors duration-300 shadow-xl group relative overflow-hidden"
             >
               {/* Card accent hover line */}
-              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+              <div aria-hidden="true" className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
               
               <div className="bg-white/5 w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:bg-[#800020]/20 transition-colors duration-300">
                 {benefit.icon}
@@ -85,7 +85,7 @@ export const Benefits: React.FC = () => {
               <p className="text-gray-400 leading-relaxed text-sm">
                 {benefit.description}
               </p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

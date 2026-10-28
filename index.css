@@ -36,3 +36,10 @@ body {
 .text-balance {
     text-wrap: balance;
 }
+/* Acessibilidade (agente UI, 2026-10-28): com "reduzir movimento" ligado no sistema,
+   a rolagem por âncora (#contact, #courses) fica instantânea em vez de suave. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

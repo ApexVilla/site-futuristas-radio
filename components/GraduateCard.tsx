@@ -2,6 +2,7 @@ import React from 'react';
 import { User, Quote } from 'lucide-react';
 import { Graduate } from '../types';
 import { courses } from '../data';
+import { anoDe } from './fecha';
 
 interface GraduateCardProps {
     graduate: Graduate;
@@ -22,11 +23,11 @@ const GraduateCard: React.FC<GraduateCardProps> = ({ graduate }) => {
                     />
                 ) : (
                     <div className="w-full h-full flex items-center justify-center text-gray-400">
-                        <User size={48} />
+                        <User size={48} aria-hidden="true" />
                     </div>
                 )}
                 <div className="absolute bottom-2 right-2 bg-vinotinto text-white text-xs px-2 py-1 rounded-full shadow-sm">
-                    {new Date(graduate.graduationDate).getFullYear()}
+                    <span className="sr-only">Promoción </span>{anoDe(graduate.graduationDate)}
                 </div>
             </div>
             <div className="p-6 md:w-2/3 flex flex-col justify-between">
@@ -36,7 +37,7 @@ const GraduateCard: React.FC<GraduateCardProps> = ({ graduate }) => {
 
                     {graduate.comment && (
                         <div className="relative pl-6">
-                            <Quote className="absolute top-0 left-0 text-gray-300 transform -scale-x-100" size={20} />
+                            <Quote className="absolute top-0 left-0 text-gray-300 transform -scale-x-100" size={20} aria-hidden="true" />
                             <p className="text-gray-600 text-sm italic">{graduate.comment}</p>
                         </div>
                     )}
