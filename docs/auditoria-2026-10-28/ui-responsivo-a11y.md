@@ -11,12 +11,16 @@ corrigidos, e contraste apenas com tons que já existem no site.
 
 - **Branch** `worktree-agent-a4c80aeac9639cea2`. O worktree nasceu em `9653efd`
   (`origin/main` desatualizado, ainda com Tailwind CDN) e foi avançado por fast-forward para
-  o `main` local `7ae0b63`. Depois recebeu o merge de `integracao/site-profissional-20261028`
-  (`4144af9`, com os trabalhos do Legal e de Desempenho); ver seção 6.
-- **Builds**, sempre fora do `dist/` de produção, em `/root/audit-artifacts/futuristas-auditoria-20261028/ui/`:
-  - `dist-antes`: `7ae0b63`;
-  - `dist`: só o trabalho de UI;
-  - `dist-integrado`: integração, a revalidação final.
+  o `main` local `7ae0b63`. Depois recebeu os merges de `integracao/site-profissional-20261028`:
+  - `4144af9`, com Legal e Desempenho (seção 6);
+  - `f0c0e76` e `f07057b`, com SEO e o vhost candidato (seção 7).
+- **Builds**, sempre fora do `dist/` de produção:
+  - em `/root/audit-artifacts/futuristas-auditoria-20261028/ui/`:
+    - `dist-antes`: `7ae0b63`;
+    - `dist`: só o trabalho de UI;
+    - `dist-integrado`: com Legal e Desempenho;
+  - `/root/audit-artifacts/futuristas-auditoria-20261028/final/dist`: build pré-renderizado
+    final, com SEO (seção 7).
 - **Servidor de teste** próprio, com a CSP de produção no header e fallback SPA
   (`ui/scripts/servidor-csp.cjs`): porta 3231 para o antes e 3232 para o depois e o integrado.
   - Em HTTP local, o WebKit aplica `upgrade-insecure-requests` também a 127.0.0.1 e tenta
@@ -59,13 +63,16 @@ corrigidos, e contraste apenas com tons que já existem no site.
 
 ## 2. Resultado antes × depois
 
+O resultado final, já com SEO e pré-renderização (e2e, varredura de 19 rotas e Lighthouse
+mobile/desktop), está na seção 7.4. Esta tabela registra as etapas intermediárias.
+
 | Métrica | Antes (`7ae0b63`) | Só UI (`dist`) | Integrado (`dist-integrado`) |
 |---|---|---|---|
 | Rotas com overflow horizontal (Chromium) | 13 rotas a 360 px e a home a 320 px | só a home a 320/360 px (filtro do Graduates, corrigido pelo Legal) | **0** em todas as larguras de 320 a 1920 |
 | Texto cortado (exceto abas roláveis) | "Inscríbete" a 768/1024 px em todas as rotas; nome do diretor a 768/1024 px | 0 | 0 |
 | Conteúdo sob o header no topo | "Volver" em todos os cursos e posts a ≥768 px | 0 | 0 |
 | Violações de CSP / erros de console | 0 / 0 | 0 / 0 | **0 / 0** (Chromium; WebKit sem screenshot também 0)* |
-| Lighthouse acessibilidade (local) | home 89 | home 92 | home **97**; curso, blog, post, privacidade e cookies **100** (build final)** |
+| Lighthouse acessibilidade (local) | home 89 | home 92 | home **97**; curso, blog, post, privacidade e cookies **100**** |
 | Lighthouse boas práticas | 100 | 100 | 100 |
 | Lighthouse desempenho, home mobile (local, máquina carregada) | 34: TBT 3 020 ms, LCP 30 s, TTI 31 s, 1 animação não composta, reflow forçado de 204 ms | não medido | 48: TBT 830 ms, CLS 0, **0 animações não compostas**, **sem reflow forçado**, LCP = h1 com render delay de 607 ms (antes 1 943 ms) |
 | axe (todas as rotas, 390 e 1280 px) | 231 nós de contraste, 28 páginas com heading-order, 28 com region e 4 select-name | 58 de contraste (quase todos do Legal e do CTA do hero), 2 heading-order, 28 region e 4 select-name | integrado: 4 de 34 páginas, só contraste (CTA do hero, 3 rótulos do formulário do Legal, `dt` da Política de Cookies), 0 heading-order, 0 region e 0 select-name. **Build final: só o CTA do hero** |
@@ -127,40 +134,31 @@ falha WCAG AA), **B** (baixa: polimento ou robustez).
 | 38 | M | home, teclado | O whileTap do framer tornava focável o invólucro do CTA "Inscríbete ahora", criando uma **parada de Tab extra** sem nome. | `tabIndex={-1}` no invólucro. |
 | 39 | A | home (decisão do dono) | **Depoimentos com nomes, cargos, cursos, datas e frases inventados** sobre fotos reais (seção 6.2). | Galeria de fotos sem nomes; depoimentos só reais (lista vazia = seção oculta). |
 | 41 | M | 320 px (zoom de 400%), home | O título do hero sem quebra deixava o bloco do hero mais largo que a tela, e a seção cortava ~7 px de cada lado (aspas, parágrafo e botões). | A 2ª linha só fica sem quebra a partir de 360 px (`min-[360px]:whitespace-nowrap`); em 320 px ela quebra. |
+| 42 | A | 320–1920 px, home (pós-SEO) | A **lista de perguntas frequentes** (10 itens, dentro de um Reveal) ficava **invisível para sempre** em telas onde o bloco passa de ~5 alturas de tela: com o critério de 20% visível, o Reveal nunca disparava. | O Reveal também dispara quando o topo passa de 3/4 da tela. |
+| 43 | M | voltar (consolidação) | Num link de âncora nativo (`href="#contact"`), o navegador cria a entrada do histórico sem estado, e o voltar não sabia onde restaurar. | O popstate dá chave a essas entradas; o voltar de um curso restaura a posição exata (4085 → 4085). |
+| 44 | M | 320 px, home | O nome do diretor era cortado pelo cartão. | Sem quebra só a partir de 360 px. |
 | 40 | M | celular, aviso de cookies | O aviso (fixo embaixo, largura total, z-60) **cobria o WhatsApp flutuante** e o fim do rodapé, e o foco do teclado podia ficar atrás dele. No WebKit, o foco também ia para baixo do header. | Seção 6.1. |
 
 Verificado sem defeito: imagens distorcidas (nenhuma, todas com `object-cover`); conteúdo que
 nunca aparece depois de rolar (nenhum, fora o tooltip do WhatsApp, que é de propósito); `/ruta-inexistente` renderiza a home.
 
-## 4. Para outros agentes (não editei)
+## 4. Para outros agentes
 
-**SEO** (`components/Router.tsx`, `App.tsx`; linhas no branch integrado):
+**SEO**: os nove itens que eu tinha listado estão resolvidos. Uns já vieram do SEO, outros eu
+fiz na consolidação final (seção 7), quando o Router e o App passaram para mim:
 
-1. `Router.tsx:40-47`: o `navigate(to)` grava `to` inteiro como `path`; com hash, nenhuma rota
-   casa e o fallback remonta a página. Sugestão: `path = to.split('#')[0]` e, havendo hash,
-   rolar até o id. Meus componentes já não passam hash ao roteador, então isso é robustez.
-2. `Router.tsx:45`: `scrollTo({ behavior: 'smooth' })` ignora reduced-motion. Usar `'instant'`
-   quando `matchMedia('(prefers-reduced-motion: reduce)').matches` (helper
-   `prefersReducedMotion` em `components/sectionNav.ts`).
-3. Voltar não restaura a rolagem. No fluxo medido, a home estava em scrollY 3466 e, ao voltar
-   de um curso, caiu em 9363 (o hash `#contact` da entrada). Sugestão:
-   - `history.scrollRestoration = 'manual'`;
-   - gravar `scrollY` no `history.state` (por `replaceState`) antes do `pushState`;
-   - restaurar no `popstate`, depois do render.
-4. `Router.tsx:66`: o `Link` chama `preventDefault` também com Ctrl/Cmd/Shift/Alt e com o botão
-   do meio, o que quebra "abrir em nova aba" nos cards de curso, de blog e nos links legais.
-   Antes do `preventDefault`: `if (isModifiedClick(e)) return;` (helper em `sectionNav.ts`).
-5. `App.tsx`: envolver o app uma vez com `<MotionProvider>`. Hoje as páginas, os componentes
-   globais e o aviso de cookies fazem isso separadamente, o que é redundante mas inofensivo.
-6. Pré-renderização: o conteúdo de Reveal/TextReveal sai com `opacity:0` inline e só aparece
-   com o JS, e um `<noscript><style>` seria barrado pela CSP. O h1 do hero já sai visível
-   (item 33).
-7. `App.tsx:23`: rotas desconhecidas renderizam a home (soft 404), e "Curso/Artículo No
-   Encontrado" não marca `noindex`.
-8. CSP do Traefik: `img-src https://api.dicebear.com` não é mais usado (item 26). Com as fontes
-   locais do Desempenho, `fonts.googleapis.com`/`fonts.gstatic.com` também podem sair. Não toquei.
-9. `CLAUDE.md:40` e `:49` ainda citam `initialGraduates` e o fallback do dicebear. A nova estrutura
-   é `graduatePhotos` + `testimonials` (seção 6.2). Não editei o CLAUDE.md, por regra.
+| Item | Situação |
+|---|---|
+| hash no `path` e home remontada | `normalizePath` do SEO |
+| `Link` com Ctrl/Cmd+clique | SEO; acrescentei `defaultPrevented` |
+| rolagem suave que ignorava reduced-motion | eu, no Router |
+| voltar sem restaurar a rolagem | eu, no Router |
+| `<MotionProvider>` uma vez no App | eu |
+| soft 404 / `noindex` | `NotFound` do SEO |
+| `CLAUDE.md` desatualizado | SEO |
+
+Fica a recomendação de tirar `api.dicebear.com` e as Google Fonts da CSP do Traefik, que
+não toquei.
 
 **Legal**:
 
@@ -175,12 +173,11 @@ nunca aparece depois de rolar (nenhum, fora o tooltip do WhatsApp, que é de pro
 
 **Assets / Desempenho**:
 
-1. `public/img/graduado-9b562520*.webp` tem uma legenda **gravada na imagem** com um nome
-   ("…Futurista N. C."). Na galeria, ela fica fora do quadro (`aspect-[5/6]` com
-   `object-top`), mas o arquivo continua com o nome. Para cumprir a decisão "fotos sem
-   nomes" também no arquivo, recortar a faixa de baixo em `scripts/optimize-images.py`.
+1. Legenda com nome gravada em `graduado-9b562520`: **resolvido** na consolidação (seção 7).
 2. `Navbar` e `Footer`: o alt "Futuristas de la Radio Logo" repete o rótulo do link e o h2 ao
    lado; pode ser vazio.
+3. `public/graduado-mujer.jpg` e `public/nueva-graduada.jpg`: fotos de pessoas sem uso no site,
+   mas servidas pelo build (`public/` é copiado inteiro). Avaliar remover.
 
 ## 5. Para o dono
 
@@ -276,7 +273,93 @@ frases eram inventados e não batiam com as pessoas.
     `integrado/auditoria/prints/`);
   - 0 violações de CSP.
 
-## 7. Pendências e limites
+## 7. Consolidação final (Legal + Desempenho + SEO)
+
+### 7.1 Merge de `integracao/site-profissional-20261028` (f0c0e76 e f07057b)
+
+Os conflitos em Hero, TextReveal, BlogMain, BlogPost, CourseDetail e Homepage foram resolvidos
+preservando os dois lados.
+
+- **Do SEO:**
+  - breadcrumbs visíveis;
+  - títulos e textos de SEO (`seoTitle`, schema de cursos e FAQ de `lib/faq.ts`);
+  - "Consultar próximas fechas" com o curso na mensagem;
+  - as três abas do curso no HTML;
+  - links artigo↔curso, `NotFound` com `noindex`, datas formatadas;
+  - espaço real entre as linhas do h1;
+  - código seguro para SSR.
+- **Da UI:**
+  - abas por teclado;
+  - `dl/dt`, `aside`, contraste, foco, alvos de toque e `overflow-x-clip`;
+  - h1 do hero sem fade, quebrando só abaixo de 360 px;
+  - componentes `m`;
+  - galeria sem nomes.
+- **TextReveal:** o SEO tinha posto espaços entre as palavras animadas para os buscadores não
+  lerem "NuestraOferta". Fiquei com uma solução que atende os dois lados:
+  - o texto inteiro aparece uma vez só, no `sr-only`;
+  - as letras animadas são desenhadas por `::before` (`content: attr(data-l)`) e ficam fora
+    do texto do documento;
+  - o HTML pré-renderizado da home traz "Nuestra Oferta" uma vez, sem título duplicado nem
+    leitura letra a letra.
+
+### 7.2 Router e App (liberados pelo SEO)
+
+- O hash fora do `path` (sem remontar a home) e o `Link` com modificadores já vinham do SEO
+  (`normalizePath`). Acrescentei `defaultPrevented` no `Link`.
+- **Reduced-motion**: a rolagem para o topo e para âncoras é instantânea com "reduzir
+  movimento".
+- **Voltar/avançar restauram a rolagem**:
+  - cada entrada do histórico ganha uma chave em `history.state`;
+  - a posição é guardada ao sair (num mapa e no `sessionStorage`, o que também vale para a
+    recarga) e aplicada depois do render;
+  - `scrollRestoration = 'manual'`.
+- **`<MotionProvider>` uma vez no App**. Saíram os provedores locais; tudo com `m.*` continua
+  sob o LazyMotion, inclusive o aviso de cookies.
+- A API e a segurança para SSR foram mantidas: `RouterProvider initialPath`, `normalizePath`,
+  `matchPath`, `NotFound`. Os efeitos e o `history` só são usados no cliente.
+
+### 7.3 Foto com legenda
+
+- `scripts/optimize-images.py` ganhou `CROPS` e `--only <nome>`.
+- A faixa vermelha com o nome (y 1098–1191 de 1195) sai de `graduado-9b562520`: os WebP
+  896/480/160 foram regenerados e o `images.ts` passou de 1195 para 1090 de altura.
+- O JPEG original em `public/`, que também é servido, foi recortado igual.
+- Conferido visualmente: só os pés no piso saíram.
+- O certificado na mão do graduado tem o nome impresso em letra pequena (legível só em
+  tamanho cheio), como nas outras fotos. É parte da foto; fica para o dono decidir.
+
+### 7.4 Verificação no resultado integrado
+
+Build: `npm run build -- --outDir /root/audit-artifacts/futuristas-auditoria-20261028/final/dist`,
+fora do dist vivo.
+
+| Verificação | Resultado |
+|---|---|
+| `tsc --noEmit` / `test:security` | ok / 6 de 6 |
+| `test:build` (build, seo e assets `*-output`) | **19 de 19** |
+| e2e do SEO (`npm run test:e2e`) com nginx 1.30.6-alpine descartável, vhost candidato aplicado numa cópia e CSP de produção | desktop 1365 e mobile 390: 19/19 rotas, 19/19 hidratadas, 0 violação de CSP, 0 erro ou aviso de console, 0 pageerror, 9/9 fluxos (`final/e2e/saida.txt`) |
+| `/site.webmanifest` no vhost candidato | 200, `application/manifest+json` |
+| Varredura de 320 a 1920 px (8 larguras), 19 rotas, CSP de produção (`final/varredura/`) | **0 overflow, 0 violação de CSP, 0 pageerror, 0 conteúdo invisível, 0 salto de título, 0 conteúdo sob o header.** No console, só o `Failed to load resource: 404` esperado das 3 rotas inexistentes, que agora respondem 404 de verdade (o e2e do SEO filtra esse caso e dá 0) |
+| Fluxos e aviso de cookies (`final/fluxos/`, `final/cookies/`) | âncoras pelo menu, rodapé e menu móvel ok e sem remontar; voltar de um curso restaura a posição exata; menu móvel (44 px, Esc, trava, deitado) ok; reduced-motion com h1 visível e sem transform; aviso de cookies sem cobrir o WhatsApp nem o rodapé, sem foco tapado; H1 com opacidade 1 no 1º quadro (LCP = h1); nenhuma animação de `filter`/`box-shadow`; 0 erros |
+| grep de nomes de graduados, "Promo 20" e "dicebear" no build | nenhum |
+| axe, 17 rotas a 390 e 1280 px (`final/axe-final.json`) | **só o CTA vermelho do hero** (2 de 34 páginas, 1 nó cada) |
+| Lighthouse da home (`final/lighthouse/`) | tabela abaixo |
+
+| Lighthouse da home | Antes (`7ae0b63`) | Final (servidor de teste, sem gzip) | Final (nginx do vhost candidato, com gzip) |
+|---|---|---|---|
+| Mobile: desempenho / a11y / boas práticas / SEO | 39 / 89 / 100 / 100 | 61 / 97 / 100 / 100 | **84 / 97 / 100 / 100** |
+| Mobile: LCP / TBT / CLS | 30,0 s / 1 270 ms / 0,017 | 6,7 s / 210 ms / 0,02 | **3,5 s / 250 ms / 0** |
+| Desktop: desempenho / a11y / boas práticas / SEO | 76 / 89 / 100 / 100 | 96 / 97 / 100 / 100 | **100 / 97 / 100 / 100** |
+| Desktop: LCP / TBT / CLS | 4,5 s / 30 ms / 0,002 | 1,2 s / 10 ms / 0,007 | **0,7 s / 0 ms / 0** |
+| Animações não compostas | 1 | 0 | 0 |
+
+- O LCP é o h1 do hero, com render delay de 276 ms.
+- A acessibilidade fica em 97 só pelo contraste do CTA vermelho (decisão do dono).
+- As colunas "Antes" e "Final (servidor de teste)" usam o mesmo servidor Node sem compressão;
+  a coluna do nginx é a mais próxima da produção. A falha `bf-cache` nas duas primeiras
+  colunas vem do `no-store` do servidor de teste.
+
+## 8. Pendências e limites
 
 - As abas do curso rolam na horizontal em 360–1024 px; a última fica parcialmente fora
   (padrão de abas roláveis, mantido pelo desenho). Com teclado, a aba focada entra na tela.
@@ -285,15 +368,18 @@ frases eram inventados e não batiam com as pessoas.
 - Com reduced-motion, os fades de opacidade continuam (semântica do `reducedMotion="user"`).
 - No celular, "VER DETALLES DEL CURSO" quebra em duas linhas (é quebra, não corte; não mexi
   na tipografia).
-- O LCP mobile simulado no Lighthouse local continua alto (5,9 s, com FCP de 4,3 s e a
-  máquina carregada), porque a página só pinta depois do JS. O render delay do h1 caiu para
-  0,6 s; o resto depende da pré-renderização do SEO.
+- O LCP mobile do Lighthouse com nginx/gzip ficou em 3,5 s (meta < 2,5 s), com o h1 já
+  pré-renderizado e visível. O resto é CSS que bloqueia a renderização (o CSS de estilos do
+  pré-render, de 1,2 kB, e o principal, de 11 kB gz: ~300 ms estimados) e fontes. É tema de
+  Desempenho/SEO (CSS crítico inline exigiria mudar a CSP).
 - Código morto, só reportado: `types-comments.ts`, `get_color.py`, `get_color_pil.py`,
   `netlify.toml` e `CourseModal.tsx`.
 - O que depende de outros:
-  - restauração de rolagem e `Link` com modificadores (SEO);
   - CTA do hero (dono);
-  - CSP sem dicebear e sem Google Fonts (infra);
-  - legenda gravada na foto (Assets).
-- Não fiz push nem deploy. O único merge foi o do branch de integração no meu branch, como
-  pedido. O `dist/` de produção e `/root/apexvilla/deploy` não foram tocados.
+  - CSP sem dicebear e sem Google Fonts (infra/Traefik);
+  - fotos sem uso em `public/` (Assets/dono);
+  - nomes impressos nos certificados das fotos (dono).
+- Não fiz push nem deploy. Os únicos merges foram os do branch de integração no meu branch,
+  como pedido. O `dist/` de produção e `/root/apexvilla/deploy` não foram alterados; o vhost
+  vivo só foi lido, para aplicar o patch numa cópia. Os contêineres de teste (WebKit e
+  nginx) foram descartáveis (`--rm`) e removidos ao fim.
