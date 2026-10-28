@@ -8,9 +8,6 @@ import { renderHeadHtml } from './lib/head';
 export { getSiteRoutes, resolveRouteKey, routeOutputFile, NOT_FOUND_ROUTE, LEGAL_ROUTES } from './lib/routes';
 export { courses, blogPosts } from './data';
 export { homeFaqs } from './lib/faq';
-import { initialGraduates } from './data';
-/** Fotos de pessoas: ficam fora do sitemap de imagens. */
-export const graduatePhotos = initialGraduates.map(g => g.image).filter((src): src is string => !!src);
 export * as site from './lib/site';
 export { PRERENDER_STYLE_ATTR } from './lib/prerender-styles';
 

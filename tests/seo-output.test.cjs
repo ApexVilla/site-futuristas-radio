@@ -91,6 +91,10 @@ test('sitemap.xml: URLs canônicas, lastmod, imagens e um HTML real por URL', ()
     }
   }
   assert.ok(/<image:loc>[^<]*course-/.test(sitemap), 'imagens dos cursos no sitemap');
+  assert.ok(!/<image:loc>[^<]*graduad/i.test(sitemap), 'fotos de graduados fora do sitemap de imagens');
+  for (const legal of ['/politica-de-privacidad', '/politica-de-cookies', '/terminos-y-condiciones']) {
+    assert.ok(locs.includes(`${SITE}${legal}`), `página legal no sitemap: ${legal}`);
+  }
   // O inverso: toda página pré-renderizada indexável está no sitemap.
   const prerendered = allHtmlFiles().filter((f) => /(^|\/)index\.html$/.test(f));
   assert.equal(prerendered.length, locs.length, 'cada index.html do build corresponde a uma URL do sitemap');
@@ -142,7 +146,7 @@ test('JSON-LD válido, coerente com a página e sem dados inventados', () => {
     assert.equal(byType('WebSite').length, 1, `${loc}: WebSite`);
     assert.equal(byType('WebPage')[0]?.url, loc, `${loc}: WebPage.url`);
     const raw = p.jsonLd[0];
-    for (const forbidden of ['aggregateRating', 'ratingValue', '"review"', 'reviewCount', '"geo"', 'postalCode', 'foundingDate', 'numberOfStudents']) {
+    for (const forbidden of ['aggregateRating', 'ratingValue', '"review"', '"Review"', 'reviewCount', '"geo"', 'postalCode', 'foundingDate', 'numberOfStudents', 'alumni']) {
       assert.ok(!raw.includes(forbidden), `${loc}: JSON-LD sem ${forbidden} (dado não confirmado)`);
     }
     const ids = graph.map((n) => n['@id']).filter(Boolean);
@@ -277,16 +281,15 @@ test('links internos apontam para páginas ou arquivos que existem', () => {
   }
 });
 
-test('imagens citadas no head e no JSON-LD existem no build', (t) => {
+test('imagens citadas no head e no JSON-LD existem no build', () => {
   const urls = new Set();
   for (const loc of locs) {
     const p = pages[loc];
     p.og('og:image').forEach((u) => urls.add(u));
     for (const m of p.jsonLd[0].matchAll(/"(https:\/\/futuristasdelaradio\.com\/[^"]+\.(?:png|jpe?g|webp|avif|svg))"/g)) urls.add(m[1]);
   }
+  assert.ok(urls.has(`${SITE}/og-image.jpg`), 'og:image padrão /og-image.jpg');
+  assert.ok(urls.has(`${SITE}/icon-512.png`), 'logo do Organization /icon-512.png');
   const missing = [...urls].map((u) => decodeURIComponent(new URL(u).pathname)).filter((p) => !exists(p));
-  // Entregues pelo agente de assets (public/): enquanto faltarem neste build, o teste fica pendente.
-  const pending = missing.filter((p) => p === '/og-image.jpg' || p === '/icon-512.png');
-  assert.deepEqual(missing.filter((p) => !pending.includes(p)), [], 'imagens referenciadas presentes');
-  if (pending.length) t.skip(`ainda não estão neste build (vêm do agente de assets): ${pending.join(', ')}`);
+  assert.deepEqual(missing, [], 'imagens referenciadas presentes');
 });

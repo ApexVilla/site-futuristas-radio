@@ -120,7 +120,7 @@ export const directorNode = (): JsonLdNode => ({
   jobTitle: DIRECTOR.jobTitle,
   description: DIRECTOR.description,
   url: `${SITE_URL}/#director`,
-  image: absoluteUrl('/director.png'),
+  image: absoluteUrl('/img/director.webp'),
   worksFor: { '@id': ORGANIZATION_ID },
   sameAs: [DIRECTOR.instagramUrl],
 });

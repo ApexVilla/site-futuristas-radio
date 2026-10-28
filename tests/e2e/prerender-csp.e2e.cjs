@@ -148,6 +148,31 @@ const collect = (page) => page.evaluate(() => (window.__csp || []).splice(0));
     page.on('pageerror', (e) => pageErrors.push({ erro: String(e).slice(0, 300), url: page.url() }));
     const r = { viewport: vp.nome, rotas: [], fluxos: [], violacoes: [] };
 
+    // Aviso de cookies: não vem no HTML pré-renderizado, aparece depois da
+    // hidratação, e a escolha persiste. Roda primeiro para o aviso não cobrir
+    // botões nos fluxos seguintes.
+    {
+      let ok = true; let erro = null;
+      try {
+        await page.goto(BASE + '/', { waitUntil: 'load' });
+        const ssrBanner = await page.evaluate(() => window.__ssr && document.querySelectorAll('[role="region"][aria-labelledby]').length);
+        const banner = page.getByRole('region', { name: 'Tu privacidad' });
+        await banner.waitFor({ state: 'visible', timeout: 10000 });
+        if (ssrBanner) throw new Error('aviso de cookies já estava no HTML pré-renderizado');
+        await page.waitForTimeout(700);
+        await page.screenshot({ path: path.join(OUT, `${vp.nome}-aviso-cookies.png`), caret: 'initial' });
+        await banner.getByRole('button', { name: 'Rechazar' }).click();
+        await banner.waitFor({ state: 'hidden', timeout: 5000 });
+        const stored = await page.evaluate(() => Object.keys(localStorage).length);
+        if (!stored) throw new Error('escolha não foi guardada');
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForTimeout(800);
+        if (await banner.isVisible()) throw new Error('aviso reapareceu depois da escolha');
+      } catch (e) { ok = false; erro = String(e).slice(0, 300); }
+      r.fluxos.push({ nome: 'aviso-de-cookies', ok, ...(erro ? { erro } : {}) });
+      r.violacoes.push(...(await collect(page)).map((v) => ({ rota: 'fluxo aviso-de-cookies', ...v })));
+    }
+
     for (const route of [...routes, ...extra]) {
       const resp = await page.goto(BASE + route, { waitUntil: 'load' });
       await page.waitForFunction(() => window.__swap && (window.__swap.ran || !window.__ssr || !window.__ssr.dataSs), null, { timeout: 15000 }).catch(() => {});
@@ -232,11 +257,11 @@ const collect = (page) => page.evaluate(() => (window.__csp || []).splice(0));
     });
 
     await flow('link-direto-com-ancora', async () => {
-      await page.goto(BASE + '/#preguntas-frecuentes', { waitUntil: 'load' });
+      await page.goto(BASE + '/#community', { waitUntil: 'load' });
       // O navegador rola até a âncora depois do load, com scroll-behavior: smooth.
       await page.waitForTimeout(3000);
-      const top = await page.evaluate(() => document.getElementById('preguntas-frecuentes').getBoundingClientRect().top);
-      if (Math.abs(top) > 160) throw new Error(`#preguntas-frecuentes não está no topo (top=${Math.round(top)})`);
+      const top = await page.evaluate(() => document.getElementById('community').getBoundingClientRect().top);
+      if (Math.abs(top) > 160) throw new Error(`#community não está no topo (top=${Math.round(top)})`);
     });
 
     await flow('abas-do-curso', async () => {
@@ -249,13 +274,15 @@ const collect = (page) => page.evaluate(() => (window.__csp || []).splice(0));
       }
     });
 
-    await flow('faq-abre', async () => {
+    await flow('faq-visivel-igual-ao-schema', async () => {
       await page.goto(BASE + '/', { waitUntil: 'load' });
-      const summary = page.locator('#preguntas-frecuentes summary').first();
-      await summary.scrollIntoViewIfNeeded();
-      await summary.click();
-      const open = await page.evaluate(() => document.querySelector('#preguntas-frecuentes details').open);
-      if (!open) throw new Error('FAQ não abriu');
+      const res = await page.evaluate(() => {
+        const graph = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+        const faq = graph.find((n) => n['@type'] === 'FAQPage');
+        const section = document.getElementById('community').textContent;
+        return { total: faq.mainEntity.length, faltando: faq.mainEntity.filter((q) => !section.includes(q.name) || !section.includes(q.acceptedAnswer.text)).map((q) => q.name) };
+      });
+      if (!res.total || res.faltando.length) throw new Error(`FAQ do schema fora da seção visível: ${res.faltando.join(' | ')}`);
     });
 
     await flow('404-volta-ao-inicio', async () => {

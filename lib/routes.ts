@@ -23,8 +23,8 @@ export interface SiteRoute {
   lastmod?: string;
   /**
    * Rota opcional: só é publicada se o App renderizar uma página própria para
-   * ela. Enquanto o componente não existir no App.tsx, a pré-renderização a
-   * pula (o caminho continua respondendo 404).
+   * ela; sem componente, a pré-renderização a pula (o caminho segue 404).
+   * Rotas não opcionais que renderizem a 404 derrubam o build.
    */
   optional?: boolean;
 }
@@ -32,11 +32,11 @@ export interface SiteRoute {
 /** Chave usada no HTML pré-renderizado para caminhos desconhecidos. */
 export const NOT_FOUND_ROUTE = '404';
 
-/** Páginas legais (agente Legal). Ficam prontas e entram sozinhas quando existirem. */
-export const LEGAL_ROUTES: { path: string; title: string }[] = [
-  { path: '/politica-de-privacidad', title: 'Política de Privacidad' },
-  { path: '/politica-de-cookies', title: 'Política de Cookies' },
-  { path: '/terminos-y-condiciones', title: 'Términos y Condiciones' },
+/** Páginas legais (pages/PrivacyPolicy, CookiePolicy e TermsConditions). */
+export const LEGAL_ROUTES: { path: string; title: string; source: string }[] = [
+  { path: '/politica-de-privacidad', title: 'Política de Privacidad', source: 'pages/PrivacyPolicy.tsx' },
+  { path: '/politica-de-cookies', title: 'Política de Cookies', source: 'pages/CookiePolicy.tsx' },
+  { path: '/terminos-y-condiciones', title: 'Términos y Condiciones', source: 'pages/TermsConditions.tsx' },
 ];
 
 export const getSiteRoutes = (): SiteRoute[] => [
@@ -64,8 +64,7 @@ export const getSiteRoutes = (): SiteRoute[] => [
   ...LEGAL_ROUTES.map((legal): SiteRoute => ({
     path: legal.path,
     kind: 'legal',
-    sources: ['App.tsx', 'pages'],
-    optional: true,
+    sources: [legal.source, 'components/LegalLayout.tsx', 'components/legalInfo.ts'],
   })),
 ];
 

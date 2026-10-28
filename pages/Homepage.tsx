@@ -9,8 +9,6 @@ import Graduates from '../components/Graduates';
 import Director from '../components/Director';
 import { Testimonials } from '../components/Testimonials';
 import CommentsSection from '../components/CommentsSection';
-import { FAQ } from '../components/FAQ';
-import { ClientOnly } from '../components/ClientOnly';
 import { courses } from '../data';
 import { homeFaqs } from '../lib/faq';
 import { SITE_NAME, SITE_URL } from '../lib/site';
@@ -51,7 +49,6 @@ export const Homepage: React.FC = () => {
       <Graduates />
       <Director />
       <Testimonials />
-      <FAQ items={homeFaqs} />
 
       {/* Interactive comments section */}
       <section className="py-20 bg-[#121316]">
@@ -60,10 +57,8 @@ export const Homepage: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Preguntas, Sugerencias y Comentarios</h2>
             <p className="text-gray-400">¿Tienes dudas sobre las fechas de inscripción o el temario? Escríbenos desde este formulario y te responderemos por WhatsApp.</p>
           </div>
-          {/* Demo só no navegador: as datas dos comentários dependem da hora e do idioma do visitante. */}
-          <ClientOnly>
-            <CommentsSection />
-          </ClientOnly>
+          {/* Inclui "Preguntas Frecuentes" (lib/faq.ts), a mesma lista do FAQPage acima. */}
+          <CommentsSection />
         </div>
       </section>
     </>

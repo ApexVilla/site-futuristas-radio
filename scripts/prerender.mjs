@@ -295,12 +295,13 @@ export const prerender = async ({ ssr, outDir, root, now = new Date() }) => {
   // sem o logo repetido em todas e sem fotos de pessoas (graduados).
   const indexable = pages.filter((p) => p.route);
   const everywhere = indexable.map((p) => new Set(imagesIn(p.rawBody))).reduce((a, b) => new Set([...a].filter((x) => b.has(x))));
-  const people = new Set(ssr.graduatePhotos || []);
+  // Fotos de graduados (pessoas reais) não entram no sitemap de imagens.
+  const isPersonPhoto = (src) => /(^|\/)graduad/i.test(src.split('?')[0]);
   const entries = indexable.map((p) => ({
     loc: p.head.canonical,
     lastmod: p.route.lastmod || gitDate(root, p.route.sources) || today(now),
     images: [...new Set(imagesIn(p.rawBody))]
-      .filter((src) => !people.has(src.split('?')[0]) && (p.route.kind === 'home' || !everywhere.has(src)))
+      .filter((src) => !isPersonPhoto(src) && (p.route.kind === 'home' || !everywhere.has(src)))
       .map((src) => `${site.SITE_URL}${src}`),
   }));
   await fs.writeFile(path.join(outDir, 'sitemap.xml'), sitemapXml(entries));
