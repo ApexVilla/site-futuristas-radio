@@ -230,15 +230,6 @@ export const courses: Course[] = [
 
 export const initialGraduates: Graduate[] = [
     {
-        id: '3',
-        name: 'Edgardo Cordero',
-        courseId: 'locucion-profesional',
-        graduationDate: '2016-03-15',
-        comment: 'Orgulloso de formar parte de la familia de Futuristas de la Radio. Los conocimientos y la práctica constante en cabina me abrieron las puertas en la radio comercial en Caracas. ¡Totalmente recomendados!',
-        rating: 5,
-        role: 'Locutor y Productor FM'
-    },
-    {
         id: '4',
         name: 'Alejandra Bastidas',
         courseId: 'oratoria',
