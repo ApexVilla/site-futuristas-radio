@@ -1,42 +1,46 @@
-import React, { useState } from 'react';
+import React from 'react';
 import CommentForm from './CommentForm';
-import CommentList from './CommentList';
-import { Comment, CommentType } from '../types';
+import CommentList, { FaqItem } from './CommentList';
 import { Users } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { TextReveal } from './TextReveal';
+import { WHATSAPP_DISPLAY } from './legalInfo';
+
+// Respuestas con información que el propio sitio ya publica (pie de página y
+// fichas de curso). El sitio no muestra mensajes de visitantes: el formulario
+// solo abre WhatsApp.
+const faqs: FaqItem[] = [
+    {
+        id: 'inscripciones',
+        topic: 'Inscripciones',
+        tone: 'orange',
+        question: '¿Cuándo abren las inscripciones?',
+        answer: `Las fechas de inicio, los horarios y los cupos de cada curso se confirman por WhatsApp (${WHATSAPP_DISPLAY}). Escríbenos con el curso que te interesa y te enviaremos la información vigente.`,
+    },
+    {
+        id: 'sedes',
+        topic: 'Sedes',
+        tone: 'blue',
+        question: '¿Dónde se dictan las clases?',
+        answer: 'Según el curso, de forma presencial u online. La sede central está en La Campiña, Caracas, y hay sedes académicas en Valencia, Maracay, Barquisimeto y Maracaibo. Confirma la disponibilidad en tu ciudad por WhatsApp.',
+    },
+    {
+        id: 'pagos',
+        topic: 'Pagos',
+        tone: 'yellow',
+        question: '¿Qué formas de pago aceptan?',
+        answer: 'Transferencias nacionales, divisas en efectivo, Pago Móvil, Binance Pay y Zelle. Los precios publicados son referenciales: el monto final se confirma al inscribirte.',
+    },
+    {
+        id: 'privacidad',
+        topic: 'Privacidad',
+        tone: 'blue',
+        question: '¿Se publica en esta página lo que escribo?',
+        answer: 'No. El formulario solo prepara tu mensaje para WhatsApp: no se guarda ni se publica en el sitio, y te respondemos de forma privada.',
+    },
+];
 
 const CommentsSection: React.FC = () => {
-    // MOCK STATE - In a real app with Supabase, this would be fetched from the DB
-    const [comments, setComments] = useState<Comment[]>([
-        {
-            id: '1',
-            author_name: 'María González',
-            content: '¡Excelente iniciativa! Me encantaría ver más cursos sobre producción de podcasts.',
-            type: 'sugerencia',
-            created_at: new Date().toISOString()
-        },
-        {
-            id: '2',
-            author_name: 'Carlos Rodríguez',
-            content: '¿Cuándo abren las inscripciones para el próximo curso de locución?',
-            type: 'duda',
-            created_at: new Date().toISOString()
-        }
-    ]);
-
-    const handleAddComment = (author_name: string, content: string, type: CommentType) => {
-        const newComment: Comment = {
-            id: Math.random().toString(36).substr(2, 9),
-            author_name,
-            content,
-            type,
-            created_at: new Date().toISOString()
-        };
-
-        setComments([newComment, ...comments]);
-    };
-
     return (
         <section id="community" className="py-24 bg-gray-50 border-t border-gray-100 overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -62,11 +66,11 @@ const CommentsSection: React.FC = () => {
                     <div className="lg:col-span-12 max-w-4xl mx-auto w-full space-y-12">
                         <Reveal variant="fade-up" delay={0.2}>
                             <div className="bg-white rounded-3xl shadow-[0_20px_50px_-20px_rgba(0,0,0,0.08)] border border-gray-100 overflow-hidden">
-                                <div className="bg-gray-50 border-b border-gray-100 px-8 py-4">
-                                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">Formulario de Interacción</span>
+                                <div className="bg-gray-50 border-b border-gray-100 px-5 sm:px-8 py-4">
+                                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">Mensaje directo por WhatsApp</span>
                                 </div>
-                                <div className="p-8">
-                                    <CommentForm onSubmit={handleAddComment} />
+                                <div className="p-3 sm:p-8">
+                                    <CommentForm />
                                 </div>
                             </div>
                         </Reveal>
@@ -75,15 +79,15 @@ const CommentsSection: React.FC = () => {
                             <div className="pt-4">
                                 <div className="flex items-center justify-between mb-8">
                                     <h3 className="font-serif text-3xl font-bold text-gray-900 flex items-center gap-4">
-                                        Comentarios Recientes
+                                        Preguntas Frecuentes
                                         <span className="bg-vinotinto text-white px-4 py-1 rounded-full text-sm font-sans font-bold shadow-lg shadow-vinotinto/20">
-                                            {comments.length}
+                                            {faqs.length}
                                         </span>
                                     </h3>
                                     <div className="h-px flex-grow mx-8 bg-gray-200 hidden sm:block"></div>
                                 </div>
                                 <div className="pt-4">
-                                    <CommentList comments={comments} />
+                                    <CommentList items={faqs} />
                                 </div>
                             </div>
                         </Reveal>
