@@ -11,6 +11,9 @@
     "test:build": "node --test tests/build-output.test.cjs"
   },
   "dependencies": {
+    "@fontsource-variable/montserrat": "5.3.0",
+    "@fontsource-variable/playfair-display": "5.3.0",
+    "@fontsource/playfair-display": "5.3.0",
     "framer-motion": "^12.23.26",
     "lucide-react": "^0.562.0",
     "react": "^19.2.3",
