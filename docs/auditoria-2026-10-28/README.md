@@ -70,7 +70,7 @@ As medições "depois" são locais. O PageSpeed real só vale após a publicaç�
   - `Cross-Origin-Opener-Policy: same-origin`;
   - retirar `fonts.googleapis.com`, `fonts.gstatic.com` e `api.dicebear.com` da CSP, que o site não usa mais;
   - avaliar Trusted Types (testado sem violação) e HSTS preload depois do www.
-- **Publicação:** o novo dist vai junto com o patch do vhost. Sem ele, as rotas internas fariam 301 para a versão com barra.
+- **Publicação:** feita em 28/10 junto com o patch do vhost (ver a seção "Publicado" abaixo).
 - **Recompilar em janeiro:** o rodapé imprime o ano do build.
 
 ## Próximas fases (planejamento)
@@ -81,3 +81,40 @@ As medições "depois" são locais. O PageSpeed real só vale após a publicaç�
 | Painel administrativo (CMS) | Servidor, banco, autenticação, backups | Tira cursos, preços, blog e depoimentos do `data.ts`; o pré-render passa a ler da API ou de um export no build. |
 | Área do aluno | Antes, verificar se a academia já usa plataforma externa (Classroom, Moodle etc.) | Login, matrículas, materiais e certificados; projeto próprio, com proteção de dados pessoais e permissões. |
 | Captação com backend | Decidir onde ficam os leads (CRM ou painel) | Hoje é só WhatsApp, por decisão do dono. |
+
+## Publicado em 28/10/2026, 19:25 CET
+
+O dono autorizou na sessão. A publicação rodou por
+`/root/audit-artifacts/futuristas-auditoria-20261028/publicar/publicar.sh`, que
+sem argumento só confere as guardas, com `APLICAR=1` publica e com `ROLLBACK=1`
+volta. O script foi ensaiado antes numa cópia do dist e do vhost servida por um
+nginx descartável igual ao de produção: publicação, rollback e republicação,
+com 0 GET sem 200/301.
+
+- **Guardas por conteúdo:** lista do dist vivo (`a4991f72…`, 32 arquivos);
+  candidato = build do main `6df5be6` (`c031f5b5…`, 106 arquivos, `test:build`
+  19/19); vhost vivo `c5a6bb85…` → novo `43115875…` (o patch desta pasta),
+  `nginx -t` na imagem fixada; container healthy; smoke pela origem local.
+- **Fases:**
+  1. arquivos novos, menos o `index.html` da raiz;
+  2. vhost por rename atômico, com `nginx -t` e reload gracioso;
+  3. `index.html` da raiz por rename atômico;
+  4. 60 s de carência e remoção dos arquivos antigos (JS/CSS de `10201ad` e
+     `graduado-edgardo.png`).
+- **Parada:** 0 de 341 GETs sem 200/301.
+- **Depois, pelo Cloudflare:**
+  - 200 em home, curso, blog, artigo e páginas legais, com título próprio no
+    HTML (641 palavras na página de curso);
+  - 301 de `/cursos/oratoria/` para a forma sem barra;
+  - 404 real em rota inexistente;
+  - `sitemap.xml`, `llms.txt` e `security.txt` com o tipo certo, e
+    `site.webmanifest` como `application/manifest+json`;
+  - `/.env` 403 e CSP presente.
+- **Navegador no domínio real** (1365 e 390 px): 6 rotas, 0 erro de console,
+  0 violação de CSP, 0 requisição a terceiros, sem overflow; aviso de cookies
+  exibido.
+
+**Rollback:** `ROLLBACK=1 bash /root/audit-artifacts/futuristas-auditoria-20261028/publicar/publicar.sh`.
+Ele volta o vhost `c5a6bb85…` com reload e o dist de
+`publicar/dist-vivo-backup/` (32 arquivos, conferidos por lista). Não envolve
+banco nem dados de clientes.

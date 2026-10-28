@@ -19,7 +19,7 @@ Depois que o dono autorizar, troque em fases, sem parada:
 3. Troque os `index.html` por rename atômico (`mv` de um temporário no mesmo diretório).
 4. Depois de uma carência (cerca de 60 s), remova os arquivos antigos.
 
-As páginas pré-renderizadas ficam em `dist/<rota>/index.html`. O vhost precisa de `try_files $uri $uri/index.html …` para servi-las sem 301 para a versão com barra, e de 404 real para arquivos inexistentes. O patch candidato está em `docs/auditoria-2026-10-28/vhost-prerender.candidate.patch` e deve ser publicado junto com o primeiro dist pré-renderizado.
+As páginas pré-renderizadas ficam em `dist/<rota>/index.html`. O vhost precisa de `try_files $uri $uri/index.html …` para servi-las sem 301 para a versão com barra, e de 404 real para arquivos inexistentes. Esse vhost (`docs/auditoria-2026-10-28/vhost-prerender.candidate.patch`) está publicado desde 28/10/2026; a publicação e o rollback estão descritos em `docs/auditoria-2026-10-28/README.md`.
 
 ## Comandos
 
