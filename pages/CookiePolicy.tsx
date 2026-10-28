@@ -38,7 +38,7 @@ const StorageCard: React.FC<{ item: StorageItem }> = ({ item }) => (
         ['Titular', item.provider],
       ].map(([label, value]) => (
         <div key={label}>
-          <dt className="text-gray-500 text-xs uppercase font-semibold mb-1">{label}</dt>
+          <dt className="text-gray-400 text-xs uppercase font-semibold mb-1">{label}</dt>
           <dd className="text-gray-300 leading-relaxed">{value}</dd>
         </div>
       ))}
