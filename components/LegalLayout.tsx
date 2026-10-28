@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowLeft, Calendar, FileText, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
 import { Link } from './Router';
 import { SEO } from './SEO';
+import { Breadcrumbs } from './Breadcrumbs';
 import {
   CONTACT_EMAIL,
   LEGAL_LAST_UPDATED,
@@ -73,22 +74,18 @@ export const LegalLink: React.FC<{ to: string; children: React.ReactNode }> = ({
 
 export const LegalLayout: React.FC<LegalLayoutProps> = ({ path, title, seoTitle, seoDescription, intro, sections }) => {
   const whatsappUrl = buildWhatsAppUrl('Hola! Tengo una consulta sobre la privacidad o las condiciones de uso del sitio web.');
+  const breadcrumbs = [{ name: 'Inicio', path: '/' }, { name: title }];
 
   return (
     <>
-      <SEO title={seoTitle} description={seoDescription} canonicalUrl={`${SITE_URL}${path}`} />
+      <SEO title={seoTitle} description={seoDescription} canonicalUrl={`${SITE_URL}${path}`} breadcrumbs={breadcrumbs} />
 
-      <div className="bg-[#121316] min-h-screen pt-24 pb-20 text-white relative overflow-hidden">
+      <div className="bg-[#121316] min-h-screen pt-24 md:pt-36 pb-20 text-white relative overflow-hidden">
         <div className="absolute top-40 right-0 w-96 h-96 bg-[#800020]/10 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-40 left-0 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="mb-8">
-            <Link to="/" className="inline-flex items-center gap-2 text-gray-400 hover:text-[#D4AF37] transition-colors font-medium text-sm">
-              <ArrowLeft className="w-4 h-4" />
-              <span>Volver al Inicio</span>
-            </Link>
-          </div>
+          <Breadcrumbs items={breadcrumbs} />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <article className="lg:col-span-8 min-w-0">

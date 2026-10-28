@@ -10,6 +10,12 @@ test('production HTML executes only bundled local JavaScript', () => {
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   assert.ok(scripts.length > 0, 'application entry is present');
   for (const [, attributes, body] of scripts) {
+    // Dados estruturados (JSON-LD) não executam e não passam pela script-src da CSP.
+    if (/\btype=["']application\/ld\+json["']/i.test(attributes)) {
+      assert.ok(!/\bsrc=/i.test(attributes), 'JSON-LD is inline data, never a remote script');
+      assert.doesNotThrow(() => JSON.parse(body), 'JSON-LD block is valid JSON');
+      continue;
+    }
     const src = attributes.match(/\bsrc=["']([^"']+)["']/i)?.[1];
     assert.ok(src?.startsWith('/assets/'), 'script must be a local bundled asset');
     assert.ok(fs.existsSync(path.join(dist, src)), 'referenced script exists');

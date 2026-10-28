@@ -1,157 +1,182 @@
-import React, { useEffect } from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
+import { useRouter } from './Router';
+import { buildHead, HeadData, HeadInput, HeadTag, JsonLdNode } from '../lib/head';
+import { absoluteUrl, ORGANIZATION_ID, SITE_NAME, SITE_URL } from '../lib/site';
 
-interface SEOProps {
-  title: string;
-  description: string;
+export type { BreadcrumbItem } from '../lib/head';
+
+/**
+ * Coletor da pré-renderização: no servidor o <SEO> grava aqui o <head> da
+ * página em vez de mexer no DOM. No navegador o contexto é nulo.
+ */
+export interface HeadCollector {
+  head: HeadData | null;
+}
+export const HeadContext = createContext<HeadCollector | null>(null);
+
+interface SEOProps extends HeadInput {
+  /** Mantido por compatibilidade; o Google ignora meta keywords e ela não é mais emitida. */
   keywords?: string;
-  canonicalUrl?: string;
-  schemaJson?: Record<string, any> | Record<string, any>[];
 }
 
-export const SEO: React.FC<SEOProps> = ({
-  title,
-  description,
-  keywords = 'Curso de locución en Venezuela, Academia de locución en Venezuela, oratoria, hablar en público, curso de voz, podcast profesional',
-  canonicalUrl,
-  schemaJson
-}) => {
+const MANAGED = 'data-seo';
+
+// Trusted Types: com `require-trusted-types-for 'script'` na CSP, escrever texto
+// num <script> exige um TrustedScript. O único texto de script que o site gera
+// é o JSON-LD serializado por lib/head.ts a partir de data.ts (sem entrada de
+// visitante), então a política só repassa esse texto. Sem Trusted Types no
+// navegador, o texto vai como string comum.
+type ScriptPolicy = { createScript: (input: string) => unknown };
+export const JSON_LD_POLICY = 'futuristas-jsonld';
+let jsonLdPolicy: ScriptPolicy | null | undefined;
+const trustedJsonLd = (json: string): string => {
+  if (jsonLdPolicy === undefined) {
+    const tt = (window as unknown as { trustedTypes?: { createPolicy: (name: string, rules: ScriptPolicy) => ScriptPolicy } }).trustedTypes;
+    try {
+      jsonLdPolicy = tt ? tt.createPolicy(JSON_LD_POLICY, { createScript: (input: string) => input }) : null;
+    } catch {
+      jsonLdPolicy = null;
+    }
+  }
+  return (jsonLdPolicy ? jsonLdPolicy.createScript(json) : json) as string;
+};
+
+const createTag = (t: HeadTag): HTMLElement => {
+  const el = document.createElement(t.tag);
+  for (const [k, v] of Object.entries(t.attrs)) el.setAttribute(k, v);
+  el.setAttribute(MANAGED, '');
+  if (t.tag === 'script' && t.json) el.textContent = trustedJsonLd(t.json);
+  return el;
+};
+
+const sameTag = (el: Element, t: HeadTag): boolean =>
+  el.tagName.toLowerCase() === t.tag &&
+  Object.entries(t.attrs).every(([k, v]) => el.getAttribute(k) === v) &&
+  (t.tag !== 'script' || el.textContent === t.json);
+
+/** Aplica o <head> da página no navegador (navegação SPA). */
+const applyHead = (head: HeadData) => {
+  if (document.title !== head.title) document.title = head.title;
+  const current = Array.from(document.head.querySelectorAll(`[${MANAGED}]`));
+  // Primeira carga: o HTML pré-renderizado já traz exatamente estas tags.
+  if (current.length === head.tags.length && current.every((el, i) => sameTag(el, head.tags[i]))) return;
+  current.forEach(el => el.remove());
+  for (const t of head.tags) document.head.appendChild(createTag(t));
+};
+
+export const SEO: React.FC<SEOProps> = (props) => {
+  const { path } = useRouter();
+  const head = buildHead(props, path);
+  const collector = useContext(HeadContext);
+  if (collector) collector.head = head;
+
+  const key = JSON.stringify(head);
   useEffect(() => {
-    // 1. Update document title
-    document.title = `${title} | Futuristas de la Radio - Academia Premium`;
-
-    // 2. Helper to set meta tag
-    const setMetaTag = (name: string, content: string, isProperty = false) => {
-      const attribute = isProperty ? 'property' : 'name';
-      let element = document.querySelector(`meta[${attribute}="${name}"]`);
-      if (!element) {
-        element = document.createElement('meta');
-        element.setAttribute(attribute, name);
-        document.head.appendChild(element);
-      }
-      element.setAttribute('content', content);
-    };
-
-    // Update standard meta tags
-    setMetaTag('description', description);
-    setMetaTag('keywords', keywords);
-    setMetaTag('robots', 'index, follow');
-
-    // Update Open Graph tags for rich social sharing
-    setMetaTag('og:title', `${title} | Futuristas de la Radio`);
-    setMetaTag('og:description', description);
-    setMetaTag('og:type', 'website');
-    setMetaTag('og:url', canonicalUrl || window.location.href);
-    setMetaTag('og:image', 'https://futuristasdelaradio.com/logo-share.png');
-    setMetaTag('og:site_name', 'Futuristas de la Radio');
-
-    // Update Twitter Card tags
-    setMetaTag('twitter:card', 'summary_large_image');
-    setMetaTag('twitter:title', `${title} | Futuristas de la Radio`);
-    setMetaTag('twitter:description', description);
-
-    // 3. Update Canonical link
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
+    try {
+      applyHead(head);
+    } catch (error) {
+      // Metadado nunca derruba a página (o HTML pré-renderizado já traz o head certo).
+      console.warn('[SEO] head não atualizado', error);
     }
-    canonicalLink.setAttribute('href', canonicalUrl || window.location.href);
-
-    // 4. Inject JSON-LD Schema Markup
-    // Remove existing dynamic schema script tags
-    const existingScripts = document.querySelectorAll('script[data-dynamic-schema="true"]');
-    existingScripts.forEach(script => script.remove());
-
-    // Always inject Default Organization schema
-    const defaultOrgSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'EducationalOrganization',
-      '@id': 'https://futuristasdelaradio.com/#organization',
-      'name': 'Futuristas de la Radio',
-      'url': 'https://futuristasdelaradio.com',
-      'logo': 'https://futuristasdelaradio.com/logo.png',
-      'description': 'Academia y Escuela de Locución, Oratoria, Radio y Podcast con más de 21 años de trayectoria profesional en Venezuela.',
-      'telephone': '+58-412-111-08-78',
-      'address': {
-        '@type': 'PostalAddress',
-        'streetAddress': 'Urbanización La Campiña, cabina de grabación y capacitación',
-        'addressLocality': 'Caracas',
-        'addressRegion': 'Distrito Capital',
-        'postalCode': '1050',
-        'addressCountry': 'VE'
-      },
-      'geo': {
-        '@type': 'GeoCoordinates',
-        'latitude': '10.4910',
-        'longitude': '-66.8794'
-      },
-      'sameAs': [
-        'https://www.instagram.com/futuristasdelaradio',
-        'https://www.facebook.com/futuristasdelaradio'
-      ]
-    };
-
-    const schemasToInject = [defaultOrgSchema];
-
-    if (schemaJson) {
-      if (Array.isArray(schemaJson)) {
-        schemasToInject.push(...schemaJson);
-      } else {
-        schemasToInject.push(schemaJson);
-      }
-    }
-
-    schemasToInject.forEach(schema => {
-      const scriptElement = document.createElement('script');
-      scriptElement.setAttribute('type', 'application/ld+json');
-      scriptElement.setAttribute('data-dynamic-schema', 'true');
-      scriptElement.textContent = JSON.stringify(schema);
-      document.head.appendChild(scriptElement);
-    });
-
-  }, [title, description, keywords, canonicalUrl, schemaJson]);
+    // `key` resume todo o conteúdo do head; `head` muda de identidade a cada render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
   return null; // This component doesn't render visual DOM elements, only manages <head>
 };
 
 // Helpers to build schemas easily
+
+const COURSE_MODES: [RegExp, string][] = [
+  [/semipresencial/i, 'Blended'],
+  [/(^|[^i])presencial/i, 'Onsite'],
+  [/online/i, 'Online'],
+];
+
+/** "Presencial / Online" → ["Onsite", "Online"]. */
+export const courseModes = (modality?: string): string[] => {
+  const modes = COURSE_MODES.filter(([re]) => re.test(modality || '')).map(([, mode]) => mode);
+  return modes.length ? modes : ['Onsite'];
+};
+
+const hoursToIso = (hours?: string): string | undefined => {
+  const n = /\d+/.exec(hours || '')?.[0];
+  return n ? `PT${n}H` : undefined;
+};
+
+const weeksToIso = (duration?: string): string | undefined => {
+  const n = /\d+/.exec(duration || '')?.[0];
+  return n && /semana/i.test(duration || '') ? `P${n}W` : undefined;
+};
+
 export const buildCourseSchema = (course: {
   title: string;
   description: string;
   slug: string;
   price?: number;
   duration?: string;
-}) => {
+  hours?: string;
+  modality?: string;
+  image?: string;
+  pensum?: string[];
+  learningOutcomes?: string[];
+}): JsonLdNode => {
+  const url = `${SITE_URL}/cursos/${course.slug}`;
+  const workload = hoursToIso(course.hours);
   return {
     '@context': 'https://schema.org',
     '@type': 'Course',
-    'name': course.title,
-    'description': course.description,
-    'provider': {
+    '@id': `${url}#course`,
+    name: `Curso de ${course.title}`,
+    description: course.description,
+    url,
+    inLanguage: 'es',
+    ...(course.image ? { image: absoluteUrl(course.image) } : {}),
+    provider: {
       '@type': 'EducationalOrganization',
-      'name': 'Futuristas de la Radio',
-      'sameAs': 'https://futuristasdelaradio.com'
+      '@id': ORGANIZATION_ID,
+      name: SITE_NAME,
+      sameAs: `${SITE_URL}/`,
     },
-    'offers': {
-      '@type': 'Offer',
-      'price': course.price || '85.00',
-      'priceCurrency': 'USD',
-      'category': 'Paid'
-    },
-    'hasCourseInstance': {
+    ...(course.learningOutcomes?.length ? { teaches: course.learningOutcomes } : {}),
+    ...(course.pensum?.length
+      ? { syllabusSections: course.pensum.map(name => ({ '@type': 'Syllabus', name })) }
+      : {}),
+    ...(weeksToIso(course.duration) ? { timeRequired: weeksToIso(course.duration) } : {}),
+    // Preço publicado em data.ts. Sem preço, não há Offer (nada inventado).
+    ...(typeof course.price === 'number'
+      ? {
+          offers: {
+            '@type': 'Offer',
+            price: String(course.price),
+            priceCurrency: 'USD',
+            category: 'Paid',
+            url,
+          },
+        }
+      : {}),
+    hasCourseInstance: courseModes(course.modality).map(mode => ({
       '@type': 'CourseInstance',
-      'courseMode': 'blended',
-      'duration': course.duration || '8 Weeks',
-      'courseWorkload': 'PT40H'
-    }
+      courseMode: mode,
+      ...(workload ? { courseWorkload: workload } : {}),
+      ...(mode === 'Onsite'
+        ? {
+            location: {
+              '@type': 'Place',
+              name: 'Sede central La Campiña',
+              address: { '@type': 'PostalAddress', addressLocality: 'Caracas', addressCountry: 'VE' },
+            },
+          }
+        : {}),
+    })),
   };
 };
 
-export const buildFAQSchema = (faqs: { question: string; answer: string }[]) => {
+export const buildFAQSchema = (faqs: { question: string; answer: string }[], id = `${SITE_URL}/#faq`): JsonLdNode => {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    '@id': id,
     'mainEntity': faqs.map(faq => ({
       '@type': 'Question',
       'name': faq.question,

@@ -1,44 +1,14 @@
 import React from 'react';
 import CommentForm from './CommentForm';
-import CommentList, { FaqItem } from './CommentList';
+import CommentList from './CommentList';
 import { Users } from 'lucide-react';
 import { Reveal } from './Reveal';
 import { TextReveal } from './TextReveal';
-import { WHATSAPP_DISPLAY } from './legalInfo';
+import { homeFaqs as faqs } from '../lib/faq';
 
-// Respuestas con información que el propio sitio ya publica (pie de página y
-// fichas de curso). El sitio no muestra mensajes de visitantes: el formulario
-// solo abre WhatsApp.
-const faqs: FaqItem[] = [
-    {
-        id: 'inscripciones',
-        topic: 'Inscripciones',
-        tone: 'orange',
-        question: '¿Cuándo abren las inscripciones?',
-        answer: `Las fechas de inicio, los horarios y los cupos de cada curso se confirman por WhatsApp (${WHATSAPP_DISPLAY}). Escríbenos con el curso que te interesa y te enviaremos la información vigente.`,
-    },
-    {
-        id: 'sedes',
-        topic: 'Sedes',
-        tone: 'blue',
-        question: '¿Dónde se dictan las clases?',
-        answer: 'Según el curso, de forma presencial u online. La sede central está en La Campiña, Caracas, y hay sedes académicas en Valencia, Maracay, Barquisimeto y Maracaibo. Confirma la disponibilidad en tu ciudad por WhatsApp.',
-    },
-    {
-        id: 'pagos',
-        topic: 'Pagos',
-        tone: 'yellow',
-        question: '¿Qué formas de pago aceptan?',
-        answer: 'Transferencias nacionales, divisas en efectivo, Pago Móvil, Binance Pay y Zelle. Los precios publicados son referenciales: el monto final se confirma al inscribirte.',
-    },
-    {
-        id: 'privacidad',
-        topic: 'Privacidad',
-        tone: 'blue',
-        question: '¿Se publica en esta página lo que escribo?',
-        answer: 'No. El formulario solo prepara tu mensaje para WhatsApp: no se guarda ni se publica en el sitio, y te respondemos de forma privada.',
-    },
-];
+// Preguntas frecuentes: fuente única en lib/faq.ts, la misma del FAQPage
+// (JSON-LD) de la Homepage. Solo información que el sitio ya publica; el
+// sitio no muestra mensajes de visitantes: el formulario solo abre WhatsApp.
 
 const CommentsSection: React.FC = () => {
     return (

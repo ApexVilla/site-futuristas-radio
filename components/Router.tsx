@@ -1,7 +1,31 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, ReactNode } from 'react';
 
-// Define routing context state
+/**
+ * Normaliza um caminho para comparação de rotas: remove query e hash, junta
+ * barras repetidas e tira a barra final (exceto na raiz).
+ * "/cursos/x/?a=1#b" → "/cursos/x".
+ */
+export const normalizePath = (input: string | undefined | null): string => {
+  let p = (input || '/').split(/[?#]/)[0] || '/';
+  if (!p.startsWith('/')) p = `/${p}`;
+  p = p.replace(/\/{2,}/g, '/');
+  if (p.length > 1) p = p.replace(/\/+$/, '') || '/';
+  return p;
+};
+
+/** `matchPath('/cursos/:slug', '/cursos/oratoria')` → true. `:param` casa um segmento. */
+export const matchPath = (routePath: string, currentPath: string): boolean => {
+  const route = normalizePath(routePath);
+  const current = normalizePath(currentPath);
+  if (route === current) return true;
+  const routeParts = route.split('/').filter(Boolean);
+  const currentParts = current.split('/').filter(Boolean);
+  if (routeParts.length !== currentParts.length) return false;
+  return routeParts.every((part, i) => part.startsWith(':') || part === currentParts[i]);
+};
+
 interface RouterContextType {
+  /** Caminho atual normalizado (sem query, hash nem barra final). */
   path: string;
   navigate: (to: string) => void;
 }
@@ -18,17 +42,31 @@ export const useRouter = () => {
 
 interface RouterProviderProps {
   children: ReactNode;
+  /**
+   * Caminho inicial. Obrigatório na pré-renderização (no servidor não existe
+   * `window`); no navegador o index.tsx passa `window.location.pathname`.
+   */
+  initialPath?: string;
 }
 
-export const RouterProvider: React.FC<RouterProviderProps> = ({ children }) => {
-  // Normalize the starting path from window.location.pathname
-  const [path, setPath] = useState<string>(() => {
-    return window.location.pathname || '/';
-  });
+export const RouterProvider: React.FC<RouterProviderProps> = ({ children, initialPath }) => {
+  const [path, setPath] = useState<string>(() =>
+    normalizePath(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/'))
+  );
+  // Âncora pendente (/#courses): rolada depois que a rota nova for desenhada.
+  const pendingHash = useRef<string | null>(null);
+  const [navigationId, setNavigationId] = useState(0);
 
   useEffect(() => {
+    // URL com barra final ou barras repetidas: troca pela forma canônica sem recarregar.
+    const { pathname, search, hash } = window.location;
+    const canonical = normalizePath(pathname);
+    if (canonical !== pathname) {
+      window.history.replaceState(window.history.state, '', canonical + search + hash);
+    }
+
     const handlePopState = () => {
-      setPath(window.location.pathname || '/');
+      setPath(normalizePath(window.location.pathname));
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -37,17 +75,42 @@ export const RouterProvider: React.FC<RouterProviderProps> = ({ children }) => {
     };
   }, []);
 
-  const navigate = (to: string) => {
-    if (window.location.pathname !== to) {
-      window.history.pushState({}, '', to);
-      setPath(to);
+  useEffect(() => {
+    const id = pendingHash.current;
+    if (!id) return;
+    pendingHash.current = null;
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [navigationId]);
+
+  const navigate = useCallback((to: string) => {
+    const url = new URL(to, window.location.href);
+    if (url.origin !== window.location.origin) {
+      window.location.assign(url.href);
+      return;
+    }
+    const nextPath = normalizePath(url.pathname);
+    const target = nextPath + url.search + url.hash;
+    const current = window.location.pathname + window.location.search + window.location.hash;
+    if (target === current) return;
+
+    window.history.pushState({}, '', target);
+    setPath(nextPath);
+    if (url.hash.length > 1) {
+      pendingHash.current = decodeURIComponent(url.hash.slice(1));
+      setNavigationId(n => n + 1);
+    } else {
       // Premium touch: smooth scroll to top when navigating between SPA pages
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  };
+  }, []);
+
+  const value = useMemo(() => ({ path, navigate }), [path, navigate]);
 
   return (
-    <RouterContext.Provider value={{ path, navigate }}>
+    <RouterContext.Provider value={value}>
       {children}
     </RouterContext.Provider>
   );
@@ -63,6 +126,10 @@ export const Link: React.FC<LinkProps> = ({ to, children, onClick, ...props }) =
   const { navigate } = useRouter();
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Ctrl/Cmd/Shift-clique ou botão do meio: o navegador abre nova aba/janela normalmente.
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
     e.preventDefault();
     if (onClick) {
       onClick(e);
@@ -71,7 +138,7 @@ export const Link: React.FC<LinkProps> = ({ to, children, onClick, ...props }) =
   };
 
   // Check if it's an external link or target is blank
-  const isExternal = to.startsWith('http') || to.startsWith('https') || props.target === '_blank';
+  const isExternal = /^[a-z][a-z0-9+.-]*:/i.test(to) || to.startsWith('//') || props.target === '_blank';
 
   if (isExternal) {
     return (
@@ -108,29 +175,8 @@ export const Routes: React.FC<RoutesProps> = ({ children, fallback }) => {
   const { path } = useRouter();
   const childrenArray = React.Children.toArray(children) as React.ReactElement<RouteProps>[];
 
-  // Helper to parse patterns like /cursos/:slug or /blog/:slug
-  const matchRoute = (routePath: string, currentPath: string): boolean => {
-    if (routePath === currentPath) return true;
-    
-    const routeParts = routePath.split('/').filter(Boolean);
-    const currentParts = currentPath.split('/').filter(Boolean);
-    
-    if (routeParts.length !== currentParts.length) return false;
-    
-    for (let i = 0; i < routeParts.length; i++) {
-      if (routeParts[i].startsWith(':')) {
-        continue; // Dynamic parameter match
-      }
-      if (routeParts[i] !== currentParts[i]) {
-        return false;
-      }
-    }
-    
-    return true;
-  };
-
   for (const child of childrenArray) {
-    if (child.props && matchRoute(child.props.path, path)) {
+    if (child.props && matchPath(child.props.path, path)) {
       return child;
     }
   }
@@ -142,16 +188,16 @@ export const Routes: React.FC<RoutesProps> = ({ children, fallback }) => {
 export const useParams = (routePattern: string): Record<string, string> => {
   const { path } = useRouter();
   const params: Record<string, string> = {};
-  
+
   const patternParts = routePattern.split('/').filter(Boolean);
   const pathParts = path.split('/').filter(Boolean);
-  
+
   patternParts.forEach((part, index) => {
     if (part.startsWith(':') && pathParts[index]) {
       const paramName = part.substring(1);
       params[paramName] = pathParts[index];
     }
   });
-  
+
   return params;
 };

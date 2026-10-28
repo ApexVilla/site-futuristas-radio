@@ -1,66 +1,75 @@
 import React from 'react';
 import { useParams, Link } from '../components/Router';
-import { blogPosts, courses } from '../data';
+import { blogPosts } from '../data';
 import { imageProps, fallbackTo } from '../images';
 import { SEO } from '../components/SEO';
-import { Calendar, User, Clock, ArrowLeft, BookOpen, MessageCircle } from 'lucide-react';
 import { FOCO_ESCURO } from '../components/foco';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { NotFound } from './NotFound';
+import { courseForPost, relatedPostsForPost } from '../lib/related';
+import { formatDateEs } from '../lib/format';
+import { absoluteUrl, DIRECTOR, DIRECTOR_ID, ORGANIZATION_ID, SITE_URL } from '../lib/site';
+import { Calendar, User, Clock, BookOpen, MessageCircle } from 'lucide-react';
+
+/** "**negrita**" e links internos "[texto](/ruta)" dentro de um parágrafo. */
+const renderInline = (text: string): React.ReactNode[] =>
+  text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(\/[^)\s]*\))/g).filter(Boolean).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={i} className="text-[#D4AF37] font-bold">{part.slice(2, -2)}</strong>;
+    }
+    const link = /^\[([^\]]+)\]\((\/[^)\s]*)\)$/.exec(part);
+    if (link) {
+      return (
+        <Link key={i} to={link[2]} className="text-[#D4AF37] font-bold underline decoration-[#D4AF37]/40 underline-offset-4 hover:decoration-[#D4AF37]">
+          {link[1]}
+        </Link>
+      );
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>;
+  });
 
 export const BlogPost: React.FC = () => {
   const { slug } = useParams('/blog/:slug');
   const post = blogPosts.find(p => p.slug === slug);
 
   if (!post) {
-    return (
-      <div className="min-h-screen bg-[#121316] flex flex-col items-center justify-center text-center px-4 py-20">
-        <h1 className="text-4xl font-bold text-white mb-4">Artículo No Encontrado</h1>
-        <p className="text-gray-400 mb-8 max-w-md">Lo sentimos, el artículo del blog que buscas no existe o ha sido movido.</p>
-        <Link 
-          to="/blog" 
-          className={`px-6 py-3 rounded-full bg-[#800020] text-white hover:bg-[#a00028] transition-colors font-semibold ${FOCO_ESCURO}`}
-        >
-          Volver al Blog
-        </Link>
-      </div>
-    );
+    return <NotFound />;
   }
 
-  // Get other posts for sidebar recommendations (excluding the current one)
-  const recentPosts = blogPosts.filter(p => p.slug !== slug).slice(0, 3);
+  // Related articles (same theme first) and the course of this post's theme
+  const recentPosts = relatedPostsForPost(post);
+  const recommendedCourse = courseForPost(post);
 
-  // Suggest a course related to this post's category
-  const recommendedCourse = courses.find(c => {
-    if (post.category.toLowerCase() === 'locución') return c.slug === 'locucion-profesional';
-    if (post.category.toLowerCase() === 'oratoria') return c.slug === 'oratoria';
-    if (post.category.toLowerCase() === 'podcast') return c.slug === 'podcast';
-    if (post.category.toLowerCase() === 'radio') return c.slug === 'produccion-radial';
-    return c.slug === 'comunicacion-digital';
-  }) || courses[0];
+  const canonical = `${SITE_URL}/blog/${post.slug}`;
+  const breadcrumbs = [
+    { name: 'Inicio', path: '/' },
+    { name: 'Blog', path: '/blog' },
+    { name: post.title },
+  ];
 
-  // Article Schema Markup for Google rich snippets
+  // BlogPosting com autor e data visíveis na página (dateModified só com revisão real)
   const articleSchema = {
-    '@context': 'https://schema.org',
     '@type': 'BlogPosting',
+    '@id': `${canonical}#article`,
     'headline': post.title,
     'description': post.description,
-    'image': `https://futuristasdelaradio.com${post.image}`,
+    'image': absoluteUrl(post.image),
     'datePublished': post.date,
+    ...(post.dateModified ? { 'dateModified': post.dateModified } : {}),
+    'inLanguage': 'es',
+    'articleSection': post.category,
+    'url': canonical,
     'author': {
       '@type': 'Person',
-      'name': post.author
+      '@id': DIRECTOR_ID,
+      'name': DIRECTOR.name,
+      'honorificPrefix': DIRECTOR.honorificPrefix,
+      'url': `${SITE_URL}/#director`,
     },
-    'publisher': {
-      '@type': 'EducationalOrganization',
-      'name': 'Futuristas de la Radio',
-      'logo': {
-        '@type': 'ImageObject',
-        'url': 'https://futuristasdelaradio.com/logo.png'
-      }
-    },
-    'mainEntityOfPage': {
-      '@type': 'WebPage',
-      '@id': `https://futuristasdelaradio.com/blog/${post.slug}`
-    }
+    'publisher': { '@id': ORGANIZATION_ID },
+    'isPartOf': { '@id': `${SITE_URL}/blog#blog` },
+    'mainEntityOfPage': { '@id': `${canonical}#webpage` },
+    'about': { '@id': `${SITE_URL}/cursos/${recommendedCourse.slug}#course` },
   };
 
   // Pre-configured WhatsApp redirection link
@@ -89,9 +98,7 @@ export const BlogPost: React.FC = () => {
             {items.map((item, idx) => (
               <li key={idx}>
                 {/* Check for bold inside list */}
-                {item.replace('* ', '').split('**').map((text, i) => 
-                  i % 2 === 1 ? <strong key={i} className="text-[#D4AF37] font-bold">{text}</strong> : text
-                )}
+                {renderInline(item.replace('* ', ''))}
               </li>
             ))}
           </ul>
@@ -110,9 +117,7 @@ export const BlogPost: React.FC = () => {
       // Render standard paragraphs with support for bold formatting
       return (
         <p key={index} className="text-gray-300 text-base md:text-lg leading-relaxed mb-6 font-normal">
-          {trimmed.split('**').map((text, i) => 
-            i % 2 === 1 ? <strong key={i} className="text-[#D4AF37] font-bold">{text}</strong> : text
-          )}
+          {renderInline(trimmed)}
         </p>
       );
     });
@@ -120,11 +125,18 @@ export const BlogPost: React.FC = () => {
 
   return (
     <>
-      <SEO 
-        title={post.title}
-        description={post.description}
-        keywords={post.keywords}
+      <SEO
+        title={post.seoTitle || post.title}
+        description={post.seoDescription || post.description}
+        type="article"
+        article={{
+          publishedTime: post.date,
+          modifiedTime: post.dateModified,
+          author: post.author,
+          section: post.category,
+        }}
         schemaJson={articleSchema}
+        breadcrumbs={breadcrumbs}
       />
 
       {/* md:pt-36: o header no topo mede 128 px a partir de 768 px e cobria o "Volver al Blog".
@@ -136,13 +148,8 @@ export const BlogPost: React.FC = () => {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
-          {/* Back button */}
-          <div className="mb-8">
-            <Link to="/blog" className={`inline-flex items-center gap-2 py-3 -my-3 text-gray-400 hover:text-[#D4AF37] transition-colors font-medium text-sm rounded-sm ${FOCO_ESCURO}`}>
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Volver al Blog</span>
-            </Link>
-          </div>
+          {/* Breadcrumbs */}
+          <Breadcrumbs items={breadcrumbs} />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             
@@ -167,7 +174,7 @@ export const BlogPost: React.FC = () => {
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Calendar className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
-                    <time dateTime={post.date}>{post.date}</time>
+                    <time dateTime={post.date}>{formatDateEs(post.date)}</time>
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Clock className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
@@ -196,7 +203,10 @@ export const BlogPost: React.FC = () => {
               <div className="bg-[#1C1D21]/80 backdrop-blur-md p-8 rounded-3xl border border-[#D4AF37]/20 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl mt-12">
                 <div className="space-y-2 text-center md:text-left">
                   <h2 className="text-xl font-bold text-white">¿Te ha gustado este contenido educacional?</h2>
-                  <p className="text-sm text-gray-400">Si quieres dar el salto profesional, inscríbete hoy y entrena tu voz con profesionales certificados.</p>
+                  <p className="text-sm text-gray-400">
+                    Si quieres dar el salto profesional, inscríbete hoy y entrena tu voz con profesionales certificados.{' '}
+                    Conoce el <Link to={`/cursos/${recommendedCourse.slug}`} className="text-[#D4AF37] font-semibold hover:underline">Curso de {recommendedCourse.title}</Link>.
+                  </p>
                 </div>
                 <a
                   href={whatsappUrl}
@@ -230,7 +240,7 @@ export const BlogPost: React.FC = () => {
                     to={`/cursos/${recommendedCourse.slug}`}
                     className={`w-full py-3.5 rounded-full bg-[#D4AF37] hover:bg-[#c49e27] text-[#121316] font-bold text-center block text-sm uppercase tracking-wider transition-colors ${FOCO_ESCURO}`}
                   >
-                    Ver Detalles del Curso<span className="sr-only">: {recommendedCourse.title}</span>
+                    Ver Detalles del Curso<span className="sr-only"> de {recommendedCourse.title}</span>
                   </Link>
                 </div>
               </div>
@@ -239,7 +249,7 @@ export const BlogPost: React.FC = () => {
               <div className="bg-[#1C1D21]/80 backdrop-blur-md p-6 rounded-3xl border border-white/5 space-y-6 shadow-xl">
                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
                   <BookOpen className="w-5 h-5 text-[#D4AF37]" aria-hidden="true" />
-                  <span>Otros Artículos</span>
+                  <span>Artículos Relacionados</span>
                 </h2>
                 
                 <div className="space-y-6">
@@ -256,7 +266,7 @@ export const BlogPost: React.FC = () => {
                         {p.title}
                       </h3>
                       <div className="flex items-center gap-2 text-[10px] text-gray-400 mt-2">
-                        <time dateTime={p.date}>{p.date}</time>
+                        <time dateTime={p.date}>{formatDateEs(p.date)}</time>
                         <span aria-hidden="true">•</span>
                         <span>{p.readTime}</span>
                       </div>

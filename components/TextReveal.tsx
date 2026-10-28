@@ -38,8 +38,10 @@ export const TextReveal: React.FC<Props> = ({
 
     return (
         <Tag className={className}>
-            {/* Texto inteiro para leitores de tela e buscadores: as letras animadas abaixo
-                ficam fora da árvore de acessibilidade (senão o título é lido letra por letra). */}
+            {/* Texto inteiro, com espaços, uma vez só: é o que leitores de tela e buscadores leem.
+                As letras animadas abaixo são desenhadas por ::before (content: attr(data-l)), então
+                não entram no texto do documento (nada de "NuestraOferta" nem título repetido) e
+                ficam aria-hidden (senão o título seria lido letra por letra). */}
             <span className="sr-only">{text}</span>
             <m.span
                 ref={ref}
@@ -52,9 +54,13 @@ export const TextReveal: React.FC<Props> = ({
                 {words.map((word, wordIndex) => (
                     <span key={wordIndex} style={{ display: "inline-block", whiteSpace: "nowrap" }} className="mr-[0.25em] last:mr-0">
                         {Array.from(word).map((letter, letterIndex) => (
-                            <m.span variants={child} key={`${wordIndex}-${letterIndex}`} style={{ display: "inline-block" }}>
-                                {letter}
-                            </m.span>
+                            <m.span
+                                variants={child}
+                                key={`${wordIndex}-${letterIndex}`}
+                                data-l={letter}
+                                className="before:content-[attr(data-l)]"
+                                style={{ display: "inline-block" }}
+                            />
                         ))}
                     </span>
                 ))}

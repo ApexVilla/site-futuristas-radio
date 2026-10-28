@@ -1,0 +1,68 @@
+--- a/nginx/default.conf
++++ b/nginx/default.conf
+@@ -1,9 +1,22 @@
+-# Servidor estatico do SPA Futuristas de la Radio (Vite dist/).
++# Servidor estatico do site Futuristas de la Radio (Vite dist/ pre-renderizado).
+ # Fica atras do Traefik, que termina o TLS — por isso aqui e so :80 em rede interna.
+ #
+-# SPA com router proprio via history.pushState (components/Router.tsx) e
+-# netlify.toml com fallback /* -> /index.html 200: o try_files com fallback
+-# para /index.html e OBRIGATORIO aqui, senao qualquer rota interna da 404.
++# Cada rota publica tem HTML proprio no dist (scripts/build.mjs):
++#   /                      -> index.html
++#   /cursos/<slug>         -> cursos/<slug>/index.html
++#   /blog, /blog/<slug>    -> blog/index.html, blog/<slug>/index.html
++# Caminho desconhecido devolve 404 de verdade: a pagina 404.html (noindex) para
++# rotas sem extensao, e um 404 simples, sem o HTML do site, para arquivos
++# (.txt, .json, .xml, .png...) e /.well-known/. O SPA continua: a 404.html
++# carrega o mesmo bundle e a navegacao interna segue por history.pushState.
++
++# Erro "de arquivo": extensao no ultimo segmento ou /.well-known/.
++# $request_uri e o pedido original (nao muda com o error_page).
++map $request_uri $futuristas_404_simples {
++    default                     0;
++    ~^/\.well-known/            1;
++    "~^[^?]*\.[^/?]*(?:\?|$)"   1;
++}
+ 
+ server {
+     listen 80;
+@@ -27,6 +40,12 @@
+     # /.alguma-coisa/x.png antes de um deny posto no fim.
+     location ~ /\.(?!well-known/) { deny all; }
+ 
++    # URL com barra final (/blog/) -> forma canonica sem barra (/blog), igual a
++    # <link rel="canonical"> das paginas. A raiz "/" nao casa.
++    location ~ ^(?<futuristas_sem_barra>/.+?)/+$ {
++        return 301 $futuristas_sem_barra$is_args$args;
++    }
++
+     # ─── Cache ────────────────────────────────────────────────────────────────
+     # HTML sempre revalidado: e o ponto de entrada do SPA e referencia os
+     # assets com hash — cachear forte aqui atrasaria qualquer deploy novo.
+@@ -57,9 +76,23 @@
+                application/json application/javascript application/ld+json
+                image/svg+xml text/javascript;
+ 
+-    # ─── Entrega (fallback SPA) ──────────────────────────────────────────────
++    # ─── 404 ──────────────────────────────────────────────────────────────────
++    # Rota inexistente: status 404 com a pagina 404 do site (noindex). Arquivo
++    # inexistente ou /.well-known/: 404 simples (pagina embutida do nginx).
++    error_page 404 /404.html;
++    location = /404.html {
++        internal;
++        add_header Cache-Control "no-cache, must-revalidate" always;
++        if ($futuristas_404_simples) { return 404; }
++    }
++
++    # ─── Entrega ──────────────────────────────────────────────────────────────
++    # /cursos/x serve cursos/x/index.html direto, sem o 301 para /cursos/x/ que
++    # o "$uri/" causaria. O HTML servido por aqui (sem .html na URL) tambem e
++    # revalidado; vale igualmente para robots.txt, sitemap.xml e llms.txt.
+     location / {
+-        try_files $uri $uri/ /index.html;
++        add_header Cache-Control "no-cache, must-revalidate";
++        try_files $uri $uri/index.html =404;
+     }
+ 
+     # Arquivos de config que possam sobrar no dist/: nao servir publicamente.

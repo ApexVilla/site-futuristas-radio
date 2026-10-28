@@ -19,6 +19,9 @@ export interface Course {
   certificateType?: string;
   slug: string;
   seoKeywords?: string;
+  /** <title> da página do curso (sem o nome do site); até ~37 caracteres. */
+  seoTitle?: string;
+  /** Meta description da página do curso; 120–155 caracteres. */
   seoDescription?: string;
 }
 
@@ -79,4 +82,10 @@ export interface BlogPost {
   imageAlt?: string;
   readTime: string;
   keywords: string;
+  /** <title> do artigo quando o título visível for longo demais para o Google. */
+  seoTitle?: string;
+  /** Meta description do artigo quando a descrição visível passar de 155 caracteres. */
+  seoDescription?: string;
+  /** Data real da última revisão (AAAA-MM-DD). Só preencher se houver revisão. */
+  dateModified?: string;
 }
