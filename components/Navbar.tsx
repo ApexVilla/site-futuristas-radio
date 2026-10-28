@@ -4,7 +4,7 @@ import { m, AnimatePresence } from 'framer-motion';
 import { useRouter } from './Router';
 import { NavItem } from '../types';
 import { MotionProvider } from './MotionProvider';
-import { handleInternalLink, goTo, isModifiedClick } from './sectionNav';
+import { handleInternalLink, goTo, isModifiedClick, prefersReducedMotion } from './sectionNav';
 import { FOCO_ESCURO } from './foco';
 import { imageProps } from '../images';
 
@@ -91,6 +91,36 @@ const Navbar: React.FC = () => {
     });
     return () => io.disconnect();
   }, [path]);
+
+  // Foco do teclado nunca escondido atrás do header fixo nem do aviso de cookies (WCAG 2.4.11).
+  // O Chromium já respeita scroll-padding ao focar; o WebKit (Safari) não, e o elemento focado
+  // podia ficar sob o header ou sob o aviso. Só age quando a última interação foi pelo teclado.
+  useEffect(() => {
+    let teclado = false;
+    const aoTeclar = (e: KeyboardEvent) => { if (e.key === 'Tab') teclado = true; };
+    const aoApontar = () => { teclado = false; };
+    const aoFocar = (e: FocusEvent) => {
+      const el = e.target;
+      if (!teclado || !(el instanceof HTMLElement) || headerRef.current?.contains(el)) return;
+      if (el.closest('[role="dialog"], [role="region"][aria-labelledby]')) return;
+      requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const topo = headerRef.current?.getBoundingClientRect().bottom ?? 0;
+        const aviso = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cookie-banner-altura')) || 0;
+        if (r.top < topo || r.bottom > window.innerHeight - aviso) {
+          el.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
+        }
+      });
+    };
+    document.addEventListener('keydown', aoTeclar, true);
+    document.addEventListener('pointerdown', aoApontar, true);
+    document.addEventListener('focusin', aoFocar);
+    return () => {
+      document.removeEventListener('keydown', aoTeclar, true);
+      document.removeEventListener('pointerdown', aoApontar, true);
+      document.removeEventListener('focusin', aoFocar);
+    };
+  }, []);
 
   // Fecha o menu ao trocar de página (inclusive pelo botão voltar).
   useEffect(() => {

@@ -180,7 +180,7 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({ path, title, seoTitle,
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white font-bold transition-all text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg"
+                  className="w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-[#121316] font-bold transition-all text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg"
                 >
                   <MessageCircle className="w-4 h-4 fill-current" aria-hidden="true" />
                   <span>WhatsApp {WHATSAPP_DISPLAY}</span>
