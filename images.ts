@@ -15,7 +15,7 @@ const manifest: Record<string, readonly [number, number, readonly number[]]> = {
   '/img/graduado-1.webp': [848, 1024, [160, 480]],
   '/img/graduado-2.webp': [796, 1024, [160, 480]],
   '/img/graduado-3.webp': [848, 1024, [160, 480]],
-  '/img/graduado-9b562520.webp': [896, 1195, [160, 480]],
+  '/img/graduado-9b562520.webp': [896, 1090, [160, 480]],
   '/img/logo.webp': [288, 288, [128, 192]],
 };
 

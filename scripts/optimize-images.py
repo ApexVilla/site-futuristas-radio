@@ -8,6 +8,8 @@ tela. Nunca amplia: larguras acima da natural sao ignoradas.
 
 Requisitos: Python 3 com Pillow e o cwebp (libwebp) no PATH.
 Uso, na raiz do projeto:  python3 scripts/optimize-images.py
+Só algumas imagens:       python3 scripts/optimize-images.py --only graduado-9b562520
+  (regrava apenas os WebP dessas imagens e o images.ts; icones e demais arquivos ficam como estao)
 """
 import os
 import subprocess
@@ -46,6 +48,16 @@ SOURCES = [
     # O logo aparece com no maximo 96 px; 288 cobre telas 3x. Nao precisa da largura natural.
     ('logo.jpg', 'logo', [128, 192], LOGO_Q, 288),
 ]
+
+# Recortes (esquerda, topo, direita, base) aplicados antes de gerar os WebP.
+# graduado-9b562520: a foto original trazia, gravada na imagem, uma faixa vermelha com o nome
+# do graduado (y ~1098-1191 de 1195). Decisao do dono (28/10/2026): fotos de graduados sem
+# nomes. O recorte tira a faixa inteira com folga; o que sai sao so os pes no piso. O JPEG
+# original em public/ (que tambem e servido) ja foi recortado do mesmo jeito; com ele, este
+# recorte nao muda nada, mas fica para o caso de o original voltar a ser trocado.
+CROPS = {
+    'graduado-9b562520': (0, 0, 896, 1090),
+}
 
 
 def load_rgb(path):
@@ -99,15 +111,29 @@ def make_icons():
 
 
 def main():
-    make_icons()
+    only = None
+    if '--only' in sys.argv:
+        only = set(sys.argv[sys.argv.index('--only') + 1:])
+        unknown = only - {item[1] for item in SOURCES}
+        if not only or unknown:
+            raise SystemExit(f'--only: nomes desconhecidos ou ausentes: {sorted(unknown) or "(nenhum)"}')
+    if only is None:
+        make_icons()
     os.makedirs(OUT, exist_ok=True)
     entries = []
     for item in SOURCES:
         src, name, widths, quality = item[:4]
         im = load_rgb(os.path.join(PUBLIC, src))
+        if name in CROPS:
+            im = im.crop(CROPS[name])
         full = min(item[4] if len(item) > 4 else im.width, im.width)
-        main_w, main_h = to_webp(im, full, quality, os.path.join(OUT, f'{name}.webp'))
         extra = sorted(w for w in widths if w < full)
+        if only is not None and name not in only:
+            # Nao regrava: so calcula as dimensoes para o manifesto (mesma conta do to_webp).
+            main_w, main_h = (full, round(im.height * full / im.width)) if full < im.width else im.size
+            entries.append((f'/img/{name}.webp', main_w, main_h, extra))
+            continue
+        main_w, main_h = to_webp(im, full, quality, os.path.join(OUT, f'{name}.webp'))
         for w in extra:
             to_webp(im, w, quality, os.path.join(OUT, f'{name}-{w}.webp'))
         entries.append((f'/img/{name}.webp', main_w, main_h, extra))
