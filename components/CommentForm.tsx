@@ -227,7 +227,7 @@ const CommentForm: React.FC = () => {
 
                     <div>
                         <label htmlFor={fieldId('modalidad')} className="block text-sm font-medium text-gray-700 mb-1">
-                            Modalidad <span className="text-gray-400 font-normal">(opcional)</span>
+                            Modalidad <span className="text-gray-500 font-normal">(opcional)</span>
                         </label>
                         <select
                             id={fieldId('modalidad')}
@@ -246,7 +246,7 @@ const CommentForm: React.FC = () => {
                 <div>
                     <label htmlFor={fieldId('mensaje')} className="block text-sm font-medium text-gray-700 mb-1">
                         Mensaje
-                        {isMessageRequired ? requiredMark : <span className="text-gray-400 font-normal"> (opcional)</span>}
+                        {isMessageRequired ? requiredMark : <span className="text-gray-500 font-normal"> (opcional)</span>}
                     </label>
                     <textarea
                         ref={refs.message}

@@ -67,7 +67,7 @@ const CommentsSection: React.FC = () => {
                         <Reveal variant="fade-up" delay={0.2}>
                             <div className="bg-white rounded-3xl shadow-[0_20px_50px_-20px_rgba(0,0,0,0.08)] border border-gray-100 overflow-hidden">
                                 <div className="bg-gray-50 border-b border-gray-100 px-5 sm:px-8 py-4">
-                                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">Mensaje directo por WhatsApp</span>
+                                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Mensaje directo por WhatsApp</span>
                                 </div>
                                 <div className="p-3 sm:p-8">
                                     <CommentForm />
