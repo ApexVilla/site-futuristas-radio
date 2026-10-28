@@ -10,7 +10,7 @@ corrigidos, e contraste apenas com tons que já existem no site.
 
 - Branch `worktree-agent-a4c80aeac9639cea2`. O worktree nasceu em `9653efd`
   (`origin/main` desatualizado, ainda com Tailwind CDN). Foi avançado por fast-forward
-  para o `main` local (`8df4a36` e depois `7ae0b63`, que remove o depoimento de Edgardo).
+  para o `main` local (`8df4a36` e depois `7ae0b63`, que remove um depoimento a pedido do dono).
 - Builds sempre fora do `dist/` de produção:
   - antes: `/root/audit-artifacts/futuristas-auditoria-20261028/ui/dist-antes` (`7ae0b63`);
   - depois: `/root/audit-artifacts/futuristas-auditoria-20261028/ui/dist`.

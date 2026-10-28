@@ -1,52 +1,29 @@
 import React from 'react';
-import { User, Quote } from 'lucide-react';
-import { Graduate } from '../types';
-import { courses } from '../data';
-import { anoDe } from './fecha';
+import { GraduatePhoto } from '../types';
 import { imageProps } from '../images';
 
+// Tamanho exibido: 5 por linha a partir de 1024 px, 3 a partir de 768 px, 2 no celular.
+const FOTO_SIZES = '(min-width: 1280px) 232px, (min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw';
+
 interface GraduateCardProps {
-    graduate: Graduate;
+    foto: GraduatePhoto;
 }
 
-const GraduateCard: React.FC<GraduateCardProps> = ({ graduate }) => {
-    const course = courses.find(c => c.id === graduate.courseId);
-
-    return (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow h-full flex flex-col md:flex-row">
-            <div className="md:w-1/3 h-96 md:h-auto relative bg-gray-100 flex-shrink-0">
-                {graduate.image ? (
-                    <img
-                        {...imageProps(graduate.image, '(min-width: 768px) 200px, 100vw')}
-                        alt={graduate.imageAlt ?? graduate.name}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover object-top"
-                    />
-                ) : (
-                    <div className="w-full h-full flex items-center justify-center text-gray-400">
-                        <User size={48} />
-                    </div>
-                )}
-                <div className="absolute bottom-2 right-2 bg-vinotinto text-white text-xs px-2 py-1 rounded-full shadow-sm">
-                    <span className="sr-only">Promoción </span>{anoDe(graduate.graduationDate)}
-                </div>
-            </div>
-            <div className="p-6 md:w-2/3 flex flex-col justify-between">
-                <div>
-                    <h3 className="font-bold text-lg text-gray-900 mb-1">{graduate.name}</h3>
-                    <p className="text-vinotinto text-sm font-medium mb-4">{course?.title || 'Curso Finalizado'}</p>
-
-                    {graduate.comment && (
-                        <div className="relative pl-6">
-                            <Quote className="absolute top-0 left-0 text-gray-300 transform -scale-x-100" size={20} aria-hidden="true" />
-                            <p className="text-gray-600 text-sm italic">{graduate.comment}</p>
-                        </div>
-                    )}
-                </div>
-            </div>
+// Foto real de entrega de certificado, sem nome, curso nem ano (decisão do dono, 28/10/2026).
+// Mesmo cartão branco de antes. aspect-[5/6] + object-top: os rostos ficam no quadro e a faixa
+// de legenda gravada no rodapé de uma das fotos fica de fora.
+const GraduateCard: React.FC<GraduateCardProps> = ({ foto }) => (
+    <figure className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow h-full">
+        <div className="aspect-[5/6] bg-gray-100">
+            <img
+                {...imageProps(foto.image, FOTO_SIZES)}
+                alt={foto.imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-top"
+            />
         </div>
-    );
-};
+    </figure>
+);
 
 export default GraduateCard;

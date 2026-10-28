@@ -1,4 +1,4 @@
-import { Course, Graduate, BlogPost } from './types';
+import { Course, GraduatePhoto, Testimonial, BlogPost } from './types';
 
 export const courses: Course[] = [
     {
@@ -233,63 +233,38 @@ export const courses: Course[] = [
     }
 ];
 
-export const initialGraduates: Graduate[] = [
+// Fotos reales de entrega de certificados, sin nombres (decisión del dueño, 28/10/2026:
+// los nombres, cargos, cursos, fechas y frases anteriores no correspondían a las personas).
+export const graduatePhotos: GraduatePhoto[] = [
     {
-        id: '4',
-        name: 'Alejandra Bastidas',
-        courseId: 'oratoria',
-        graduationDate: '2024-04-20',
-        comment: 'Gracias por las herramientas brindadas. Logré superar un miedo escénico tremendo que me paralizaba en mis defensas universitarias. Hoy lidero equipos de ventas y expongo con total fluidez.',
+        id: 'entrega-1',
         image: '/img/graduado-nuevo.webp',
-        imageAlt: 'Graduado de Futuristas de la Radio recibe su certificado en la emisora Krystal 105.1 FM',
-        rating: 5,
-        role: 'Gerente de Ventas y Conferencista'
+        imageAlt: 'Entrega de certificado a un graduado en la cabina de la emisora Krystal 105.1 FM'
     },
     {
-        id: '5',
-        name: 'María Gabriela Torres',
-        courseId: 'locucion-profesional',
-        graduationDate: '2018-12-15',
-        comment: 'Una experiencia transformadora. La metodología del Profesor Jhonny Gutiérrez es sumamente humana, ética y sobre todo muy exigente. Aprendí a usar mi voz con un propósito real y comercial.',
+        id: 'entrega-2',
         image: '/img/graduado-1.webp',
-        imageAlt: 'Dos graduadas de Futuristas de la Radio muestran sus certificados',
-        rating: 5,
-        role: 'Voz Comercial Nacional'
+        imageAlt: 'Dos graduadas muestran sus certificados en la sede de Futuristas de la Radio'
     },
     {
-        id: '6',
-        name: 'José Carlos Mendoza',
-        courseId: 'podcast',
-        graduationDate: '2022-11-20',
-        comment: 'La mejor decisión para mi carrera profesional. Creé mi podcast durante el curso y aprendí los secretos de la edición de audio y subida a Spotify. La mentoría te da claridad técnica total.',
+        id: 'entrega-3',
         image: '/img/graduado-2.webp',
-        imageAlt: 'Graduada de Futuristas de la Radio sonríe con su certificado',
-        rating: 5,
-        role: 'Creador de Podcast Educativo'
+        imageAlt: 'Una graduada sonríe con su certificado de Futuristas de la Radio'
     },
     {
-        id: '7',
-        name: 'Nelson Rivas',
-        courseId: 'produccion-radial',
-        graduationDate: '2018-03-15',
-        comment: 'Excelentes profesores y un ambiente de aprendizaje espectacular. Aprender a manejar una consola de audio y redactar un guion técnico me dio la base para trabajar en Maracay como productor.',
+        id: 'entrega-4',
         image: '/img/graduado-3.webp',
-        imageAlt: 'Graduado de Futuristas de la Radio muestra su certificado',
-        rating: 5,
-        role: 'Productor Técnico de Medios'
+        imageAlt: 'Un graduado muestra su certificado de Futuristas de la Radio'
     },
     {
-        id: '8',
-        name: 'Valeria Uzcátegui',
-        courseId: 'comunicacion-digital',
-        graduationDate: '2025-01-15',
-        comment: 'Una experiencia única que transformó mi carrera. Logré posicionar mi marca personal de repostería en Valencia haciendo videos dinámicos con ganchos psicológicos. ¡El curso de comunicación digital vale oro!',
+        id: 'entrega-5',
         image: '/img/graduado-9b562520.webp',
-        imageAlt: 'Noelvis Camacho, graduado de Futuristas de la Radio, muestra su certificado',
-        rating: 5,
-        role: 'Creadora de Contenido & Emprendedora'
+        imageAlt: 'Un graduado muestra su certificado en la sede de Futuristas de la Radio'
     }
 ];
+
+// Testimonios reales, solo con autorización de cada egresado. Vacío: la sección no se muestra.
+export const testimonials: Testimonial[] = [];
 
 export const blogPosts: BlogPost[] = [
     {

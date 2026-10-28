@@ -43,16 +43,27 @@ export interface Comment {
   created_at: string;
 }
 
-export interface Graduate {
+/**
+ * Foto real de entrega de certificado. Por decisión del dueño (28/10/2026) las fotos se
+ * publican sin nombres: no se identifica a nadie (ni en el texto ni en el alt).
+ */
+export interface GraduatePhoto {
+  id: string;
+  image: string;
+  imageAlt: string;
+}
+
+/**
+ * Testimonio real de un egresado, publicado solo con su autorización.
+ * La sección de testimonios no aparece mientras la lista esté vacía.
+ */
+export interface Testimonial {
   id: string;
   name: string;
-  courseId: string;
+  course: string;
+  text: string;
   image?: string;
   imageAlt?: string;
-  graduationDate: string;
-  comment?: string;
-  rating?: number;
-  role?: string;
 }
 
 export interface BlogPost {
