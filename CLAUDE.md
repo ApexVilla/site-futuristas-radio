@@ -56,6 +56,7 @@ Se o dev server mostrar página em branco com "504 Outdated Optimize Dep", reini
   - O consentimento de cookies fica em `components/consent.ts` (`hasConsent`, `openCookieSettings`) e `CookieConsent.tsx`, e as páginas legais em `pages/*Policy.tsx`/`TermsConditions.tsx`.
   - Qualquer analytics futuro precisa esperar `hasConsent('analytics')` e exige atualizar a CSP e as políticas.
   - `test:security` falha se `vite.config.ts` voltar a usar `loadEnv` ou `define` com `process.env.*`.
+- **Animações:** framer-motion é usado via `m.*` sob o `MotionProvider` único do `App.tsx` (`LazyMotion` + `reducedMotion="user"`). Usar `motion.*` traz o motor completo de volta ao bundle. O H1 do hero é o elemento LCP e não pode entrar com fade de opacidade. Evite animar `filter`/`box-shadow` (animação não composta).
 - **Estilo:** Tailwind 3.4.19 compilado pelo PostCSS. O `content` do `tailwind.config.cjs` só varre `index.html`, `./*.tsx`, `components/**/*.tsx` e `pages/**/*.tsx`; classes escritas em arquivos `.ts` ou em pastas novas não geram CSS. O dono pediu para **não mudar cores nem layout**: fundos `#121316`/`#1C1D21`, dourado `#D4AF37`, `vinotinto`.
 - O `overrides` de `postcss-selector-parser` 7.1.6 no `package.json` corrige o GHSA-rj75-hqrm-r3gf herdado do Tailwind 3. Só retire quando o Tailwind aceitar a versão corrigida diretamente.
 
