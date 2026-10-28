@@ -27,14 +27,16 @@ const Hero: React.FC = () => {
           </div>
         </Reveal>
 
-        <Reveal delay={0.2} variant="slide-right">
+        {/* O h1 é o LCP da página: fica visível desde o primeiro paint (sem fade de opacidade);
+            resta só um deslizamento curto de transform. Com reduced-motion, não se move. */}
+        <m.div initial={{ x: 24 }} animate={{ x: 0 }} transition={{ delay: 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
           <div className="flex justify-center mb-6">
             <h1 className="font-serif font-bold leading-tight tracking-wide drop-shadow-lg text-center">
               <span className="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl whitespace-nowrap">Academia de Locución</span>
               <span className="block text-3xl sm:text-5xl md:text-6xl lg:text-7xl whitespace-nowrap">"Futuristas de la Radio"</span>
             </h1>
           </div>
-        </Reveal>
+        </m.div>
 
         <Reveal delay={0.4} variant="blur-in">
           <p className="text-lg md:text-2xl text-gray-200 mb-10 font-light max-w-3xl mx-auto text-balance leading-relaxed">

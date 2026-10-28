@@ -99,7 +99,7 @@ export const Courses: React.FC = () => {
                   <h3 className="font-serif font-bold text-2xl md:text-3xl text-white mb-4 group-hover:text-[#D4AF37] transition-colors duration-300 leading-tight">
                     {course.title}
                   </h3>
-                  <p className="text-gray-400 mb-10 text-sm leading-relaxed flex-grow line-clamp-3">
+                  <p className="text-gray-400 mb-10 text-sm leading-relaxed line-clamp-3">
                     {course.description}
                   </p>
                   

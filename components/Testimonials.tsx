@@ -1,30 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { m } from 'framer-motion';
 import { Star, Quote, Calendar } from 'lucide-react';
 import { initialGraduates } from '../data';
 import { anoDe, iniciaisDe } from './fecha';
-
-// Foto do egresso; se faltar ou falhar, mostra as iniciais no mesmo círculo, geradas aqui
-// mesmo (antes o fallback buscava um SVG em api.dicebear.com, um terceiro).
-const Avatar: React.FC<{ nome: string; imagem?: string }> = ({ nome, imagem }) => {
-  const [falhou, setFalhou] = useState(false);
-  return (
-    <div className="w-12 h-12 rounded-full overflow-hidden border border-[#D4AF37]/30 bg-[#1C1D21] flex items-center justify-center shrink-0">
-      {imagem && !falhou ? (
-        <img
-          src={imagem}
-          alt={nome}
-          className="w-full h-full object-cover"
-          onError={() => setFalhou(true)}
-        />
-      ) : (
-        <span aria-hidden="true" className="text-white font-bold text-sm">
-          {iniciaisDe(nome)}
-        </span>
-      )}
-    </div>
-  );
-};
 
 export const Testimonials: React.FC = () => {
   return (
@@ -70,7 +48,7 @@ export const Testimonials: React.FC = () => {
               <div>
                 {/* Stars and Rating */}
                 <div className="flex items-center gap-1 mb-6" role="img" aria-label={`${grad.rating || 5} de 5 estrellas`}>
-                  {Array.from({ length: grad.rating || 5 }, (_, i) => (
+                  {[...Array(grad.rating || 5)].map((_, i) => (
                     <Star key={i} aria-hidden="true" className="w-5 h-5 fill-[#D4AF37] text-[#D4AF37]" />
                   ))}
                 </div>
@@ -81,7 +59,30 @@ export const Testimonials: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-4 pt-6 border-t border-white/5 mt-auto">
-                <Avatar nome={grad.name} imagem={grad.image} />
+                {/* Iniciais atrás da foto (relative + isolate + -z-10): se a imagem falhar, ela some e
+                    as iniciais aparecem no mesmo círculo. Antes o fallback buscava um SVG em
+                    api.dicebear.com (terceiro). */}
+                <div className="relative isolate w-12 h-12 rounded-full overflow-hidden border border-[#D4AF37]/30 bg-[#1C1D21] flex items-center justify-center shrink-0">
+                  {grad.image && (
+                    <span aria-hidden="true" className="absolute inset-0 -z-10 flex items-center justify-center text-white font-bold text-sm">
+                      {iniciaisDe(grad.name)}
+                    </span>
+                  )}
+                  {grad.image ? (
+                    <img
+                      src={grad.image}
+                      alt={grad.name}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.style.visibility = 'hidden';
+                      }}
+                    />
+                  ) : (
+                    <div aria-hidden="true" className="text-white font-bold text-sm">
+                      {iniciaisDe(grad.name)}
+                    </div>
+                  )}
+                </div>
                 <div>
                   {/* h3: vem logo depois do h2 da seção (antes era h4 e pulava um nível). */}
                   <h3 className="text-white font-bold text-base group-hover:text-[#D4AF37] transition-colors duration-200">

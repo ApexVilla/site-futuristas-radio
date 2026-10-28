@@ -23,7 +23,7 @@ const GraduateCard: React.FC<GraduateCardProps> = ({ graduate }) => {
                     />
                 ) : (
                     <div className="w-full h-full flex items-center justify-center text-gray-400">
-                        <User size={48} aria-hidden="true" />
+                        <User size={48} />
                     </div>
                 )}
                 <div className="absolute bottom-2 right-2 bg-vinotinto text-white text-xs px-2 py-1 rounded-full shadow-sm">

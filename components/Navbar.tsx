@@ -149,131 +149,131 @@ const Navbar: React.FC = () => {
 
   return (
     <MotionProvider>
-      {/* Sentinela do estado "rolado" (fora do fluxo, invisível). */}
-      <div ref={sentinelaRef} aria-hidden="true" className="absolute top-0 left-0 h-5 w-px pointer-events-none" />
-      <m.header
-        ref={headerRef}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed w-full z-50 transition-[background-color,border-color,box-shadow,padding] duration-500 ease-in-out border-b ${isScrolled
-          ? 'bg-[#800020]/95 backdrop-blur-md shadow-xl py-2 border-white/10'
-          : 'bg-transparent py-4 border-transparent'
-          }`}
-      >
-        <nav aria-label="Principal" className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="flex justify-between items-center gap-4">
-            <m.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="flex items-center shrink-0"
+    {/* Sentinela do estado "rolado" (fora do fluxo, invisível). */}
+    <div ref={sentinelaRef} aria-hidden="true" className="absolute top-0 left-0 h-5 w-px pointer-events-none" />
+    <m.header
+      ref={headerRef}
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed w-full z-50 transition-[background-color,border-color,box-shadow,padding] duration-500 ease-in-out border-b ${isScrolled
+        ? 'bg-[#800020]/95 backdrop-blur-md shadow-xl py-2 border-white/10'
+        : 'bg-transparent py-4 border-transparent'
+        }`}
+    >
+      <nav aria-label="Principal" className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-12">
+        <div className="flex justify-between items-center gap-4">
+          <m.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+            className="flex items-center shrink-0"
+          >
+            <a
+              href="/"
+              onClick={(e) => aoClicar(e, '/')}
+              aria-label="Futuristas de la Radio, ir al inicio"
+              className={`flex items-center gap-3 rounded-full ${FOCO_ESCURO}`}
             >
-              <a
-                href="/"
-                onClick={(e) => aoClicar(e, '/')}
-                aria-label="Futuristas de la Radio, ir al inicio"
-                className={`flex items-center gap-3 rounded-full ${FOCO_ESCURO}`}
-              >
-                <div className={`relative rounded-full overflow-hidden shadow-md transition-all duration-300 transform hover:scale-105 bg-white shrink-0 ${isScrolled ? 'w-12 h-12 md:w-16 md:h-16' : 'w-16 h-16 md:w-24 md:h-24'}`}>
-                  <img src="/logo.jpg?v=3" alt="Futuristas de la Radio Logo" className="w-full h-full object-cover" />
-                </div>
-              </a>
-            </m.div>
+              <div className={`relative rounded-full overflow-hidden shadow-md transition-all duration-300 transform hover:scale-105 bg-white shrink-0 ${isScrolled ? 'w-12 h-12 md:w-16 md:h-16' : 'w-16 h-16 md:w-24 md:h-24'}`}>
+                <img src="/logo.jpg?v=3" alt="Futuristas de la Radio Logo" className="w-full h-full object-cover" />
+              </div>
+            </a>
+          </m.div>
 
-            {/* Desktop Menu (a partir de 1024 px: entre 768 e 1023 os itens não cabiam e o botão Inscríbete era cortado) */}
-            <div className="hidden lg:flex flex-1 justify-end items-center lg:space-x-6 xl:space-x-8">
-              {navItems.map((item) => {
-                const ativo = atual?.href === item.href;
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={(e) => aoClicar(e, item.href)}
-                    aria-current={ativo ? atual!.tipo : undefined}
-                    className={`relative font-semibold text-xs lg:text-sm tracking-widest transition-colors duration-300 uppercase rounded-sm after:absolute after:inset-x-0 after:-inset-y-3 after:content-[''] ${FOCO_ESCURO} ${ativo
-                      ? 'text-[#D4AF37] border-b border-[#D4AF37]/50 pb-1'
-                      : 'text-white/80 hover:text-[#D4AF37]'
-                      }`}
-                  >
-                    {item.label}
-                  </a>
-                );
-              })}
+          {/* Desktop Menu (a partir de 1024 px: entre 768 e 1023 os itens não cabiam e o botão Inscríbete era cortado) */}
+          <div className="hidden lg:flex flex-1 justify-end items-center lg:space-x-6 xl:space-x-8">
+            {navItems.map((item) => {
+              const ativo = atual?.href === item.href;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => aoClicar(e, item.href)}
+                  aria-current={ativo ? atual!.tipo : undefined}
+                  className={`relative font-semibold text-xs lg:text-sm tracking-widest transition-colors duration-300 uppercase rounded-sm after:absolute after:inset-x-0 after:-inset-y-3 after:content-[''] ${FOCO_ESCURO} ${ativo
+                    ? 'text-[#D4AF37] border-b border-[#D4AF37]/50 pb-1'
+                    : 'text-white/80 hover:text-[#D4AF37]'
+                    }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
 
-              <a
-                href={WHATSAPP_INSCRIPCION}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`px-6 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider bg-[#D4AF37] text-[#121316] hover:bg-white hover:text-[#800020] transition-all duration-300 transform hover:scale-105 ${FOCO_ESCURO}`}
-              >
-                Inscríbete
-              </a>
-            </div>
-
-            {/* Mobile Button: ícone de 28 px com área de toque de 44 px (p-2 compensado por -m-2) */}
-            <div className="lg:hidden flex items-center">
-              <button
-                ref={botaoRef}
-                type="button"
-                onClick={() => setIsOpen(!isOpen)}
-                className={`p-2 -m-2 rounded-lg text-white hover:text-[#D4AF37] transition-colors ${FOCO_ESCURO}`}
-                aria-label="Menú principal"
-                aria-expanded={isOpen}
-                aria-controls="menu-movil"
-              >
-                {isOpen ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
-              </button>
-            </div>
+            <a
+              href={WHATSAPP_INSCRIPCION}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`px-6 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider bg-[#D4AF37] text-[#121316] hover:bg-white hover:text-[#800020] transition-all duration-300 transform hover:scale-105 ${FOCO_ESCURO}`}
+            >
+              Inscríbete
+            </a>
           </div>
 
-          {/* Mobile Menu */}
-          <AnimatePresence onExitComplete={aoTerminarDeFechar}>
-            {isOpen && (
-              <m.div
-                id="menu-movil"
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.3 }}
-                className="lg:hidden absolute top-full left-0 w-full bg-[#1C1D21] border-t border-white/10 shadow-2xl overflow-hidden"
-              >
-                {/* Altura limitada à tela: em celular deitado o fim da lista continua alcançável. */}
-                <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain">
-                  <ul className="px-6 pt-4 pb-8 space-y-3 flex flex-col items-center">
-                    {navItems.map((item) => {
-                      const ativo = atual?.href === item.href;
-                      return (
-                        <li key={item.label} className="w-full">
-                          <a
-                            href={item.href}
-                            onClick={(e) => aoClicarMovel(e, item.href)}
-                            aria-current={ativo ? atual!.tipo : undefined}
-                            className={`block px-3 py-3 text-base font-bold border-b w-full text-center tracking-wider uppercase rounded-sm ${FOCO_ESCURO} ${ativo ? 'text-[#D4AF37] border-[#D4AF37]/50' : 'text-white hover:text-[#D4AF37] border-white/5'}`}
-                          >
-                            {item.label}
-                          </a>
-                        </li>
-                      );
-                    })}
-                    <li className="w-full mt-6">
-                      <a
-                        href={WHATSAPP_INSCRIPCION}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setIsOpen(false)}
-                        className={`block w-full text-center px-6 py-4 rounded-full font-bold bg-[#D4AF37] text-[#121316] hover:bg-white transition-all uppercase text-sm tracking-widest ${FOCO_ESCURO}`}
-                      >
-                        Inscríbete Ahora
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </m.div>
-            )}
-          </AnimatePresence>
-        </nav>
-      </m.header>
+          {/* Mobile Button: ícone de 28 px com área de toque de 44 px (p-2 compensado por -m-2) */}
+          <div className="lg:hidden flex items-center">
+            <button
+              ref={botaoRef}
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              className={`p-2 -m-2 rounded-lg text-white hover:text-[#D4AF37] transition-colors ${FOCO_ESCURO}`}
+              aria-label="Menú principal"
+              aria-expanded={isOpen}
+              aria-controls="menu-movil"
+            >
+              {isOpen ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        <AnimatePresence onExitComplete={aoTerminarDeFechar}>
+          {isOpen && (
+            <m.div
+              id="menu-movil"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
+              className="lg:hidden absolute top-full left-0 w-full bg-[#1C1D21] border-t border-white/10 shadow-2xl overflow-hidden"
+            >
+              {/* Altura limitada à tela: em celular deitado o fim da lista continua alcançável. */}
+              <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain">
+                <ul className="px-6 pt-4 pb-8 space-y-3 flex flex-col items-center">
+                  {navItems.map((item) => {
+                    const ativo = atual?.href === item.href;
+                    return (
+                      <li key={item.label} className="w-full">
+                        <a
+                          href={item.href}
+                          onClick={(e) => aoClicarMovel(e, item.href)}
+                          aria-current={ativo ? atual!.tipo : undefined}
+                          className={`block px-3 py-3 text-base font-bold border-b w-full text-center tracking-wider uppercase rounded-sm ${FOCO_ESCURO} ${ativo ? 'text-[#D4AF37] border-[#D4AF37]/50' : 'text-white hover:text-[#D4AF37] border-white/5'}`}
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    );
+                  })}
+                  <li className="w-full mt-6">
+                    <a
+                      href={WHATSAPP_INSCRIPCION}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setIsOpen(false)}
+                      className={`block w-full text-center px-6 py-4 rounded-full font-bold bg-[#D4AF37] text-[#121316] hover:bg-white transition-all uppercase text-sm tracking-widest ${FOCO_ESCURO}`}
+                    >
+                      Inscríbete Ahora
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </m.div>
+          )}
+        </AnimatePresence>
+      </nav>
+    </m.header>
     </MotionProvider>
   );
 };
