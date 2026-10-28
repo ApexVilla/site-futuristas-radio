@@ -235,7 +235,6 @@ export const initialGraduates: Graduate[] = [
         courseId: 'locucion-profesional',
         graduationDate: '2016-03-15',
         comment: 'Orgulloso de formar parte de la familia de Futuristas de la Radio. Los conocimientos y la práctica constante en cabina me abrieron las puertas en la radio comercial en Caracas. ¡Totalmente recomendados!',
-        image: '/graduado-edgardo.png',
         rating: 5,
         role: 'Locutor y Productor FM'
     },
