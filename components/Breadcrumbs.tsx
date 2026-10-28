@@ -2,6 +2,7 @@ import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import { Link } from './Router';
 import type { BreadcrumbItem } from '../lib/head';
+import { FOCO_ESCURO } from './foco';
 
 interface BreadcrumbsProps {
   /** Mesma lista passada ao <SEO breadcrumbs>, para o visível bater com o BreadcrumbList. */
@@ -23,7 +24,8 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = 'mb
                 {item.name}
               </span>
             ) : (
-              <Link to={item.path} className="hover:text-[#D4AF37] transition-colors">
+              // Área de toque maior (py-3 -my-3) sem mudar o desenho; foco dourado.
+              <Link to={item.path} className={`inline-block py-3 -my-3 rounded-sm hover:text-[#D4AF37] transition-colors ${FOCO_ESCURO}`}>
                 {item.name}
               </Link>
             )}

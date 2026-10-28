@@ -24,6 +24,24 @@ export const matchPath = (routePath: string, currentPath: string): boolean => {
   return routeParts.every((part, i) => part.startsWith(':') || part === currentParts[i]);
 };
 
+// Rolagem respeitando "reduzir movimento" (sem import de componentes: o roteador fica autônomo).
+const comportamentoRolagem = (): ScrollBehavior =>
+  typeof window !== 'undefined' && typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+
+// Restauração de rolagem no voltar/avançar: cada entrada do histórico ganha uma chave em
+// history.state e a posição de quem sai fica num mapa (também no sessionStorage, para
+// recarregar a página no mesmo ponto). O navegador não restaura sozinho porque a página
+// nova só é desenhada depois do popstate.
+const CHAVE_ROLAGEM = 'futuristas-rolagem';
+const novaChave = () => Math.random().toString(36).slice(2, 10);
+const lerPosicoes = (): Record<string, number> => {
+  try { return JSON.parse(window.sessionStorage.getItem(CHAVE_ROLAGEM) || '{}') || {}; } catch { return {}; }
+};
+const gravarPosicoes = (posicoes: Record<string, number>) => {
+  try { window.sessionStorage.setItem(CHAVE_ROLAGEM, JSON.stringify(posicoes)); } catch { /* modo privado */ }
+};
+
 interface RouterContextType {
   /** Caminho atual normalizado (sem query, hash nem barra final). */
   path: string;
@@ -53,9 +71,14 @@ export const RouterProvider: React.FC<RouterProviderProps> = ({ children, initia
   const [path, setPath] = useState<string>(() =>
     normalizePath(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/'))
   );
-  // Âncora pendente (/#courses): rolada depois que a rota nova for desenhada.
+  // Rolagem pendente, aplicada depois que a rota nova for desenhada: âncora (/#courses)
+  // ou posição salva (voltar/avançar).
   const pendingHash = useRef<string | null>(null);
+  const pendingScroll = useRef<number | null>(null);
   const [navigationId, setNavigationId] = useState(0);
+  // Chave da entrada atual do histórico e posições salvas por chave (só no cliente).
+  const chaveAtual = useRef<string>('');
+  const posicoes = useRef<Record<string, number>>({});
 
   useEffect(() => {
     // URL com barra final ou barras repetidas: troca pela forma canônica sem recarregar.
@@ -65,23 +88,66 @@ export const RouterProvider: React.FC<RouterProviderProps> = ({ children, initia
       window.history.replaceState(window.history.state, '', canonical + search + hash);
     }
 
-    const handlePopState = () => {
+    // A restauração passa a ser nossa (ver comentário em CHAVE_ROLAGEM).
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    posicoes.current = lerPosicoes();
+    const estado = window.history.state as { key?: string } | null;
+    if (estado?.key) {
+      chaveAtual.current = estado.key;
+      // Recarga da mesma entrada: volta ao ponto salvo, depois do primeiro desenho.
+      const salva = posicoes.current[estado.key];
+      if (typeof salva === 'number' && !window.location.hash) {
+        requestAnimationFrame(() => window.scrollTo({ top: salva, behavior: 'instant' }));
+      }
+    } else {
+      chaveAtual.current = novaChave();
+      window.history.replaceState({ ...(estado || {}), key: chaveAtual.current }, '');
+    }
+
+    const salvarAtual = () => {
+      posicoes.current[chaveAtual.current] = window.scrollY;
+      gravarPosicoes(posicoes.current);
+    };
+
+    const handlePopState = (e: PopStateEvent) => {
+      // window.scrollY ainda é o da página que está saindo.
+      salvarAtual();
+      const chave = (e.state as { key?: string } | null)?.key;
+      if (chave) chaveAtual.current = chave;
+      const salva = chave ? posicoes.current[chave] : undefined;
+      if (typeof salva === 'number') {
+        pendingScroll.current = salva;
+      } else if (window.location.hash.length > 1) {
+        pendingHash.current = decodeURIComponent(window.location.hash.slice(1));
+      } else {
+        pendingScroll.current = 0;
+      }
       setPath(normalizePath(window.location.pathname));
+      setNavigationId(n => n + 1);
     };
 
     window.addEventListener('popstate', handlePopState);
+    window.addEventListener('pagehide', salvarAtual);
     return () => {
       window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('pagehide', salvarAtual);
     };
   }, []);
 
   useEffect(() => {
+    if (pendingScroll.current !== null) {
+      const y = pendingScroll.current;
+      pendingScroll.current = null;
+      // Voltar/avançar é instantâneo, como no navegador.
+      window.scrollTo({ top: y, behavior: 'instant' });
+      return;
+    }
     const id = pendingHash.current;
     if (!id) return;
     pendingHash.current = null;
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: comportamentoRolagem() });
     }
   }, [navigationId]);
 
@@ -96,14 +162,18 @@ export const RouterProvider: React.FC<RouterProviderProps> = ({ children, initia
     const current = window.location.pathname + window.location.search + window.location.hash;
     if (target === current) return;
 
-    window.history.pushState({}, '', target);
+    // Guarda onde a página atual estava, para o voltar.
+    posicoes.current[chaveAtual.current] = window.scrollY;
+    gravarPosicoes(posicoes.current);
+    chaveAtual.current = novaChave();
+    window.history.pushState({ key: chaveAtual.current }, '', target);
     setPath(nextPath);
     if (url.hash.length > 1) {
       pendingHash.current = decodeURIComponent(url.hash.slice(1));
       setNavigationId(n => n + 1);
     } else {
-      // Premium touch: smooth scroll to top when navigating between SPA pages
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Página nova começa no topo (suave, ou instantâneo com "reduzir movimento").
+      window.scrollTo({ top: 0, behavior: comportamentoRolagem() });
     }
   }, []);
 
@@ -127,7 +197,8 @@ export const Link: React.FC<LinkProps> = ({ to, children, onClick, ...props }) =
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     // Ctrl/Cmd/Shift-clique ou botão do meio: o navegador abre nova aba/janela normalmente.
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+    // Já tratado por outro handler (defaultPrevented): não navega de novo.
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
       return;
     }
     e.preventDefault();

@@ -3,7 +3,6 @@ import { Menu, X } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 import { useRouter } from './Router';
 import { NavItem } from '../types';
-import { MotionProvider } from './MotionProvider';
 import { handleInternalLink, goTo, isModifiedClick, prefersReducedMotion } from './sectionNav';
 import { FOCO_ESCURO } from './foco';
 import { imageProps } from '../images';
@@ -178,7 +177,7 @@ const Navbar: React.FC = () => {
   };
 
   return (
-    <MotionProvider>
+    <>
     {/* Sentinela do estado "rolado" (fora do fluxo, invisível). */}
     <div ref={sentinelaRef} aria-hidden="true" className="absolute top-0 left-0 h-5 w-px pointer-events-none" />
     <m.header
@@ -304,7 +303,7 @@ const Navbar: React.FC = () => {
         </AnimatePresence>
       </nav>
     </m.header>
-    </MotionProvider>
+    </>
   );
 };
 

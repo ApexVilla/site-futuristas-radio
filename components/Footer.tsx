@@ -2,7 +2,6 @@ import React, { useSyncExternalStore } from 'react';
 import { Mail, Phone, MapPin, Globe } from 'lucide-react';
 import { useRouter, Link } from './Router';
 import { Reveal } from './Reveal';
-import { MotionProvider } from './MotionProvider';
 import { handleInternalLink } from './sectionNav';
 import { FOCO_ESCURO, AREA_TOQUE } from './foco';
 import { LEGAL_PAGES } from './legalInfo';
@@ -26,7 +25,7 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <MotionProvider>
+    <>
     {/* pb-28 no celular: o botão flutuante do WhatsApp não cobre a última linha do rodapé.
         + --cookie-banner-altura: com o aviso de cookies aberto, o fim do rodapé ainda rola para cima dele. */}
     <footer id="contact" className="bg-[#121316] text-white pt-20 pb-[calc(7rem+var(--cookie-banner-altura,0px))] md:pb-[calc(2.5rem+var(--cookie-banner-altura,0px))] border-t border-white/5 relative overflow-hidden">
@@ -144,7 +143,7 @@ const Footer: React.FC = () => {
         </div>
       </div>
     </footer>
-    </MotionProvider>
+    </>
   );
 };
 

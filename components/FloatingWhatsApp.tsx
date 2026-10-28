@@ -1,6 +1,5 @@
 import React from 'react';
 import { m } from 'framer-motion';
-import { MotionProvider } from './MotionProvider';
 import { FOCO_ESCURO } from './foco';
 
 // No celular, a distância do rodapé da tela soma --cookie-banner-altura, que o aviso de
@@ -11,7 +10,7 @@ import { FOCO_ESCURO } from './foco';
 // anterior brigava com o transform inline e animava `bottom` fora do compositor.
 const FloatingWhatsApp: React.FC = () => {
   return (
-    <MotionProvider>
+    <>
       {/* Dentro de um landmark (o botão fixo ficava fora de header/main/footer). */}
       <aside aria-label="Contacto rápido">
       <m.a
@@ -34,7 +33,7 @@ const FloatingWhatsApp: React.FC = () => {
         </span>
       </m.a>
       </aside>
-    </MotionProvider>
+    </>
   );
 };
 

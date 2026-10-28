@@ -9,8 +9,8 @@ import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 //   window.innerWidth na montagem de cada elemento animado (reflow forçado apontado
 //   pelo Lighthouse) e pesava no bundle.
 // Não renderiza DOM próprio, então é neutro para pré-renderização/hidratação.
-// O ideal é envolver o <App> uma vez; enquanto isso, as páginas e os componentes
-// globais (Navbar, Footer, FloatingWhatsApp) usam este provedor diretamente.
+// Fica uma vez só, no App.tsx: todo componente com `m.*` precisa estar dentro dele
+// (fora do LazyMotion, um `m.*` não anima).
 export const MotionProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <LazyMotion features={domAnimation}>
     <MotionConfig reducedMotion="user">{children}</MotionConfig>

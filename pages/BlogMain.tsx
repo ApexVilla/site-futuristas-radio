@@ -8,7 +8,6 @@ import { formatDateEs } from '../lib/format';
 import { absoluteUrl, DIRECTOR_ID, ORGANIZATION_ID, SITE_NAME, SITE_URL } from '../lib/site';
 import { m } from 'framer-motion';
 import { Calendar, User, Clock, ArrowRight, Check } from 'lucide-react';
-import { MotionProvider } from '../components/MotionProvider';
 import { FOCO_ESCURO, AREA_TOQUE } from '../components/foco';
 
 export const BlogMain: React.FC = () => {
@@ -46,7 +45,7 @@ export const BlogMain: React.FC = () => {
   };
 
   return (
-    <MotionProvider>
+    <>
       <SEO
         title="Blog de Locución, Oratoria y Podcast"
         description="Consejos de locución, ejercicios de dicción, oratoria y podcast: guías prácticas de la academia Futuristas de la Radio para entrenar tu voz paso a paso."
@@ -227,6 +226,6 @@ export const BlogMain: React.FC = () => {
 
         </div>
       </div>
-    </MotionProvider>
+    </>
   );
 };

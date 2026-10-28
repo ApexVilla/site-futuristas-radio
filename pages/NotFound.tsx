@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from '../components/Router';
 import { SEO } from '../components/SEO';
+import { FOCO_ESCURO } from '../components/foco';
 
 /**
  * Página 404. É o fallback do <Routes> e também o que /cursos/:slug e
@@ -26,19 +27,19 @@ export const NotFound: React.FC = () => (
       <div className="flex flex-col sm:flex-row items-center gap-4">
         <Link
           to="/"
-          className="px-6 py-3 rounded-full bg-[#800020] text-white hover:bg-[#a00028] transition-colors font-semibold"
+          className={`px-6 py-3 rounded-full bg-[#800020] text-white hover:bg-[#a00028] transition-colors font-semibold ${FOCO_ESCURO}`}
         >
           Volver al Inicio
         </Link>
         <Link
           to="/#courses"
-          className="px-6 py-3 rounded-full border border-white/15 text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors font-semibold"
+          className={`px-6 py-3 rounded-full border border-white/15 text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors font-semibold ${FOCO_ESCURO}`}
         >
           Ver Cursos
         </Link>
         <Link
           to="/blog"
-          className="px-6 py-3 rounded-full border border-white/15 text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors font-semibold"
+          className={`px-6 py-3 rounded-full border border-white/15 text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors font-semibold ${FOCO_ESCURO}`}
         >
           Ir al Blog
         </Link>

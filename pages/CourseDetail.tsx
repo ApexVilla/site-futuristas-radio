@@ -8,7 +8,6 @@ import { postsForCourse } from '../lib/related';
 import { formatDateEs } from '../lib/format';
 import { whatsappLink } from '../lib/site';
 import { m } from 'framer-motion';
-import { MotionProvider } from '../components/MotionProvider';
 import { FOCO_ESCURO } from '../components/foco';
 import {
   Calendar,
@@ -171,7 +170,7 @@ export const CourseDetail: React.FC = () => {
   };
 
   return (
-    <MotionProvider>
+    <>
       <SEO
         title={course.seoTitle || `Curso de ${course.title}`}
         description={course.seoDescription || course.description}
@@ -404,6 +403,6 @@ export const CourseDetail: React.FC = () => {
 
         </div>
       </div>
-    </MotionProvider>
+    </>
   );
 };

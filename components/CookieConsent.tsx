@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 // `m` dentro do MotionProvider (LazyMotion): sem o motor de projeção do framer-motion no bundle
 // (que lia window.innerWidth ao montar cada elemento animado). O JSX continua usando `motion.*`.
 import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion';
-import { MotionProvider } from './MotionProvider';
 import { Cookie, X } from 'lucide-react';
 import { Link } from './Router';
 import { LEGAL_ROUTES } from './legalInfo';
@@ -208,7 +207,7 @@ const CookieConsent: React.FC = () => {
   ];
 
   return (
-    <MotionProvider>
+    <>
       <div className="sr-only" role="status" aria-live="polite">
         {status}
       </div>
@@ -417,7 +416,7 @@ const CookieConsent: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </MotionProvider>
+    </>
   );
 };
 

@@ -12,6 +12,7 @@ import { TermsConditions } from './pages/TermsConditions';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import CookieConsent from './components/CookieConsent';
+import { MotionProvider } from './components/MotionProvider';
 
 interface AppProps {
   /** Caminho inicial: a pré-renderização passa a rota; o navegador passa location.pathname. */
@@ -23,6 +24,9 @@ interface AppProps {
 const App: React.FC<AppProps> = ({ initialPath }) => {
   return (
     <RouterProvider initialPath={initialPath}>
+      {/* Um só provedor de animação para o app inteiro: LazyMotion (os componentes usam `m.*`,
+          sem o motor de projeção do framer-motion) e reducedMotion="user". */}
+      <MotionProvider>
       <div className="font-sans text-white bg-[#121316] min-h-screen flex flex-col justify-between">
         {/* Primero en el DOM para que el teclado llegue antes al aviso; visualmente es fijo abajo. */}
         <CookieConsent />
@@ -41,6 +45,7 @@ const App: React.FC<AppProps> = ({ initialPath }) => {
         <Footer />
         <FloatingWhatsApp />
       </div>
+      </MotionProvider>
     </RouterProvider>
   );
 };
