@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { motion as framerMotion, AnimatePresence } from 'framer-motion';
 import { useRouter, Link } from './Router';
 import { NavItem } from '../types';
+import { imageProps } from '../images';
 
 const navItems: NavItem[] = [
   { label: 'Inicio', href: '/' },
@@ -74,7 +75,7 @@ const Navbar: React.FC = () => {
           >
             <Link to="/" className="flex items-center gap-3">
               <div className={`relative rounded-full overflow-hidden shadow-md transition-all duration-300 transform hover:scale-105 bg-white shrink-0 ${isScrolled ? 'w-12 h-12 md:w-16 md:h-16' : 'w-16 h-16 md:w-24 md:h-24'}`}>
-                <img src="/logo.jpg?v=3" alt="Futuristas de la Radio Logo" className="w-full h-full object-cover" />
+                <img {...imageProps('/img/logo.webp', '(min-width: 768px) 96px, 64px')} alt="Futuristas de la Radio, ir al inicio" className="w-full h-full object-cover" />
               </div>
             </Link>
           </framerMotion.div>

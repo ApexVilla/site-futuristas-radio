@@ -4,6 +4,7 @@ export interface Course {
   description: string;
   icon?: string;
   image?: string;
+  imageAlt?: string;
   rating?: number;
   students?: number;
   benefits?: string[];
@@ -47,6 +48,7 @@ export interface Graduate {
   name: string;
   courseId: string;
   image?: string;
+  imageAlt?: string;
   graduationDate: string;
   comment?: string;
   rating?: number;
@@ -63,6 +65,7 @@ export interface BlogPost {
   author: string;
   date: string;
   image: string;
+  imageAlt?: string;
   readTime: string;
   keywords: string;
 }

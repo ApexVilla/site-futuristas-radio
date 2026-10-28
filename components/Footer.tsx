@@ -2,6 +2,7 @@ import React from 'react';
 import { Mail, Instagram, Facebook, Phone, MapPin, Globe } from 'lucide-react';
 import { useRouter, Link } from './Router';
 import { Reveal } from './Reveal';
+import { imageProps } from '../images';
 
 const Footer: React.FC = () => {
   const { path, navigate } = useRouter();
@@ -42,7 +43,7 @@ const Footer: React.FC = () => {
             <Reveal variant="fade-up">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-16 h-16 rounded-full bg-white shadow-lg overflow-hidden shrink-0">
-                  <img src="/logo.jpg?v=3" alt="Futuristas de la Radio Logo" className="w-full h-full object-cover" />
+                  <img {...imageProps('/img/logo.webp', '64px')} alt="Logo de la Academia de Locución Futuristas de la Radio" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </div>
                 <h3 className="font-serif text-lg font-bold leading-tight">
                   Academia <br /><span className="text-[#D4AF37]">"Futuristas de la Radio"</span>
