@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, Link } from '../components/Router';
 import { blogPosts } from '../data';
+import { imageProps, fallbackTo } from '../images';
 import { SEO } from '../components/SEO';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { NotFound } from './NotFound';
@@ -181,12 +182,11 @@ export const BlogPost: React.FC = () => {
               {/* Cover Image */}
               <div className="rounded-3xl overflow-hidden h-[300px] md:h-[450px] border border-white/5 shadow-2xl">
                 <img
-                  src={post.image}
-                  alt={post.title}
+                  {...imageProps(post.image, '(min-width: 1024px) 800px, 100vw')}
+                  alt={post.imageAlt ?? post.title}
+                  fetchPriority="high"
                   className="w-full h-full object-cover"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = '/course-locution.png';
-                  }}
+                  onError={fallbackTo('/img/course-locution.webp')}
                 />
               </div>
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Star, Quote, Calendar } from 'lucide-react';
 import { initialGraduates } from '../data';
+import { imageProps, fallbackTo } from '../images';
 
 export const Testimonials: React.FC = () => {
   return (
@@ -61,13 +62,12 @@ export const Testimonials: React.FC = () => {
                 <div className="w-12 h-12 rounded-full overflow-hidden border border-[#D4AF37]/30 bg-[#1C1D21] flex items-center justify-center shrink-0">
                   {grad.image ? (
                     <img
-                      src={grad.image}
-                      alt={grad.name}
+                      {...imageProps(grad.image, '48px')}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
-                      onError={(e) => {
-                        // Fallback in case of missing image
-                        (e.target as HTMLImageElement).src = `https://api.dicebear.com/7.x/initials/svg?seed=${grad.name}`;
-                      }}
+                      onError={fallbackTo(`https://api.dicebear.com/7.x/initials/svg?seed=${grad.name}`)}
                     />
                   ) : (
                     <div className="text-white font-bold text-sm">

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from '../components/Router';
 import { blogPosts } from '../data';
+import { imageProps, fallbackTo } from '../images';
 import { SEO } from '../components/SEO';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { formatDateEs } from '../lib/format';
@@ -86,12 +87,10 @@ export const BlogMain: React.FC = () => {
                 <div className="lg:col-span-7 h-64 lg:h-auto overflow-hidden relative">
                   <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#121316]/80 via-transparent to-transparent z-10" />
                   <img
-                    src={featuredPost.image}
-                    alt={featuredPost.title}
+                    {...imageProps(featuredPost.image, '(min-width: 1024px) 710px, 100vw')}
+                    alt={featuredPost.imageAlt ?? featuredPost.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/course-locution.png';
-                    }}
+                    onError={fallbackTo('/img/course-locution.webp')}
                   />
                   <span className="absolute top-6 left-6 z-20 px-3 py-1 rounded-full text-xs font-bold bg-[#800020] text-white">
                     {featuredPost.category}
@@ -162,12 +161,12 @@ export const BlogMain: React.FC = () => {
               >
                 <div className="h-48 overflow-hidden relative">
                   <img
-                    src={post.image}
-                    alt={post.title}
+                    {...imageProps(post.image, '(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw')}
+                    alt={post.imageAlt ?? post.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/course-locution.png';
-                    }}
+                    onError={fallbackTo('/img/course-locution.webp')}
                   />
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-bold bg-[#800020] text-white">
                     {post.category}

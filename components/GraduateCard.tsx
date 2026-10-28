@@ -2,6 +2,7 @@ import React from 'react';
 import { User, Quote } from 'lucide-react';
 import { Graduate } from '../types';
 import { courses } from '../data';
+import { imageProps } from '../images';
 
 interface GraduateCardProps {
     graduate: Graduate;
@@ -15,9 +16,10 @@ const GraduateCard: React.FC<GraduateCardProps> = ({ graduate }) => {
             <div className="md:w-1/3 h-96 md:h-auto relative bg-gray-100 flex-shrink-0">
                 {graduate.image ? (
                     <img
-                        src={graduate.image}
-                        alt={graduate.name}
+                        {...imageProps(graduate.image, '(min-width: 768px) 200px, 100vw')}
+                        alt={graduate.imageAlt ?? graduate.name}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top"
                     />
                 ) : (
