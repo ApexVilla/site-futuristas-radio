@@ -1,203 +1,299 @@
 # Auditoria de UI: responsivo, animações, acessibilidade e bugs (2026-10-28)
 
 Área: Navbar, Hero, About, Audience, Benefits, Courses, CourseModal, Director,
-Testimonials, GraduateCard, Graduates (fora do formulário e do filtro), Footer (fora dos
-links legais), Reveal, TextReveal, FloatingWhatsApp e `pages/*`. Referência: WCAG 2.2 AA.
+Testimonials, GraduateCard, Graduates, Footer (fora dos links legais), Reveal, TextReveal,
+FloatingWhatsApp e `pages/*`. Referência: WCAG 2.2 AA.
+
 Regra do dono respeitada: cores, paleta, tipografia e desenho mantidos; só defeitos
 corrigidos, e contraste apenas com tons que já existem no site.
 
 ## 1. Base, método e evidências
 
-- Branch `worktree-agent-a4c80aeac9639cea2`. O worktree nasceu em `9653efd`
-  (`origin/main` desatualizado, ainda com Tailwind CDN). Foi avançado por fast-forward
-  para o `main` local (`8df4a36` e depois `7ae0b63`, que remove um depoimento a pedido do dono).
-- Builds sempre fora do `dist/` de produção:
-  - antes: `/root/audit-artifacts/futuristas-auditoria-20261028/ui/dist-antes` (`7ae0b63`);
-  - depois: `/root/audit-artifacts/futuristas-auditoria-20261028/ui/dist`.
-- Cada build foi servido por um servidor local próprio, com a CSP de produção no header e
-  fallback SPA (`ui/scripts/servidor-csp.cjs`): antes na porta 3231, depois na 3232.
-- Navegadores: Chromium 1208 e Firefox 146 no host (Playwright 1.58.2, `chromiumSandbox: false`).
-  O WebKit não abre no host (faltam libs do GTK4/GStreamer) e rodou num contêiner efêmero
-  da imagem `mcr.microsoft.com/playwright:v1.58.2-noble` (`--rm`, rótulo
-  `audit=futuristas-ui-20261028`). Nenhum contêiner existente foi tocado. Em HTTP local, o
-  WebKit aplica `upgrade-insecure-requests` também a 127.0.0.1 e tenta buscar os assets em
-  `https://127.0.0.1`. Por isso ele usou servidores à parte (3233 antes e 3234 depois) com a
-  mesma CSP, só sem essa diretiva, que em produção (HTTPS) não tem efeito.
-- Larguras: 320 (zoom de 400%), 360, 390, 768, 1024, 1280, 1440 e 1920. Zoom de 200%
-  como 640×400 e 960×540. Rotas: `/`, os 5 cursos, `/blog`, os 6 posts, `/ruta-inexistente`,
-  `/cursos/no-existe` e `/blog/no-existe`.
-- Ferramentas, todas em `ui/scripts/`:
-  - `auditoria.cjs` mede, por rota e largura, overflow, texto cortado, conteúdo invisível,
-    alvos de toque, imagens distorcidas, títulos, foco por teclado, console e CSP, e tira
-    screenshots de página inteira (em faixas acima de 15 000 px, porque o Chromium deixa
-    em branco o que passa de ~16 384 px);
-  - `fluxos.cjs` cobre âncoras, botão voltar, rolagem, menu móvel, abas, filtros, CLS e
-    reduced-motion;
-  - `checagens-extras.cjs` cobre zoom, foco encoberto (2.4.11) e alvos (2.5.8);
-  - `axe-rotas.cjs` roda o axe-core em todas as rotas depois de rolar a página;
-  - `console-producao.cjs` faz o GET normal da produção;
-  - o Lighthouse 13.5.0 também foi rodado.
-- Evidências em `/root/audit-artifacts/futuristas-auditoria-20261028/ui/`:
-  - `antes/` e `depois/`: JSON e `prints/` com o mesmo nome por rota e largura, que formam
-    os pares antes × depois;
+- **Branch** `worktree-agent-a4c80aeac9639cea2`. O worktree nasceu em `9653efd`
+  (`origin/main` desatualizado, ainda com Tailwind CDN) e foi avançado por fast-forward para
+  o `main` local `7ae0b63`. Depois recebeu o merge de `integracao/site-profissional-20261028`
+  (`4144af9`, com os trabalhos do Legal e de Desempenho); ver seção 6.
+- **Builds**, sempre fora do `dist/` de produção, em `/root/audit-artifacts/futuristas-auditoria-20261028/ui/`:
+  - `dist-antes`: `7ae0b63`;
+  - `dist`: só o trabalho de UI;
+  - `dist-integrado`: integração, a revalidação final.
+- **Servidor de teste** próprio, com a CSP de produção no header e fallback SPA
+  (`ui/scripts/servidor-csp.cjs`): porta 3231 para o antes e 3232 para o depois e o integrado.
+  - Em HTTP local, o WebKit aplica `upgrade-insecure-requests` também a 127.0.0.1 e tenta
+    buscar os assets em `https://127.0.0.1`. Por isso ele usou servidores à parte (3233/3234)
+    com a mesma CSP, só sem essa diretiva, que em produção (HTTPS) não tem efeito.
+- **Navegadores**: Chromium 1208 e Firefox 146 no host (Playwright 1.58.2).
+  - O WebKit 26 não abre no host (faltam libs GTK4/GStreamer) e rodou num contêiner efêmero
+    da imagem `mcr.microsoft.com/playwright:v1.58.2-noble` (`--rm`, rótulo
+    `audit=futuristas-ui-20261028`, `ui/scripts/rodar-webkit.sh`). Nenhum contêiner
+    existente foi tocado.
+- **Larguras**: 360, 390, 768, 1024, 1280, 1440 e 1920, mais 320 (zoom de 400%). O zoom de 200%
+  foi simulado com 640×400 e 960×540.
+- **Rotas**: `/`, os 5 cursos, `/blog`, os 6 posts e as 3 páginas legais (na integração), além de
+  `/ruta-inexistente`, `/cursos/no-existe` e `/blog/no-existe`.
+- **Ferramentas**, em `ui/scripts/`:
+  - `auditoria.cjs`: overflow, texto cortado, conteúdo invisível, alvos de toque, imagens,
+    títulos, foco por teclado, console, CSP e screenshots de página inteira (em faixas acima
+    de 15 000 px, porque o Chromium deixa em branco o que passa de ~16 384 px);
+  - `fluxos.cjs`: âncoras, voltar, rolagem, menu móvel, abas, filtros, CLS e reduced-motion;
+  - `checagens-extras.cjs`: zoom, foco encoberto (2.4.11) e alvos (2.5.8);
+  - `cookies-lcp.cjs`: aviso de cookies × CTAs/foco, H1 no primeiro paint, animações de
+    filter e galeria;
+  - `axe-rotas.cjs`: axe-core depois de rolar a página;
+  - `console-producao.cjs`: GET normal da produção;
+  - `lighthouse-integrado.sh`: Lighthouse 13.5.
+- **Evidências** em `/root/audit-artifacts/futuristas-auditoria-20261028/ui/`:
+  - `antes/` e `depois/`: pares antes × depois, com o mesmo nome por rota e largura em `prints/`;
   - `antes-fluxos/` e `depois-fluxos/`: fluxos;
   - `depois-extras/`: checagens extras;
-  - `axe/`: resultados do axe;
-  - `lighthouse/`: relatórios do Lighthouse;
-  - `producao/`: console da produção;
-  - `pares/`: recortes lado a lado dos defeitos principais;
-  - `webkit/`: execução no WebKit.
+  - `integrado/`: auditoria, fluxos, aviso de cookies, galeria e WebKit;
+  - `final/`: build final em 320, 360 e 390 px;
+  - `pares/`: lado a lado (`curso-topo-1280.png`, `curso-360-overflow.png`, `nav-1024.png`,
+    `hero-320.png`);
+  - `axe/`, `lighthouse/` e `producao/`.
+- **Build final** (HEAD deste branch): `ui/dist-final`. Passa em `tsc --noEmit`,
+  `test:security` (6/6), `test:build` (3/3) e `tests/assets-output.test.cjs` (4/4).
+- A máquina estava com load average entre 8 e 15 durante as medições. Os tempos do Lighthouse
+  de desempenho são indicativos; as auditorias qualitativas (animação não composta, reflow,
+  LCP element) não dependem disso.
 
 ## 2. Resultado antes × depois
 
-RESULTADOS_TABELA
+| Métrica | Antes (`7ae0b63`) | Só UI (`dist`) | Integrado (`dist-integrado`) |
+|---|---|---|---|
+| Rotas com overflow horizontal (Chromium) | 13 rotas a 360 px e a home a 320 px | só a home a 320/360 px (filtro do Graduates, corrigido pelo Legal) | **0** em todas as larguras de 320 a 1920 |
+| Texto cortado (exceto abas roláveis) | "Inscríbete" a 768/1024 px em todas as rotas; nome do diretor a 768/1024 px | 0 | 0 |
+| Conteúdo sob o header no topo | "Volver" em todos os cursos e posts a ≥768 px | 0 | 0 |
+| Violações de CSP / erros de console | 0 / 0 | 0 / 0 | **0 / 0** (Chromium; WebKit sem screenshot também 0)* |
+| Lighthouse acessibilidade (local) | home 89 | home 92 | home **97**; curso, blog, post, privacidade e cookies **100** (build final)** |
+| Lighthouse boas práticas | 100 | 100 | 100 |
+| Lighthouse desempenho, home mobile (local, máquina carregada) | 34: TBT 3 020 ms, LCP 30 s, TTI 31 s, 1 animação não composta, reflow forçado de 204 ms | não medido | 48: TBT 830 ms, CLS 0, **0 animações não compostas**, **sem reflow forçado**, LCP = h1 com render delay de 607 ms (antes 1 943 ms) |
+| axe (todas as rotas, 390 e 1280 px) | 231 nós de contraste, 28 páginas com heading-order, 28 com region e 4 select-name | 58 de contraste (quase todos do Legal e do CTA do hero), 2 heading-order, 28 region e 4 select-name | integrado: 4 de 34 páginas, só contraste (CTA do hero, 3 rótulos do formulário do Legal, `dt` da Política de Cookies), 0 heading-order, 0 region e 0 select-name. **Build final: só o CTA do hero** |
+| JS (min / gzip) | 468,9 / 145,1 kB | 433,8 / 134,7 kB | 479,6 / 148,4 kB, já com as páginas legais e o aviso de cookies (521,6 kB antes de o aviso usar `m`) |
+| Botão do menu móvel | 28×28, sem foco visível, sem aria-expanded | 44×44, com foco e aria-expanded/controls | igual |
+| CLS do fluxo móvel / rolagem no desktop | 0,035 / 0,004 | 0 / 0,010 | 0 / 0,010 (0,0087 vem do bloco do hero na troca de fonte) |
+
+\* No WebKit, as capturas de tela do Playwright injetam um `<style>`, e a CSP bloqueia: são 3
+violações `style-src-elem inline` por página com screenshot, e zero sem screenshot
+(`integrado/webkit-final.log`). É um artefato do teste; a referência e2e do PRJ-466 já tinha
+registrado o mesmo.
+
+\*\* A home fica em 97 só pelo contraste do CTA vermelho do hero, que é decisão do dono (seção 5).
 
 ## 3. Achados e correções
 
 Gravidade: **A** (alta: quebra função ou esconde conteúdo), **M** (média: atrapalha uso ou
 falha WCAG AA), **B** (baixa: polimento ou robustez).
 
-| # | Grav. | Rota / largura | Evidência (antes) | Correção (depois) |
+| # | Grav. | Rota / largura | Evidência (antes) | Correção |
 |---|---|---|---|---|
-| 1 | A | todas, menu e rodapé | Clicar em "Cursos", "Nosotros" etc. na home levava ao **topo**, e não à seção (`home-menu-cursos`: scrollY 0). O `Link` chamava `navigate('/#courses')`, o `path` virava `/#courses`, nenhuma rota casava e a Homepage era **remontada** pelo fallback, perdendo o estado (comentários digitados) e as animações. | `components/sectionNav.ts`: o roteador recebe só o caminho; o hash vai por `replaceState` e a rolagem espera a seção existir. Navbar, Footer e "Volver a Cursos" usam `<a href>` com esse handler. Ctrl/Cmd+clique abre em nova aba. Depois: a seção fica no topo (top=100 = scroll-padding) e não há remontagem. |
-| 2 | A | ≤1023 px, menu móvel | Escolher um item do menu móvel não rolava até a seção. A animação de altura do menu faz o framer-motion medir a página e devolver a rolagem com `window.scrollTo(0, y)`. | A navegação acontece em `onExitComplete`, depois que o menu fecha. Depois: rola até `#courses`, inclusive vindo de `/blog`. |
-| 3 | A | 768–1023 px, todas | No menu de desktop, o botão **"Inscríbete" era cortado** em 80 px a 768 px e em 34 px a 1024 px. | O menu de desktop passa a valer a partir de `lg` (1024), com `lg:space-x-6 xl:space-x-8`; abaixo disso fica o menu móvel. Depois: nenhum corte. |
-| 4 | A | 640×360 (celular deitado) | Menu móvel aberto: o fim da lista ("Inscríbete Ahora", bottom=592 numa tela de 360) ficava **inalcançável** (header fixo). | Lista com `max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain`. Depois: alcançável. |
-| 5 | A | ≥768 px, cursos e blog | O logo do header (128 px) **cobria "Volver a Cursos/al Blog"** (`pt-24` = 96 px). | `md:pt-36` nas páginas de curso, blog e post. |
-| 6 | M | 360 px, cursos/blog/posts | **Overflow horizontal** (scrollWidth 385): os brilhos decorativos `w-96` (384 px) vazavam. | `overflow-x-clip` no invólucro da página (`clip` não cria contêiner de rolagem, então o card `sticky` continua funcionando). |
-| 7 | M | 768–1279 px, home | O nome **"Lcdo. Jhonny Gutiérrez" era cortado** em 227 px a 768 px e em 107 px a 1024 px (`whitespace-nowrap` dentro de `overflow-hidden`). | `whitespace-nowrap md:whitespace-normal xl:whitespace-nowrap`: no celular continua numa linha (ajuste anterior) e na faixa estreita quebra. |
-| 8 | M | ≥1024 px, home | **Cartões de curso com alturas diferentes** na mesma linha, com os botões desalinhados: o `h-full` do cartão não alcançava a altura da linha. | Reveal: quando o invólucro tem `h-full`, o filho animado também tem. |
-| 9 | M | home, Diretor | Durante a animação de entrada, a foto do diretor ficava com **altura 0** e "pipocava" no fim, porque o transform cria bloco de contenção para o `absolute`. | Mesma correção do item 8. Depois: 608×961 durante e depois da animação. |
-| 10 | M | todas | `prefers-reduced-motion` era ignorado: slides, zooms, `scroll-behavior: smooth`, bounce e pulse infinitos e o brilho pulsante do CTA. | `MotionProvider` (LazyMotion + `MotionConfig reducedMotion="user"`) nas páginas, Navbar, Footer e FloatingWhatsApp; `motion-safe:` no bounce/pulse; `repeat: 0` no brilho; regra em `index.css` para `scroll-behavior: auto`; transições CSS `all` trocadas onde brigavam com o transform do framer. Depois: deslocamento instantâneo e só o fade de opacidade. |
-| 11 | M | home (PSI) | **Animação não composta**: `filter: blur` no parágrafo do hero (Reveal "blur-in") e `box-shadow` animado em JS sem parar no CTA, que ocupava a thread principal (TBT 3 s, TTI 31 s no Lighthouse local). | O "blur-in" vira fade com leve aproximação (opacidade + escala). O brilho do CTA passa a ser uma camada com a sombra fixa, só com a opacidade pulsando, no compositor e com o mesmo desenho. |
-| 12 | M | home (PSI) | **Reflow forçado**: o motor de projeção/layout do framer-motion lia `window.innerWidth` ao montar cada elemento animado (204 ms). O handler de scroll do Navbar lia `scrollY`. | Componentes `m.*` com `LazyMotion features={domAnimation}`, sem o motor de projeção. O estado "rolado" do header vem de IntersectionObserver numa sentinela, e o scroll-spy também usa IO. JS caiu de 468,9 kB para 433,8 kB (gzip de 145,1 para 134,7 kB). |
-| 13 | M | todas | **Ordem de títulos** (PSI/axe): h4 "¿Quiénes somos?" antes do h2; h4 nos nomes dos depoimentos depois de h2; h3 direto depois do h1 nos cursos; h4/h5 nos posts; h3 do rodapé depois do h1 nas páginas 404. | Antetítulo vira `<p>`; nomes viram h3; títulos das abas e do card do curso viram h2; h4→h2 e h5→h3 nos posts; rodapé h2/h3. As mesmas classes, então nada muda na tela. |
-| 14 | M | home | **"Nuestra Oferta" + "Académica" e "Nuestros" + "Graduados" eram dois h2 cada**, e o TextReveal expunha o título **letra por letra** na árvore de acessibilidade. | Um único h2 com os TextReveal como `span`. O TextReveal tem o texto inteiro em `sr-only` e as letras com `aria-hidden`. |
-| 15 | M | home, blog | **Links idênticos com destinos diferentes**: 5 "Ver Detalles del Curso", 6 "Leer Más", "Instagram/Facebook" da academia e do diretor. | Complemento `sr-only` com o título (respeita 2.5.3, porque o texto visível continua no nome) e rótulos "Instagram de Futuristas de la Radio" / "Instagram del Lcdo. Jhonny Gutiérrez". |
-| 16 | M | cursos | Abas sem semântica nem teclado. | Padrão WAI-ARIA: `tablist/tab/tabpanel`, `aria-selected`, setas/Home/End e só a aba ativa no Tab. A aba ativa se distingue pelo sublinhado, não só pela cor. |
-| 17 | M | blog | Filtro ativo indicado **só por cor**. | `aria-pressed`, ícone de check no ativo e `aria-live` com a contagem. |
-| 18 | M | 360/390 | **Alvos de toque pequenos**: botão do menu 28×28; ícones do hero 40×40; redes do rodapé 36×36; "Leer Más" 71×16; filtros 38 px de altura; links do rodapé 18 px de altura. | Menu com `p-2 -m-2` (44×44, mesmo desenho). Área invisível de 44 px por `::after` (`AREA_TOQUE` em `components/foco.tsx`) nos ícones e filtros. `py-3 -my-3` em "Leer Más" e "Volver"; `py-1 -my-1` nos links do rodapé (28 px, ≥ 24 px do 2.5.8 sem sobrepor os vizinhos). |
-| 19 | M | 390 | Botão do menu **sem foco visível** (`focus:outline-none`). | Contorno de foco com as cores do site: dourado no escuro e vinho no claro (`FOCO_ESCURO`/`FOCO_CLARO`). Nenhum item ficou sem indicador nos testes de Tab. |
-| 20 | M | menu móvel | Sem `aria-expanded`/`aria-controls`; Esc não fechava; o fundo rolava com o menu aberto (scrollY 0→600). | `aria-expanded`, `aria-controls="menu-movil"`, Esc devolve o foco ao botão, fecha com toque fora, ao trocar de página e ao passar para desktop, e trava a rolagem do fundo. |
-| 21 | M | todas | **Sem estado ativo** de seção e sem `aria-current` no menu. | `aria-current="page"` (Inicio, Blog), `"location"` na seção visível da home (scroll-spy por IO) e `"true"` para Cursos/Blog nas páginas internas. Usa o dourado e o sublinhado já existentes, também no menu móvel. |
-| 22 | M | home, cursos, blog | **Contraste** abaixo de 4,5:1 com tons do site: gray-500 em cards escuros (3,5:1); vinotinto/40 e /60 em fundo claro (2,4:1); sublinhas do público (branco 40% × opacidade 0,5 ≈ 1,7:1, ilegíveis no celular, que não tem hover); antetítulo red-400/70; copyright gray-500 (3,8:1); texto branco nos botões verdes de WhatsApp (1,98:1). | gray-500→gray-400, vinotinto/40→vinotinto, white/70 nas sublinhas, red-400 cheio e texto `#121316` nos botões verdes (o mesmo escuro dos botões dourados): todos tons já usados. O que não tem tom existente vai para a seção 5. |
-| 23 | M | todas | **Árvore de acessibilidade**: botão fixo do WhatsApp fora de landmarks; listas feitas com `div`; ícones decorativos expostos; `<nav>` sem rótulo. | `<header>` + `<nav aria-label="Principal">`; `aside` no WhatsApp flutuante e no card de inscrição; `ul/ol/li` e `dl/dt/dd` onde há listas; `aria-hidden` nos decorativos; estrelas com `role="img"` e rótulo; depoimento em `blockquote`. |
-| 24 | M | 390, home | O WhatsApp flutuante **cobria o fim do rodapé** (copyright). | `pb-28 md:pb-10` no rodapé. O botão soma `--cookie-banner-altura` ao `bottom` (ver seção 4, Legal). |
-| 25 | B | GraduateCard, Testimonials | `new Date('AAAA-MM-DD').getFullYear()`: em UTC-4 uma data de 1º de janeiro cai no ano anterior. | `anoDe()` em `components/fecha.ts` lê o ano da string. |
-| 26 | B | Testimonials | Fallback do avatar em `api.dicebear.com` (terceiro). | As iniciais locais ficam atrás da foto no mesmo círculo (`relative isolate` + `-z-10`); no `onError` a foto fica invisível e as iniciais aparecem. O diff em volta do `<img>` foi mantido mínimo, porque o agente de desempenho mexeu nessas linhas. Não há mais pedido externo de imagem; a CSP pode tirar `https://api.dicebear.com` do `img-src` (ver seção 4). |
-| 27 | B | Footer | `new Date().getFullYear()` no render diverge entre pré-render e cliente na virada do ano. | `useSyncExternalStore` com snapshot de servidor `null`. |
-| 28 | B | Navbar | Header transparente ao recarregar no meio da página até o primeiro scroll; `setTimeout` sem limpeza no Navbar e no Footer. | Sentinela com IO (estado certo desde a montagem); os timeouts foram removidos. |
-| 29 | B | CourseModal | **Código morto confirmado**: nenhum arquivo importa `CourseModal` (os cursos abrem `/cursos/:slug`), então não entra no bundle. Se voltar a ser usado, faltam `role="dialog"`, `aria-modal`, `aria-labelledby`, Esc, foco preso e devolvido, trava de rolagem que restaure o valor anterior (hoje força `unset`, linhas 14-22) e `li` dentro de `ul` (linha 133). | Só reportado, a pedido do coordenador. Cheguei a corrigir e reverti. Recomendo apagar o arquivo. |
-| 33 | A | home, LCP | O LCP mobile é o `<h1>` do hero, que entrava com `Reveal slide-right` a partir de opacidade 0 (render delay ~1,9 s no Lighthouse local). | O h1 fica visível desde o primeiro paint: sem fade, só um deslizamento de 24 px por transform. Com reduced-motion, não se move. |
-| 35 | M | menu móvel | O item ativo era indicado **só por cor** (texto e borda dourados; os outros itens também têm borda, branca a 5%). | Sublinhado dourado no item ativo, como no menu de desktop. |
-| 36 | B | 320 px, curso e post | No zoom de 400%, o ícone dos botões de WhatsApp encolhia até virar um ponto na borda. | `shrink-0` no ícone. |
-| 37 | B | produção (PSI) | "Errores del navegador en la consola" **não se reproduziu**: 0 erros/avisos/violações de CSP no GET normal da home, de um curso, do blog e de um post (Chromium, desktop e 390 px) e `errors-in-console` = 1 (sem itens) no Lighthouse 13.5 local contra a produção (`ui/producao/`). Provavelmente é algo transitório do ambiente do PSI, como as fontes do Google. Este branch também fica com 0 erros. | Nenhuma correção necessária. |
-| 34 | M | ≥1024 px, home | Regressão da correção 8, achada na revalidação: com as alturas iguais, a descrição `flex-grow line-clamp-3` crescia e mostrava pela metade as linhas cortadas. | `flex-grow` removido da descrição; o botão continua no pé do cartão pelo `mt-auto`. |
-| 30 | B | Director | Link do Instagram do diretor com o rastreio `?igsh=…` (pedido do agente Legal). | `https://www.instagram.com/jhonnygutierrez/`. |
-| 31 | B | código | Tipo `any` (TextReveal), `key` por índice em listas estáticas e imports mortos (`Mic2`, `Instagram`, `Facebook`, `ChevronRight`, `motion` no BlogPost). | Tipos e chaves estáveis; imports removidos. |
+| 1 | A | todas, menu e rodapé | Clicar em "Cursos", "Nosotros" etc. na home levava ao **topo**, e não à seção (`home-menu-cursos`: scrollY 0). O `Link` chamava `navigate('/#courses')`, o `path` virava `/#courses`, nenhuma rota casava e a Homepage era **remontada** pelo fallback, perdendo o estado e as animações. | `components/sectionNav.ts`: o roteador recebe só o caminho, o hash vai por `replaceState` e a rolagem espera a seção existir. Navbar, Footer e "Volver a Cursos" usam `<a href>` com esse handler, e Ctrl/Cmd+clique abre em nova aba. A seção fica no topo (top=100 = scroll-padding) e não há remontagem. |
+| 2 | A | ≤1023 px, menu móvel | Escolher um item do menu móvel não rolava até a seção. A animação de altura do menu faz o framer-motion medir a página e devolver a rolagem com `window.scrollTo(0, y)`. | A navegação acontece em `onExitComplete`, depois que o menu fecha. Rola até `#courses`, inclusive vindo de `/blog`. |
+| 3 | A | 768–1023 px, todas | O botão **"Inscríbete" do menu de desktop era cortado** (80 px a 768 e 34 px a 1024). | O menu de desktop vale a partir de `lg`, com `lg:space-x-6 xl:space-x-8`; abaixo disso fica o menu móvel. |
+| 4 | A | 640×360 (deitado) | Menu móvel aberto: o fim da lista ficava **inalcançável** (bottom=592 numa tela de 360). | `max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain`. |
+| 5 | A | ≥768 px, cursos e blog | O logo do header (128 px) **cobria "Volver a Cursos/al Blog"**. | `md:pt-36` nas páginas. |
+| 6 | M | 360 px, cursos/blog/posts | **Overflow horizontal** (scrollWidth 385) vindo dos brilhos `w-96`. | `overflow-x-clip` no invólucro da página; o `sticky` continua funcionando. |
+| 7 | M | 768–1279 px | O **nome do diretor era cortado** (227 px / 107 px). | `whitespace-nowrap md:whitespace-normal xl:whitespace-nowrap`. |
+| 8 | M | ≥1024 px | **Cartões de curso com alturas diferentes** e botões desalinhados. | Reveal: com `h-full` no invólucro, o filho animado também fica com `h-full`. |
+| 9 | M | Diretor | A foto ficava com **altura 0 durante a animação** e "pipocava" no fim. | Mesma correção do item 8: 608×961 durante e depois da animação. |
+| 10 | M | todas | **`prefers-reduced-motion` era ignorado**. | `MotionProvider` (LazyMotion + `MotionConfig reducedMotion="user"`), `motion-safe:` no bounce/pulse, `repeat: 0` no brilho e `scroll-behavior: auto` em `index.css`. As transições CSS `all` que brigavam com o framer foram trocadas. Resultado: deslocamento instantâneo, só o fade de opacidade. |
+| 11 | M | home (PSI) | **Animação não composta**: `filter: blur` no Reveal "blur-in" e `box-shadow` em JS sem parar no CTA. | "blur-in" = opacidade + escala, corrigido no próprio Reveal para todos os usos. O brilho do CTA é uma camada com a sombra fixa e só a opacidade pulsa. Lighthouse: 0 animações não compostas. |
+| 12 | M | home (PSI) | **Reflow forçado** (204 ms): o motor de projeção do framer-motion lia `window.innerWidth` ao montar cada elemento animado, e o scroll do Navbar lia `scrollY`. | Componentes `m.*` com `LazyMotion`, inclusive o aviso de cookies; IntersectionObserver para o estado "rolado" e para o scroll-spy. Lighthouse: sem reflow forçado. |
+| 13 | M | todas | **Ordem de títulos** quebrada (h4 antes do h2, h3 logo depois do h1, h4/h5 nos posts, h3 no rodapé das 404). | `<p>` no antetítulo; h2/h3 coerentes nas páginas e no rodapé, com as mesmas classes. |
+| 14 | M | home | Títulos de **Cursos e Graduados em dois h2 cada**, e o TextReveal era lido **letra por letra**. | Um h2 só; o texto inteiro fica em `sr-only` e as letras com `aria-hidden`. |
+| 15 | M | home, blog | **Links idênticos com destinos diferentes** ("Ver Detalles del Curso", "Leer Más", Instagram/Facebook da academia e do diretor). | Complemento `sr-only` com o título e rótulos distintos. |
+| 16 | M | cursos | Abas sem semântica nem teclado. | Padrão WAI-ARIA completo; a aba ativa tem sublinhado. |
+| 17 | M | blog | Filtro ativo indicado **só por cor**. | `aria-pressed`, ícone de check e `aria-live` com a contagem. |
+| 18 | M | 360/390 | **Alvos pequenos** (menu 28×28, ícones de 36 e 40 px, "Leer Más" 71×16, filtros com 38 px). | 44 px: `p-2 -m-2` e área invisível por `::after` (`AREA_TOQUE`); `py-3 -my-3` em "Leer Más"/"Volver". Os links do rodapé ficaram com 28 px (≥24 px, 2.5.8). |
+| 19 | M | 390 | Botão do menu **sem foco visível**. | Contorno de foco dourado no escuro e vinho no claro (`components/foco.tsx`). |
+| 20 | M | menu móvel | Sem `aria-expanded`; Esc não fechava; o fundo rolava. | `aria-expanded`/`controls`, Esc devolve o foco, fecha com toque fora, ao navegar e no desktop, e trava a rolagem. |
+| 21 | M | todas | Sem estado ativo nem `aria-current` no menu. | `aria-current` page/location/true, scroll-spy por IO, dourado e sublinhado também no menu móvel. |
+| 22 | M | várias | **Contraste** < 4,5:1 com solução nos tons do site. | gray-500→gray-400, vinotinto/40→vinotinto, white/70 nas sublinhas do público, red-400 cheio e texto `#121316` nos botões verdes de WhatsApp (curso, post e página legal). |
+| 23 | M | todas | **Árvore de acessibilidade**: elementos fora de landmarks, listas feitas com `div`, decorativos expostos, `nav` sem nome. | `header`/`nav aria-label`/`aside`, `ul/ol/dl`, `aria-hidden`, `blockquote`. |
+| 24 | M | 390 | O WhatsApp flutuante **cobria o fim do rodapé**. | `pb-28 md:pb-10` no rodapé. |
+| 25 | B | Graduados | `new Date('AAAA-MM-DD').getFullYear()` caía no ano anterior em UTC-4. | Corrigido e depois superado pelo item 39: a data deixou de existir. |
+| 26 | B | Testimonials | Fallback do avatar em `api.dicebear.com` (terceiro). | Iniciais locais atrás da foto (`relative isolate -z-10`); no `onError` a foto fica invisível. Não há mais nenhum pedido a dicebear no build. |
+| 27 | B | Footer | `new Date().getFullYear()` no render diverge entre pré-render e cliente. | `useSyncExternalStore` com snapshot de servidor `null`. |
+| 28 | B | Navbar | Header transparente ao recarregar no meio da página; timeouts sem limpeza. | Sentinela com IO; os timeouts foram removidos. |
+| 29 | B | CourseModal | **Código morto** (ninguém importa). Se voltar a ser usado, faltam `role="dialog"`, `aria-modal`, Esc, foco preso, trava de rolagem que restaure o valor anterior (linhas 14-22) e `li` dentro de `ul` (linha 133). | Só reportado, a pedido do coordenador. Recomendo apagar o arquivo. |
+| 30 | B | Director | Instagram do diretor com o rastreio `?igsh=…` (pedido do Legal). | URL do perfil, sem o parâmetro. |
+| 31 | B | código | `any`, `key` por índice e imports mortos. | Tipos, chaves estáveis e imports limpos. |
 | 32 | B | blog | Datas sem semântica. | `<time dateTime>`. |
+| 33 | A | home, LCP | O h1 do hero (elemento LCP) partia de opacidade 0 (render delay de 1,9 s). | Visível desde o primeiro paint, com só 24 px de transform. Medido: opacidade 1 no primeiro quadro (Chromium e WebKit), LCP = h1. |
+| 34 | M | ≥1024 px | Regressão do item 8, achada na revalidação: a descrição `flex-grow line-clamp-3` mostrava linhas cortadas pela metade. | `flex-grow` removido. |
+| 35 | M | menu móvel | O item ativo era indicado **só por cor**. | Sublinhado dourado, como no desktop. |
+| 36 | B | 320 px | O ícone dos botões de WhatsApp encolhia até virar um ponto. | `shrink-0`. |
+| 37 | B | produção (PSI) | "Errores en la consola" **não se reproduziu**: 0 erros no GET da produção (Chromium) e `errors-in-console` limpo no Lighthouse local contra a produção. Provavelmente algo transitório do ambiente do PSI. | Nenhuma correção necessária. |
+| 38 | M | home, teclado | O whileTap do framer tornava focável o invólucro do CTA "Inscríbete ahora", criando uma **parada de Tab extra** sem nome. | `tabIndex={-1}` no invólucro. |
+| 39 | A | home (decisão do dono) | **Depoimentos com nomes, cargos, cursos, datas e frases inventados** sobre fotos reais (seção 6.2). | Galeria de fotos sem nomes; depoimentos só reais (lista vazia = seção oculta). |
+| 41 | M | 320 px (zoom de 400%), home | O título do hero sem quebra deixava o bloco do hero mais largo que a tela, e a seção cortava ~7 px de cada lado (aspas, parágrafo e botões). | A 2ª linha só fica sem quebra a partir de 360 px (`min-[360px]:whitespace-nowrap`); em 320 px ela quebra. |
+| 40 | M | celular, aviso de cookies | O aviso (fixo embaixo, largura total, z-60) **cobria o WhatsApp flutuante** e o fim do rodapé, e o foco do teclado podia ficar atrás dele. No WebKit, o foco também ia para baixo do header. | Seção 6.1. |
 
-Verificado sem defeito: imagens distorcidas (nenhuma, todas com `object-cover`); conteúdo
-que nunca aparece depois de rolar (nenhum, exceto o tooltip do WhatsApp, que só aparece no
-hover/foco de propósito); CSP (zero violações em todas as rotas, larguras e motores); erros
-de console (zero); `/ruta-inexistente` renderiza a home; botão voltar entre páginas e
-rolagem ao topo ao trocar de página funcionam (com a ressalva do item SEO-3).
+Verificado sem defeito: imagens distorcidas (nenhuma, todas com `object-cover`); conteúdo que
+nunca aparece depois de rolar (nenhum, fora o tooltip do WhatsApp, que é de propósito); `/ruta-inexistente` renderiza a home.
 
 ## 4. Para outros agentes (não editei)
 
-**SEO** (`components/Router.tsx`, `App.tsx`):
+**SEO** (`components/Router.tsx`, `App.tsx`; linhas no branch integrado):
 
-1. `Router.tsx:40-47`: o `navigate(to)` compara e grava `to` inteiro como `path`; com hash
-   (`/#x`), nenhuma rota casa e o fallback remonta a página. Sugestão: separar
-   `to.split('#')[0]` para o `path` e, havendo hash, rolar até o id em vez do topo. Meus
-   componentes não passam mais hash ao roteador, então isso é robustez.
-2. `Router.tsx:45`: `window.scrollTo({ behavior: 'smooth' })` ignora
-   `prefers-reduced-motion`. Use `behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'`.
-3. Botão voltar: a posição de rolagem não é restaurada. Voltando de um curso para a home,
-   a página cai no fim ou no topo, conforme o hash. Sugestão: `history.scrollRestoration = 'manual'`;
-   antes do `pushState`, gravar `scrollY` no `history.state` da entrada atual (`replaceState`)
-   e, no `popstate`, restaurar depois do render (`requestAnimationFrame` após o `setPath`).
-4. `Router.tsx:64-70`: o `Link` sempre chama `preventDefault`, inclusive com
-   Ctrl/Cmd/Shift/Alt ou botão do meio, o que quebra "abrir em nova aba" nos cards de curso
-   e de blog. Sugestão: `if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;`
-   antes do `preventDefault`. Há um helper pronto em `components/sectionNav.ts` (`isModifiedClick`).
-5. `App.tsx`: envolver o app uma vez com `<MotionProvider>` (`components/MotionProvider.tsx`).
-   Hoje cada página e componente global faz isso, o que é redundante mas inofensivo. Também
-   evita que um componente novo com `m.*` fique fora do provedor e não anime.
-6. Pré-renderização: o conteúdo com Reveal/TextReveal sai no HTML com `opacity:0` inline e
-   só aparece com o JS. Se o JS falhar, a página fica em branco. Um `<noscript><style>`
-   seria barrado pela CSP. O h1 do hero, que é o LCP, já sai visível (item 33); avaliar o
-   mesmo para o restante do hero no HTML pré-renderizado.
-7. Rotas desconhecidas (`/ruta-inexistente`) renderizam a home (soft 404, `App.tsx:17`), e os
-   estados "Curso/Artículo No Encontrado" não marcam `noindex`.
-8. CSP (borda, Traefik): `img-src https://api.dicebear.com` deixou de ser necessário (item 26).
-   Tirar de `/root/apex-erp/deploy/traefik/dynamic/futuristas-radio.yml` depois do merge e da
-   publicação. Não toquei.
+1. `Router.tsx:40-47`: o `navigate(to)` grava `to` inteiro como `path`; com hash, nenhuma rota
+   casa e o fallback remonta a página. Sugestão: `path = to.split('#')[0]` e, havendo hash,
+   rolar até o id. Meus componentes já não passam hash ao roteador, então isso é robustez.
+2. `Router.tsx:45`: `scrollTo({ behavior: 'smooth' })` ignora reduced-motion. Usar `'instant'`
+   quando `matchMedia('(prefers-reduced-motion: reduce)').matches` (helper
+   `prefersReducedMotion` em `components/sectionNav.ts`).
+3. Voltar não restaura a rolagem. No fluxo medido, a home estava em scrollY 3466 e, ao voltar
+   de um curso, caiu em 9363 (o hash `#contact` da entrada). Sugestão:
+   - `history.scrollRestoration = 'manual'`;
+   - gravar `scrollY` no `history.state` (por `replaceState`) antes do `pushState`;
+   - restaurar no `popstate`, depois do render.
+4. `Router.tsx:66`: o `Link` chama `preventDefault` também com Ctrl/Cmd/Shift/Alt e com o botão
+   do meio, o que quebra "abrir em nova aba" nos cards de curso, de blog e nos links legais.
+   Antes do `preventDefault`: `if (isModifiedClick(e)) return;` (helper em `sectionNav.ts`).
+5. `App.tsx`: envolver o app uma vez com `<MotionProvider>`. Hoje as páginas, os componentes
+   globais e o aviso de cookies fazem isso separadamente, o que é redundante mas inofensivo.
+6. Pré-renderização: o conteúdo de Reveal/TextReveal sai com `opacity:0` inline e só aparece
+   com o JS, e um `<noscript><style>` seria barrado pela CSP. O h1 do hero já sai visível
+   (item 33).
+7. `App.tsx:23`: rotas desconhecidas renderizam a home (soft 404), e "Curso/Artículo No
+   Encontrado" não marca `noindex`.
+8. CSP do Traefik: `img-src https://api.dicebear.com` não é mais usado (item 26). Com as fontes
+   locais do Desempenho, `fonts.googleapis.com`/`fonts.gstatic.com` também podem sair. Não toquei.
+9. `CLAUDE.md:40` e `:49` ainda citam `initialGraduates` e o fallback do dicebear. A nova estrutura
+   é `graduatePhotos` + `testimonials` (seção 6.2). Não editei o CLAUDE.md, por regra.
 
-**Legal** (`CommentForm`, `CommentList`, `CommentsSection`, formulário e filtro de `Graduates`):
+**Legal**:
 
-1. Contraste: `CommentsSection.tsx:66` "Formulario de Interacción" (`text-gray-400` em
-   `bg-gray-50`, 2,42:1) e `CommentList.tsx:56` a data (`text-gray-400` em branco, 2,53:1).
-   Sugestão: `text-gray-600`, que já é usado no site. Talvez já resolvido na reformulação.
-2. `CommentList.tsx:57`: `toLocaleDateString()` sem locale fixo e
-   `CommentsSection.tsx:17,24` com `new Date()` no estado inicial divergem entre servidor e
-   cliente na hidratação. Sugestão: datas fixas e `toLocaleDateString('es-VE')`.
-3. `substr` obsoleto em `CommentsSection.tsx:30` e `Graduates.tsx:29`. Trocar por `slice(2, 11)`
-   ou `crypto.randomUUID()`.
-4. Filtro de Graduates em 320/360 px: a caixa media 384 px e era a **única** fonte de overflow
-   horizontal restante (home, 320 e 360 px). Segundo o coordenador, já foi corrigido no
-   branch do Legal (label + sem overflow). Os selects sem rótulo são a outra falha que resta
-   no Lighthouse/axe da home deste branch.
-5. Banner de cookies: enquanto estiver visível, definir
-   `document.documentElement.style.setProperty('--cookie-banner-altura', altura + 'px')` e
-   removê-la ao fechar. O WhatsApp flutuante sobe essa altura e não cobre o banner nem é
-   coberto por ele. Sugiro também `bottom` com `env(safe-area-inset-bottom)` no banner.
-6. Rodapé: mexi só fora dos links legais. Mudanças: imports, handler,
-   `<footer className=… pb-28 md:pb-10>`, h3→h2 e h4→h3, links rápidos como `<a>`, redes
-   sociais e a linha do copyright (`text-gray-500`→`text-gray-400` e o ano). Se os links legais
-   entraram na mesma `div` do copyright, o conflito é só de classe.
+- Os itens que eu tinha apontado foram resolvidos na reformulação: contraste do formulário,
+  `toLocaleDateString`, `substr` e o select sem label (que saiu junto com o filtro).
+- Mexi em `CookieConsent.tsx` (variável de altura e `m`), `LegalLayout.tsx:183` (texto do
+  botão verde), `CookiePolicy.tsx:41` (gray-400), `CommentForm.tsx:230,249` e
+  `CommentsSection.tsx:70` (gray-400→gray-500 nos rótulos pequenos, de 2,4–2,5:1 para
+  4,6–4,8:1). Os detalhes estão na seção 6.1.
+- `docs/auditoria-2026-10-28/desempenho-ativos.md:301-303` e `privacidade-cookies.md` ainda
+  citam os nomes antigos e o dicebear. São documentos e não entram no build; não editei.
 
-**Assets** (atributos de `<img>`, `public/`, fontes):
+**Assets / Desempenho**:
 
-1. `Navbar.tsx:179` e `Footer.tsx:40`: `alt="Futuristas de la Radio Logo"`. No Navbar, o link
-   já tem `aria-label`, então o alt pode ser vazio. No Footer, o h2 ao lado repete o nome.
-   `CourseModal.tsx:106`: o alt repete o título do diálogo.
-2. LCP/CLS: o h1 do hero é o LCP. A maior mudança de layout restante (0,0085) vem do bloco do
-   hero no carregamento das fontes, que é tema de `font-display`/métricas de fallback.
+1. `public/img/graduado-9b562520*.webp` tem uma legenda **gravada na imagem** com um nome
+   ("…Futurista N. C."). Na galeria, ela fica fora do quadro (`aspect-[5/6]` com
+   `object-top`), mas o arquivo continua com o nome. Para cumprir a decisão "fotos sem
+   nomes" também no arquivo, recortar a faixa de baixo em `scripts/optimize-images.py`.
+2. `Navbar` e `Footer`: o alt "Futuristas de la Radio Logo" repete o rótulo do link e o h2 ao
+   lado; pode ser vazio.
 
-**Dono** (decisão de cor/conteúdo, fora das regras):
+## 5. Para o dono
 
-1. **Contraste do CTA "Inscríbete ahora" do hero**: branco sobre `#E63946` = **4,16:1**, abaixo
-   dos 4,5:1 para texto de 18 px em negrito. Não há tom existente que resolva sem mudar a cor
-   da marca no botão: o `red-700` do hover mudaria o vermelho, e aumentar a fonte para 19 px
-   mudaria a tipografia. É a única falha de contraste restante no Lighthouse da home. Com ela
-   corrigida e os selects do Legal, a nota estimada é 100.
-2. Botões verdes de WhatsApp (curso e post) agora com texto escuro `#121316`, porque branco
-   sobre `#25D366` dá 1,98:1. Se o dono preferir branco, a alternativa é um verde mais escuro,
-   que não existe hoje no site.
-3. "En línea ahora" (Director) é fixo e sempre diz que há alguém online.
-4. Versículo em About: "unigenito" → "unigénito", "creé" → "cree".
-5. Telefone e e-mail do rodapé são texto. Poderiam ser `tel:`/`mailto:`, mas
-   `form-action`/CSP não impedem.
-6. O restante do hero (antetítulo, parágrafo e botões) continua entrando com fade. Não é
-   o LCP; mantido pelo desenho.
+1. **CTA "Inscríbete ahora" do hero**: branco sobre `#E63946` = 4,16:1, abaixo do mínimo de 4,5:1.
+   Não existe tom no site que resolva sem mudar o vermelho da marca ou a fonte. É a única
+   falha do Lighthouse de acessibilidade da home (97); corrigida, a nota vai a 100.
+2. Botões verdes de WhatsApp com texto escuro `#121316` (branco dava 1,98:1). Se preferir
+   branco, seria preciso um verde mais escuro, que não existe hoje no site.
+3. "En línea ahora" (Director) é fixo: diz sempre que há alguém online.
+4. Versículo em About: "unigenito" → "unigénito" e "creé" → "cree".
+5. Telefone e e-mail do rodapé poderiam ser links `tel:`/`mailto:`.
 
-## 5. Pendências e limites
+## 6. Integração e decisão do dono (pós-integração)
 
-- Abas do curso em 360–1024 px: a barra rola na horizontal e a última aba fica parcialmente
-  fora (padrão de abas roláveis). Com teclado, a aba focada entra na tela. Mantido para não
-  mudar o desenho.
-- Os links do rodapé ficaram com 28 px de altura (passa no 2.5.8 AA, que pede ≥ 24 px, mas
-  não chega a 44 px sem sobrepor os vizinhos ou mudar o espaçamento).
-- Com reduced-motion, os fades de opacidade continuam (é a semântica do `reducedMotion="user"`).
-- No celular, o texto "VER DETALLES DEL CURSO" dos cards quebra em duas linhas por causa do
-  `tracking-[0.2em]`. É uma quebra e não um corte; não mexi para não mudar a tipografia.
-- Código morto, só reportado: `types-comments.ts` (tipo `Comment` duplicado e divergente),
-  `get_color.py`, `get_color_pil.py`, `netlify.toml` (herança) e `CourseModal.tsx` (sem uso).
-- Especificação do dono fora desta área ou dependente dele:
-  - banner de cookies e sua convivência com o WhatsApp (Legal, item 5);
-  - restauração de rolagem no voltar (SEO);
-  - contraste do CTA do hero (dono);
-  - selects sem rótulo (Legal);
-  - CSP sem dicebear (infra).
-- Não fiz push, merge nem deploy. O `dist/` de produção não foi tocado.
+### 6.1 Merge de `integracao/site-profissional-20261028`
+
+- Os conflitos eram de import (foco/sectionNav/MotionProvider da UI + `imageProps` do
+  Desempenho), do rodapé e do `onError` dos depoimentos. Todos foram resolvidos preservando
+  os dois lados:
+  - linhas de `<img>`: do Desempenho;
+  - formulário, FAQ, links legais e "Configurar cookies": do Legal;
+  - o resto, desta área.
+- **Aviso de cookies × CTAs e foco.** No celular, o aviso cobria o WhatsApp flutuante.
+  - `CookieConsent` publica a altura do aviso aberto em `--cookie-banner-altura`, medida por
+    `ResizeObserver` (sem ler layout).
+  - O WhatsApp sobe essa altura no celular; a partir de 640 px o aviso fica à esquerda e não
+    há conflito.
+  - O rodapé ganha esse espaço no fim, e `scroll-padding-bottom` usa a mesma variável.
+  - No WebKit, o foco não respeita `scroll-padding`. O Navbar centraliza o elemento focado
+    pelo teclado quando ele cai sob o header ou sob o aviso.
+  - Medido a 390, 768 e 1280 px, no Chromium e no WebKit:
+    - WhatsApp fora do aviso;
+    - nenhum item do rodapé coberto no fim da página;
+    - 0 focos tapados e 0 sem indicador nos 70 primeiros Tabs;
+    - o aviso vem primeiro na ordem de Tab;
+    - ao decidir, a variável é removida e o botão volta para 24 px.
+- O **aviso de cookies** importava `motion`, o que trazia de volta o motor de projeção. Passou
+  a usar `m` dentro do `MotionProvider`: o JS caiu de 521,6 para 479,6 kB.
+- Contraste com os mesmos tons do site, nas páginas legais e no formulário:
+  - botão verde em `LegalLayout`: privacidade de 96 para 100 no Lighthouse;
+  - rótulos da tabela em `CookiePolicy`: de 96 para 100;
+  - "(opcional)" e "Mensaje directo por WhatsApp" do formulário: gray-500.
+  - No build final, o axe na home, num curso, na privacidade e nos cookies (390 e 1280 px)
+    só aponta o CTA do hero.
+- **Revalidação no build integrado**, com a CSP de produção:
+  - Chromium em 320–1920 px e 19 rotas: 0 overflow, 0 CSP e 0 erros de console;
+  - WebKit (390 e 1440 px, 5 rotas, sem screenshot): 0 overflow, 0 CSP e 0 erros;
+  - H1 do hero com opacidade 1 no primeiro quadro (Chromium e WebKit) e LCP = h1;
+  - nenhuma animação de `filter`/`box-shadow` (`document.getAnimations()`), e o Lighthouse
+    não aponta animação não composta;
+  - fluxos no Chromium (`integrado/fluxos/`), todos ok, exceto o voltar, que é do roteador
+    (SEO-3):
+    - âncoras pelo menu, pelo rodapé e pelo menu móvel, inclusive vindo de outras páginas e
+      para `#graduados`, chegam à seção sem remontar a home;
+    - menu móvel com 44×44, Esc, trava de rolagem e lista alcançável deitado;
+    - abas por teclado e filtros com `aria-pressed`;
+    - WhatsApp sem cobrir o rodapé;
+    - reduced-motion: h1 com opacidade 1 e sem transform, sem animação infinita e rolagem
+      instantânea;
+    - 0 erros e 0 CSP.
+  - Depois dessa rodada, mais dois ajustes, verificados no build final (`dist-final`, porta
+    3235, `final/`), em 320, 360 e 390 px, na home, num curso e na Política de Cookies:
+    0 overflow, 0 texto cortado, 0 CSP e 0 erros:
+    - a Política de Cookies com gray-400;
+    - o título do hero, que quebra em 320 px em vez de cortar o hero (par em
+      `pares/hero-320.png`).
+
+### 6.2 Decisão do dono: graduados com fotos, sem nomes
+
+As 5 fotos de entrega de certificado são reais, mas nomes, cargos, cursos, datas, notas e
+frases eram inventados e não batiam com as pessoas.
+
+- `data.ts`/`types.ts`:
+  - `initialGraduates` saiu;
+  - `graduatePhotos` tem `id`, `image` e `imageAlt`, com alt descritivo e sem nomes. Os
+    caminhos WebP do `imageProps` foram mantidos;
+  - `testimonials: Testimonial[] = []` tem `name`, `course`, `text` e foto opcional, para
+    depoimentos reais com autorização.
+- **Graduates** virou galeria no cartão branco de antes:
+  - subtítulo "Momentos reales de entrega de certificados en Futuristas de la Radio.";
+  - 2 fotos por linha no celular, 3 a partir de 768 px e as 5 numa linha a partir de 1024 px,
+    centradas;
+  - `aspect-[5/6]` + `object-top`: rostos inteiros e a legenda gravada de uma foto fora do
+    quadro;
+  - sem o filtro por curso, que dependia do curso inventado.
+- **GraduateCard**: só a foto. **Testimonials** retorna `null` com a lista vazia. O menu
+  "Graduados" aponta para `#graduados`, e nenhum link aponta mais para `#testimonios`.
+- Verificação:
+  - `grep` no código e no build integrado sem "Alejandra", "María Gabriela", "José Carlos",
+    "Nelson Rivas", "Valeria", "Edgardo", "Promo 20" nem "dicebear";
+  - galeria com 5 fotos carregadas a 390, 768 e 1280/1440 px, sem `select` e sem
+    `#testimonios` no DOM (`integrado/prints/chromium-*-galeria.png` e
+    `integrado/auditoria/prints/`);
+  - 0 violações de CSP.
+
+## 7. Pendências e limites
+
+- As abas do curso rolam na horizontal em 360–1024 px; a última fica parcialmente fora
+  (padrão de abas roláveis, mantido pelo desenho). Com teclado, a aba focada entra na tela.
+- Os links do rodapé ficaram com 28 px de altura (passam no 2.5.8 AA, mas não chegam a 44 px
+  sem mudar o espaçamento).
+- Com reduced-motion, os fades de opacidade continuam (semântica do `reducedMotion="user"`).
+- No celular, "VER DETALLES DEL CURSO" quebra em duas linhas (é quebra, não corte; não mexi
+  na tipografia).
+- O LCP mobile simulado no Lighthouse local continua alto (5,9 s, com FCP de 4,3 s e a
+  máquina carregada), porque a página só pinta depois do JS. O render delay do h1 caiu para
+  0,6 s; o resto depende da pré-renderização do SEO.
+- Código morto, só reportado: `types-comments.ts`, `get_color.py`, `get_color_pil.py`,
+  `netlify.toml` e `CourseModal.tsx`.
+- O que depende de outros:
+  - restauração de rolagem e `Link` com modificadores (SEO);
+  - CTA do hero (dono);
+  - CSP sem dicebear e sem Google Fonts (infra);
+  - legenda gravada na foto (Assets).
+- Não fiz push nem deploy. O único merge foi o do branch de integração no meu branch, como
+  pedido. O `dist/` de produção e `/root/apexvilla/deploy` não foram tocados.
