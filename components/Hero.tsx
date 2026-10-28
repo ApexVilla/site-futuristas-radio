@@ -49,7 +49,10 @@ const Hero: React.FC = () => {
 
         <Reveal delay={0.6} variant="fade-up">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            {/* tabIndex -1: o whileTap do framer-motion torna o invólucro focável e criava uma parada
+                extra de Tab antes do próprio link. */}
             <m.div
+              tabIndex={-1}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               transition={{ scale: { duration: 0.2 } }}
