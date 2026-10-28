@@ -49,7 +49,6 @@ const Navbar: React.FC = () => {
   const sentinelaRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const botaoRef = useRef<HTMLButtonElement>(null);
-  const overflowAnteriorRef = useRef('');
   // Destino escolhido no menu móvel: a navegação/rolagem só acontece depois que o menu termina
   // de fechar. A animação de altura do menu faz o framer-motion medir a página e devolver a
   // rolagem para a posição anterior (window.scrollTo), o que cancelava a rolagem até a seção.
@@ -101,7 +100,6 @@ const Navbar: React.FC = () => {
   useEffect(() => {
     if (!isOpen) return;
     const overflowAnterior = document.body.style.overflow;
-    overflowAnteriorRef.current = overflowAnterior;
     document.body.style.overflow = 'hidden';
     const aoTeclar = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
