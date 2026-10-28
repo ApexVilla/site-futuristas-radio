@@ -40,7 +40,22 @@
      # ─── Cache ────────────────────────────────────────────────────────────────
      # HTML sempre revalidado: e o ponto de entrada do SPA e referencia os
      # assets com hash — cachear forte aqui atrasaria qualquer deploy novo.
-@@ -57,9 +76,23 @@
+@@ -48,6 +67,14 @@
+         access_log off;
+     }
+ 
++    # Manifest do app (site.webmanifest): o mime.types da imagem nao conhece a
++    # extensao e o serviria como application/octet-stream.
++    location ~* \.webmanifest$ {
++        types { }
++        default_type application/manifest+json;
++        add_header Cache-Control "no-cache, must-revalidate";
++    }
++
+     # ─── Compressao ───────────────────────────────────────────────────────────
+     gzip on;
+     gzip_vary on;
+@@ -57,9 +84,23 @@
                 application/json application/javascript application/ld+json
                 image/svg+xml text/javascript;
  
