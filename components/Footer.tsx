@@ -1,10 +1,13 @@
 import React, { useSyncExternalStore } from 'react';
 import { Mail, Phone, MapPin, Globe } from 'lucide-react';
-import { useRouter } from './Router';
+import { useRouter, Link } from './Router';
 import { Reveal } from './Reveal';
 import { MotionProvider } from './MotionProvider';
 import { handleInternalLink } from './sectionNav';
 import { FOCO_ESCURO, AREA_TOQUE } from './foco';
+import { LEGAL_PAGES } from './legalInfo';
+import { openCookieSettings } from './consent';
+import { imageProps } from '../images';
 
 // Ano do copyright: na pré-renderização não há ano (null) e o cliente completa depois da
 // hidratação, sem divergência entre o HTML do servidor e o primeiro render do cliente.
@@ -37,7 +40,7 @@ const Footer: React.FC = () => {
             <Reveal variant="fade-up">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-16 h-16 rounded-full bg-white shadow-lg overflow-hidden shrink-0">
-                  <img src="/logo.jpg?v=3" alt="Futuristas de la Radio Logo" className="w-full h-full object-cover" />
+                  <img {...imageProps('/img/logo.webp', '64px')} alt="Logo de la Academia de Locución Futuristas de la Radio" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </div>
                 <h2 className="font-serif text-lg font-bold leading-tight">
                   Academia <br /><span className="text-[#D4AF37]">"Futuristas de la Radio"</span>
@@ -120,6 +123,20 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="border-t border-white/5 pt-8 text-center text-gray-400 text-xs">
+          <nav aria-label="Información legal" className="mb-5">
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-gray-400">
+              {LEGAL_PAGES.map((page) => (
+                <li key={page.to}>
+                  <Link to={page.to} className="hover:text-[#D4AF37] transition-colors">{page.label}</Link>
+                </li>
+              ))}
+              <li>
+                <button type="button" onClick={() => openCookieSettings()} className="hover:text-[#D4AF37] transition-colors" aria-haspopup="dialog">
+                  Configurar cookies
+                </button>
+              </li>
+            </ul>
+          </nav>
           <Reveal variant="blur-in" delay={0.8}>
             <p>&copy; {ano ? `${ano} ` : ''}Academia Futuristas de la Radio. Todos los derechos reservados. Optimizado para Venezuela y América Latina.</p>
           </Reveal>

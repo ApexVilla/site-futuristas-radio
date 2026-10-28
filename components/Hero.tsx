@@ -4,6 +4,7 @@ import { Reveal } from './Reveal';
 import { TextReveal } from './TextReveal';
 import { m, useReducedMotion } from 'framer-motion';
 import { FOCO_ESCURO, AREA_TOQUE } from './foco';
+import { imageProps } from '../images';
 
 const Hero: React.FC = () => {
   // Só afeta a transição (não o HTML renderizado), então não diverge entre servidor e cliente.
@@ -13,8 +14,9 @@ const Hero: React.FC = () => {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/krystal_studio.png"
-          alt="Estudio de radio profesional"
+          {...imageProps('/img/krystal-studio.webp')}
+          alt=""
+          fetchPriority="high"
           className="w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-vinotinto-900/90 via-vinotinto-dark/80 to-black/60 mix-blend-multiply" />

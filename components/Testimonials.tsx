@@ -3,6 +3,7 @@ import { m } from 'framer-motion';
 import { Star, Quote, Calendar } from 'lucide-react';
 import { initialGraduates } from '../data';
 import { anoDe, iniciaisDe } from './fecha';
+import { imageProps } from '../images';
 
 export const Testimonials: React.FC = () => {
   return (
@@ -70,8 +71,10 @@ export const Testimonials: React.FC = () => {
                   )}
                   {grad.image ? (
                     <img
-                      src={grad.image}
-                      alt={grad.name}
+                      {...imageProps(grad.image, '48px')}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                       onError={(e) => {
                         e.currentTarget.style.visibility = 'hidden';

@@ -6,6 +6,10 @@ import { TextReveal } from './TextReveal';
 import { courses } from '../data';
 import { Link } from './Router';
 import { FOCO_ESCURO } from './foco';
+import { imageProps, fallbackTo } from '../images';
+
+// Card: 1/3 da largura util (~384 px) em lg, metade em md, largura total no celular.
+const CARD_SIZES = '(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw';
 
 const ICONES: Record<string, React.ElementType> = { Mic, Speech, BookA, Radio, Podcast, Tv, UserCheck, Newspaper };
 
@@ -69,13 +73,12 @@ export const Courses: React.FC = () => {
                 {/* Course Image */}
                 <div className="relative h-72 overflow-hidden">
                   <img
-                    src={course.image}
-                    alt={course.title}
+                    {...imageProps(course.image || '/img/course-locution.webp', CARD_SIZES)}
+                    alt={course.imageAlt ?? course.title}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/course-locution.png';
-                    }}
+                    onError={fallbackTo('/img/course-locution.webp')}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1C1D21] via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500" />
                   <div aria-hidden="true" className="absolute top-6 right-6 bg-white/10 backdrop-blur-xl border border-white/20 p-4 rounded-2xl text-white shadow-2xl z-10 transform group-hover:rotate-12 transition-all duration-500">
