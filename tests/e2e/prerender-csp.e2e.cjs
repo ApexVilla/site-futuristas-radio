@@ -31,7 +31,9 @@ const FONT = process.env.E2E_FONT_STUB && fs.existsSync(process.env.E2E_FONT_STU
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://api.dicebear.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests";
 const TRUSTED_TYPES = process.env.E2E_TRUSTED_TYPES === '1';
 const EDGE_HEADERS = {
-  'content-security-policy': TRUSTED_TYPES ? `${CSP}; require-trusted-types-for 'script'` : CSP,
+  // E2E_TRUSTED_TYPES=1 acrescenta a diretiva recomendada para a borda: só a
+  // política do JSON-LD (components/SEO.tsx) pode ser criada.
+  'content-security-policy': TRUSTED_TYPES ? `${CSP}; require-trusted-types-for 'script'; trusted-types futuristas-jsonld` : CSP,
   'strict-transport-security': 'max-age=31536000; includeSubDomains',
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
@@ -154,11 +156,10 @@ const collect = (page) => page.evaluate(() => (window.__csp || []).splice(0));
     {
       let ok = true; let erro = null;
       try {
+        if ((await fetchText(`${ORIGIN}/`)).includes('Tu privacidad')) throw new Error('aviso de cookies já estava no HTML pré-renderizado');
         await page.goto(BASE + '/', { waitUntil: 'load' });
-        const ssrBanner = await page.evaluate(() => window.__ssr && document.querySelectorAll('[role="region"][aria-labelledby]').length);
         const banner = page.getByRole('region', { name: 'Tu privacidad' });
         await banner.waitFor({ state: 'visible', timeout: 10000 });
-        if (ssrBanner) throw new Error('aviso de cookies já estava no HTML pré-renderizado');
         await page.waitForTimeout(700);
         await page.screenshot({ path: path.join(OUT, `${vp.nome}-aviso-cookies.png`), caret: 'initial' });
         await banner.getByRole('button', { name: 'Rechazar' }).click();

@@ -175,7 +175,7 @@ const llmsTxt = (ssr, legalPages) => {
     '',
     '## Páginas principales',
     '',
-    `- [Inicio](${url('/')}): presentación de la academia, cursos, dirección académica, testimonios y preguntas frecuentes.`,
+    `- [Inicio](${url('/')}): presentación de la academia, cursos, dirección académica, graduados y preguntas frecuentes.`,
     `- [Blog](${url('/blog')}): artículos sobre locución, oratoria, voz, podcast y radio.`,
     '',
     '## Optional',
