@@ -67,7 +67,7 @@ export interface HeadData {
 
 const BRAND_SUFFIX = ` | ${SITE_NAME}`;
 /** Acima disso o Google costuma cortar o título; o nome do site sai antes. */
-export const MAX_TITLE_LENGTH = 65;
+export const MAX_TITLE_LENGTH = 60;
 
 export const composeTitle = (title: string): string => {
   if (title.includes(SITE_NAME)) return title;
@@ -98,8 +98,12 @@ export const organizationNode = (): JsonLdNode => ({
   description: ORGANIZATION_DESCRIPTION,
   email: CONTACT.email,
   telephone: CONTACT.telephone,
+  // Aulas 100% online: só o país, sem endereço de rua.
   address: { '@type': 'PostalAddress', ...ADDRESS },
-  areaServed: { '@type': 'Country', name: 'Venezuela' },
+  areaServed: [
+    { '@type': 'Country', name: 'Venezuela' },
+    { '@type': 'Place', name: 'Latinoamérica' },
+  ],
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'admissions',

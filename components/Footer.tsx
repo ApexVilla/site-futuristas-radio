@@ -1,5 +1,6 @@
 import React, { useSyncExternalStore } from 'react';
 import { Mail, Phone, MapPin, Globe } from 'lucide-react';
+import { COURSE_MODALITY } from '../lib/site';
 import { useRouter, Link } from './Router';
 import { Reveal } from './Reveal';
 import { handleInternalLink } from './sectionNav';
@@ -52,10 +53,10 @@ const Footer: React.FC = () => {
             </Reveal>
           </div>
 
-          {/* Column 2: Contact & Locations (Local SEO value) */}
+          {/* Column 2: Contact. Aulas 100% online: sem sede nem endereço (decisão do dono, 29/10/2026). */}
           <div className="space-y-6">
             <Reveal delay={0.2} variant="fade-up">
-              <h3 className="font-bold text-lg mb-4 text-[#D4AF37] uppercase tracking-wider text-sm">Contacto y Sedes</h3>
+              <h3 className="font-bold text-lg mb-4 text-[#D4AF37] uppercase tracking-wider text-sm">Contacto</h3>
               <ul className="space-y-3 text-sm text-gray-400">
                 <li className="flex items-center gap-3">
                   <Phone className="text-[#D4AF37] shrink-0" size={16} />
@@ -67,11 +68,11 @@ const Footer: React.FC = () => {
                 </li>
                 <li className="flex items-start gap-3">
                   <MapPin className="text-[#D4AF37] shrink-0 mt-1" size={16} />
-                  <span>Sede Central: La Campiña, Caracas. Cabinas equipadas presenciales.</span>
+                  <span>Venezuela</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Globe className="text-[#D4AF37] shrink-0 mt-1" size={16} />
-                  <span>Sedes Académicas: Caracas • Valencia • Maracay • Barquisimeto • Maracaibo • Online.</span>
+                  <span>Clases {COURSE_MODALITY} para Venezuela y toda Latinoamérica.</span>
                 </li>
               </ul>
             </Reveal>

@@ -92,7 +92,7 @@ const About: React.FC = () => {
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-vinotinto/20">
                   <img
                     {...imageProps('/img/about-2.webp', ABOUT_SIZES)}
-                    alt="Estudiante de locución grabando en la cabina de Futuristas de la Radio"
+                    alt="Estudiante de locución con audífonos grabando su voz frente a un micrófono"
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover object-top transform hover:scale-105 transition-transform duration-700 aspect-[3/4]"

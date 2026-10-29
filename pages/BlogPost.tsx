@@ -8,7 +8,8 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { NotFound } from './NotFound';
 import { courseForPost, relatedPostsForPost } from '../lib/related';
 import { formatDateEs } from '../lib/format';
-import { absoluteUrl, DIRECTOR, DIRECTOR_ID, ORGANIZATION_ID, SITE_URL } from '../lib/site';
+import { absoluteUrl, COURSE_MODALITY, DIRECTOR, DIRECTOR_ID, ORGANIZATION_ID, SITE_URL } from '../lib/site';
+import { courseName } from '../lib/courses';
 import { Calendar, User, Clock, BookOpen, MessageCircle } from 'lucide-react';
 
 /** "**negrita**" e links internos "[texto](/ruta)" dentro de um parágrafo. */
@@ -205,7 +206,7 @@ export const BlogPost: React.FC = () => {
                   <h2 className="text-xl font-bold text-white">¿Te ha gustado este contenido educacional?</h2>
                   <p className="text-sm text-gray-400">
                     Si quieres dar el salto profesional, inscríbete hoy y entrena tu voz con profesionales certificados.{' '}
-                    Conoce el <Link to={`/cursos/${recommendedCourse.slug}`} className="text-[#D4AF37] font-semibold hover:underline">Curso de {recommendedCourse.title}</Link>.
+                    Conoce el <Link to={`/cursos/${recommendedCourse.slug}`} className="text-[#D4AF37] font-semibold hover:underline">{courseName(recommendedCourse)}</Link>.
                   </p>
                 </div>
                 <a
@@ -230,17 +231,17 @@ export const BlogPost: React.FC = () => {
                   Curso Relacionado
                 </span>
                 <h2 className="text-2xl font-bold text-white leading-tight">
-                  Conviértete en Experto en {recommendedCourse.title}
+                  {courseName(recommendedCourse)}
                 </h2>
                 <p className="text-gray-300 text-xs md:text-sm leading-relaxed">
-                  Lleva tus habilidades al siguiente nivel con clases presenciales en cabina y asesorías online.
+                  Lleva tus habilidades al siguiente nivel con clases {COURSE_MODALITY}, desde cualquier ciudad de Venezuela o de Latinoamérica.
                 </p>
                 <div className="pt-2">
                   <Link
                     to={`/cursos/${recommendedCourse.slug}`}
                     className={`w-full py-3.5 rounded-full bg-[#D4AF37] hover:bg-[#c49e27] text-[#121316] font-bold text-center block text-sm uppercase tracking-wider transition-colors ${FOCO_ESCURO}`}
                   >
-                    Ver Detalles del Curso<span className="sr-only"> de {recommendedCourse.title}</span>
+                    Ver Detalles del Curso<span className="sr-only">: {courseName(recommendedCourse)}</span>
                   </Link>
                 </div>
               </div>

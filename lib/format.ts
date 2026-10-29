@@ -12,9 +12,3 @@ export const formatDateEs = (isoDate: string): string => {
   if (!month) return isoDate;
   return `${Number(m[3])} de ${month} de ${m[1]}`;
 };
-
-/** Primeiro número de um texto: "12 Semanas" → 12, "48 Horas Académicas" → 48. */
-export const leadingNumber = (text: string | undefined): number | null => {
-  const m = /\d+/.exec(text || '');
-  return m ? Number(m[0]) : null;
-};

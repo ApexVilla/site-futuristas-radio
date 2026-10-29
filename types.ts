@@ -1,27 +1,45 @@
+/** Tema do pensum oficial; `detail` é a observação que a academia põe entre parênteses. */
+export interface PensumItem {
+  title: string;
+  detail?: string;
+}
+
+/**
+ * Curso do catálogo oficial enviado pelo dono em 29/10/2026. Só entra o que a
+ * academia informou: sem preço, duração, horas, número de alunos nem notas
+ * (preço e datas são consultados pelo WhatsApp). Todos os cursos são
+ * comunicados como 100% online (lib/site.ts, COURSE_MODALITY).
+ */
 export interface Course {
   id: string;
+  /** Final da URL /cursos/<slug>. As URLs já indexadas não mudam. */
+  slug: string;
+  /** Nome oficial sem o "Curso de" inicial: a página mostra "Curso de {title}". */
   title: string;
+  /** "Nivel 1" / "Nivel 2" nos cursos que a academia organiza por níveis. */
+  level?: string;
+  /** Resumo do cartão da home e do llms.txt. */
   description: string;
+  /** Parágrafos de "¿De qué se trata el curso?". */
+  about: string[];
+  /** Áreas tiradas do nome oficial, nos cursos cujo pensum ainda não foi enviado. */
+  areas?: string[];
   icon?: string;
   image?: string;
   imageAlt?: string;
-  rating?: number;
-  students?: number;
-  benefits?: string[];
+  /** Pensum oficial. Sem ele, a página oferece enviá-lo pelo WhatsApp. */
+  pensum?: PensumItem[];
   learningOutcomes?: string[];
-  pensum?: string[];
   observations?: string[];
-  price?: number;
-  isPromo?: boolean;
-  duration?: string;
-  modality?: string;
-  hours?: string;
-  certificateType?: string;
-  slug: string;
-  seoKeywords?: string;
-  /** <title> da página do curso (sem o nome do site); até ~37 caracteres. */
+  /** Forma de dictado, só se a academia informou ("Dictado por materias"). */
+  format?: string;
+  /** Requisito para se formar, só se a academia informou. */
+  finalProject?: string;
+  /** Certificação com o nome que a academia usa, só se informada. */
+  certification?: string;
+  /** <title> da página do curso; com o sufixo do site, até 60 caracteres. */
   seoTitle?: string;
-  /** Meta description da página do curso; 120–155 caracteres. */
+  /** Meta description da página do curso; de 120 a 155 caracteres. */
   seoDescription?: string;
 }
 

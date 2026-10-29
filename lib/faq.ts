@@ -2,32 +2,26 @@
 // A mesma lista é exibida em "Preguntas Frecuentes" (components/CommentsSection.tsx)
 // e vira o FAQPage do JSON-LD (pages/Homepage.tsx), como o Google exige.
 //
-// As respostas usam só o que o site já publica: data.ts (pensum, duração,
-// horas, modalidade, preço e certificação de cada curso), o rodapé (sede
-// central e contatos), a seção "¿Para quién?", o texto de formas de pagamento
-// da página de curso e as páginas legais (o formulário só abre o WhatsApp).
-// Afirmações ainda não confirmadas pelo dono ficam de fora (sedes em outras
-// cidades, docentes UCV/LUZ, validez internacional) — ver
-// docs/auditoria-2026-10-28/seo-ia.md.
+// As respostas usam só o que o site publica: o catálogo oficial de 29/10/2026
+// em data.ts (nomes, níveis, pensum do Nivel 1, certificação do curso de
+// oratória), a modalidade 100% online, a seção "¿Para quién?", as formas de
+// pagamento da página de curso e as páginas legais (o formulário só abre o
+// WhatsApp). Preço, duração e horas não são publicados: a resposta manda ao
+// WhatsApp. Afirmações não confirmadas pelo dono ficam de fora (docentes
+// UCV/LUZ, validez internacional) — ver docs/auditoria-2026-10-28/seo-ia.md.
 
 import { courses } from '../data';
 import type { FaqItem } from '../components/CommentList';
-import { CONTACT } from './site';
-import { leadingNumber } from './format';
+import { CONTACT, COURSE_MODALITY } from './site';
+import { courseName } from './courses';
 
 export type { FaqItem };
 
 const listJoin = (items: string[]): string =>
   items.length <= 1 ? items.join('') : `${items.slice(0, -1).join('; ')} y ${items[items.length - 1]}`;
 
-const range = (values: (number | null)[]): [number, number] => {
-  const nums = values.filter((v): v is number => typeof v === 'number');
-  return [Math.min(...nums), Math.max(...nums)];
-};
-
-const [minWeeks, maxWeeks] = range(courses.map(c => leadingNumber(c.duration)));
-const [minHours, maxHours] = range(courses.map(c => leadingNumber(c.hours)));
-const [minPrice, maxPrice] = range(courses.map(c => (typeof c.price === 'number' ? c.price : null)));
+const nivel1 = courses.find(c => c.slug === 'locucion-profesional');
+const certified = courses.filter(c => c.certification);
 
 export const homeFaqs: FaqItem[] = [
   {
@@ -41,14 +35,33 @@ export const homeFaqs: FaqItem[] = [
       'y te enviaremos la información vigente y los pasos de inscripción.',
   },
   {
+    id: 'cursos',
+    topic: 'Cursos',
+    tone: 'blue',
+    question: '¿Qué cursos ofrece la academia?',
+    // Os nomes oficiais já têm "y"; o último item vem depois de "; y" para não ficar ambíguo.
+    answer: `La academia ofrece estos cursos, todos ${COURSE_MODALITY}: ${courses.slice(0, -1).map(courseName).join('; ')}; y ${courseName(courses[courses.length - 1])}.`,
+  },
+  {
     id: 'aprendizaje',
     topic: 'Locución',
     tone: 'blue',
     question: '¿Qué se aprende en un curso de locución?',
     answer:
-      'En el curso de Locución Profesional trabajas la respiración diafragmática y el apoyo vocal, la dicción y la vocalización, ' +
-      'la voz comercial para spots publicitarios e institucionales, la lectura en frío, la improvisación al micrófono y la ética del locutor ' +
-      'con la legislación de medios en Venezuela, con prácticas en cabina y corrección individual de tus audios.',
+      `En el ${nivel1 ? courseName(nivel1) : 'curso de locución'} aprendes locución, oratoria y dicción; a corregir las inadecuaciones léxicas ` +
+      'y a usar conectores al hablar; la improvisación, las identificaciones de la radio y la lectura correcta; periodismo y narración de noticias; ' +
+      'a redactar y grabar spots publicitarios para radio y a producir programas de radio; ética del locutor y legislación de la radio en Venezuela. ' +
+      'Tú realizas las prácticas y el profesor las corrige.',
+  },
+  {
+    id: 'modalidad',
+    topic: 'Modalidad',
+    tone: 'blue',
+    question: '¿Dónde se dictan las clases?',
+    answer:
+      `Las clases son ${COURSE_MODALITY}, así que puedes estudiar desde cualquier ciudad de Venezuela o de Latinoamérica. ` +
+      'En el Nivel 1 recibes en digital la guía de cada materia, audios con la explicación de cada punto y ejemplos grabados por el profesor ' +
+      'Jhonny Gutiérrez, videos explicativos y diapositivas.',
   },
   {
     id: 'duracion',
@@ -56,26 +69,8 @@ export const homeFaqs: FaqItem[] = [
     tone: 'blue',
     question: '¿Cuánto dura la formación?',
     answer:
-      `Depende del programa: entre ${minWeeks} y ${maxWeeks} semanas, de ${minHours} a ${maxHours} horas académicas. ` +
-      `${listJoin(courses.map(c => `${c.title}: ${c.duration?.toLowerCase()} (${c.hours?.toLowerCase()})`))}.`,
-  },
-  {
-    id: 'modalidades',
-    topic: 'Modalidades',
-    tone: 'blue',
-    question: '¿Qué modalidades ofrece la academia?',
-    answer:
-      'Clases presenciales en cabinas equipadas y clases online. ' +
-      `${listJoin(courses.map(c => `${c.title}: ${c.modality?.toLowerCase()}`))}.`,
-  },
-  {
-    id: 'sedes',
-    topic: 'Sedes',
-    tone: 'blue',
-    question: '¿Dónde se dictan las clases?',
-    answer:
-      'Según el curso, de forma presencial u online. La sede central está en La Campiña, Caracas, con cabinas de grabación equipadas. ' +
-      'Confirma por WhatsApp la disponibilidad presencial en tu ciudad.',
+      'La duración, los horarios y las próximas fechas de cada curso te los confirmamos por WhatsApp. ' +
+      'El Nivel 1 se dicta por materias y termina con un proyecto final de 2 asignaciones que el alumno realiza y entrega para graduarse.',
   },
   {
     id: 'inversion',
@@ -83,9 +78,8 @@ export const homeFaqs: FaqItem[] = [
     tone: 'yellow',
     question: '¿Cuánto cuesta un curso?',
     answer:
-      `La inversión publicada va de ${minPrice} a ${maxPrice} USD según el programa: ` +
-      `${listJoin(courses.map(c => `${c.title}, ${c.price} USD`))}. ` +
-      'Los precios publicados son referenciales: el monto final se confirma al inscribirte.',
+      `El precio de cada curso y las próximas fechas te los enviamos por WhatsApp (${CONTACT.whatsappDisplay}): ` +
+      'escríbenos con el nombre del curso que te interesa.',
   },
   {
     id: 'pagos',
@@ -100,8 +94,9 @@ export const homeFaqs: FaqItem[] = [
     tone: 'orange',
     question: '¿Los cursos otorgan certificado?',
     answer:
-      'Sí. Cada programa indica su certificación al culminar: ' +
-      `${listJoin(courses.map(c => `${c.title}, ${c.certificateType}`))}.`,
+      `${listJoin(certified.map(c => `El ${courseName(c)} otorga ${c.certification}`))}. ` +
+      'En el Nivel 1, para graduarte realizas y entregas 2 asignaciones como proyecto final. ' +
+      'Te confirmamos por WhatsApp la certificación de cada curso.',
   },
   {
     id: 'edad',

@@ -2,6 +2,8 @@ import React, { createContext, useContext, useEffect } from 'react';
 import { useRouter } from './Router';
 import { buildHead, HeadData, HeadInput, HeadTag, JsonLdNode } from '../lib/head';
 import { absoluteUrl, ORGANIZATION_ID, SITE_NAME, SITE_URL } from '../lib/site';
+import { courseName } from '../lib/courses';
+import type { Course } from '../types';
 
 export type { BreadcrumbItem } from '../lib/head';
 
@@ -87,47 +89,20 @@ export const SEO: React.FC<SEOProps> = (props) => {
 
 // Helpers to build schemas easily
 
-const COURSE_MODES: [RegExp, string][] = [
-  [/semipresencial/i, 'Blended'],
-  [/(^|[^i])presencial/i, 'Onsite'],
-  [/online/i, 'Online'],
-];
-
-/** "Presencial / Online" → ["Onsite", "Online"]. */
-export const courseModes = (modality?: string): string[] => {
-  const modes = COURSE_MODES.filter(([re]) => re.test(modality || '')).map(([, mode]) => mode);
-  return modes.length ? modes : ['Onsite'];
-};
-
-const hoursToIso = (hours?: string): string | undefined => {
-  const n = /\d+/.exec(hours || '')?.[0];
-  return n ? `PT${n}H` : undefined;
-};
-
-const weeksToIso = (duration?: string): string | undefined => {
-  const n = /\d+/.exec(duration || '')?.[0];
-  return n && /semana/i.test(duration || '') ? `P${n}W` : undefined;
-};
-
-export const buildCourseSchema = (course: {
-  title: string;
-  description: string;
-  slug: string;
-  price?: number;
-  duration?: string;
-  hours?: string;
-  modality?: string;
-  image?: string;
-  pensum?: string[];
-  learningOutcomes?: string[];
-}): JsonLdNode => {
+/**
+ * Course do JSON-LD a partir de data.ts. Sem preço publicado não há Offer, e
+ * sem duração/horas não há timeRequired nem courseWorkload (nada inventado).
+ * Todos os cursos são 100% online: uma CourseInstance com courseMode "online"
+ * e sem local físico.
+ */
+export const buildCourseSchema = (course: Course): JsonLdNode => {
   const url = `${SITE_URL}/cursos/${course.slug}`;
-  const workload = hoursToIso(course.hours);
+  const teaches = course.learningOutcomes?.length ? course.learningOutcomes : course.areas;
   return {
     '@context': 'https://schema.org',
     '@type': 'Course',
     '@id': `${url}#course`,
-    name: `Curso de ${course.title}`,
+    name: courseName(course),
     description: course.description,
     url,
     inLanguage: 'es',
@@ -138,37 +113,19 @@ export const buildCourseSchema = (course: {
       name: SITE_NAME,
       sameAs: `${SITE_URL}/`,
     },
-    ...(course.learningOutcomes?.length ? { teaches: course.learningOutcomes } : {}),
+    ...(course.level ? { educationalLevel: course.level } : {}),
+    ...(teaches?.length ? { teaches } : {}),
     ...(course.pensum?.length
-      ? { syllabusSections: course.pensum.map(name => ({ '@type': 'Syllabus', name })) }
-      : {}),
-    ...(weeksToIso(course.duration) ? { timeRequired: weeksToIso(course.duration) } : {}),
-    // Preço publicado em data.ts. Sem preço, não há Offer (nada inventado).
-    ...(typeof course.price === 'number'
       ? {
-          offers: {
-            '@type': 'Offer',
-            price: String(course.price),
-            priceCurrency: 'USD',
-            category: 'Paid',
-            url,
-          },
+          syllabusSections: course.pensum.map(item => ({
+            '@type': 'Syllabus',
+            name: item.title,
+            ...(item.detail ? { description: item.detail } : {}),
+          })),
         }
       : {}),
-    hasCourseInstance: courseModes(course.modality).map(mode => ({
-      '@type': 'CourseInstance',
-      courseMode: mode,
-      ...(workload ? { courseWorkload: workload } : {}),
-      ...(mode === 'Onsite'
-        ? {
-            location: {
-              '@type': 'Place',
-              name: 'Sede central La Campiña',
-              address: { '@type': 'PostalAddress', addressLocality: 'Caracas', addressCountry: 'VE' },
-            },
-          }
-        : {}),
-    })),
+    ...(course.certification ? { educationalCredentialAwarded: course.certification } : {}),
+    hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'online' }],
   };
 };
 

@@ -1,7 +1,7 @@
 // Datos de contacto y rutas usados por las páginas legales, el aviso de
 // cookies y el formulario de mensajes. Solo datos que ya publica el sitio.
 
-export const LEGAL_LAST_UPDATED = '28 de octubre de 2026';
+export const LEGAL_LAST_UPDATED = '29 de octubre de 2026';
 
 export const SITE_NAME = 'Futuristas de la Radio';
 export const SITE_URL = 'https://futuristasdelaradio.com';

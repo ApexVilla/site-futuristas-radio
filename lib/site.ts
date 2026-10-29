@@ -1,8 +1,10 @@
 // Dados institucionais usados em metadados, JSON-LD, llms.txt e security.txt.
 // Só entram aqui fatos que o site já publica e que o dono confirmou ou que
 // constam como contato oficial. Afirmações ainda não confirmadas (anos de
-// trajetória, sedes fora de Caracas, número de alunos, avaliações, vínculos
-// com UCV/LUZ) ficam de fora de propósito — ver docs/auditoria-2026-10-28/seo-ia.md.
+// trajetória, número de alunos, avaliações, vínculos com UCV/LUZ) ficam de
+// fora de propósito — ver docs/auditoria-2026-10-28/seo-ia.md. Desde
+// 29/10/2026 os cursos são comunicados como 100% online, sem sede nem
+// endereço de rua (docs/atualizacao-cursos-2026-10-29/README.md).
 
 export const SITE_URL = 'https://futuristasdelaradio.com';
 export const SITE_NAME = 'Futuristas de la Radio';
@@ -23,13 +25,13 @@ export const CONTACT = {
   instagramUrl: 'https://www.instagram.com/futuristasdelaradio',
 };
 
-/** Endereço visível no rodapé: "Sede Central: La Campiña, Caracas". */
+/** Só o país: as aulas são online e o site não publica endereço de rua. */
 export const ADDRESS = {
-  streetAddress: 'La Campiña',
-  addressLocality: 'Caracas',
-  addressRegion: 'Distrito Capital',
   addressCountry: 'VE',
 };
+
+/** Modalidade de todos os cursos, por decisão do dono (29/10/2026). */
+export const COURSE_MODALITY = '100% online';
 
 /** Diretor acadêmico, apenas com o que a seção "Dirección Académica" mostra. */
 export const DIRECTOR = {
@@ -46,7 +48,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const DIRECTOR_ID = `${SITE_URL}/#director`;
 
 export const ORGANIZATION_DESCRIPTION =
-  'Academia de locución en Caracas, Venezuela, con cursos presenciales y online de locución profesional, oratoria, producción radial, podcast y comunicación digital.';
+  'Academia de locución venezolana con cursos 100% online de locución, dicción, oratoria y conferencia, producción para radio, publicidad, redacción, periodismo y podcast, para estudiantes de Venezuela y Latinoamérica.';
 
 /** Converte caminho do site ("/x") em URL absoluta; a raiz fica "https://…/". */
 export const absoluteUrl = (pathOrUrl: string): string => {

@@ -6,22 +6,39 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { NotFound } from './NotFound';
 import { postsForCourse } from '../lib/related';
 import { formatDateEs } from '../lib/format';
-import { whatsappLink } from '../lib/site';
+import { COURSE_MODALITY } from '../lib/site';
+import { courseName, coursePriceLink, coursePensumLink, courseEnrollLink } from '../lib/courses';
 import { m } from 'framer-motion';
 import { FOCO_ESCURO } from '../components/foco';
 import {
   Calendar,
-  Clock,
-  MapPin,
+  Globe,
+  Layers,
+  ClipboardCheck,
   Award,
   MessageCircle,
   CheckCircle,
   ChevronRight,
   BookOpen,
-  Star
+  type LucideIcon
 } from 'lucide-react';
 
 type Aba = 'info' | 'pensum' | 'outcomes';
+
+interface Dado {
+  label: string;
+  icon: LucideIcon;
+  value: React.ReactNode;
+  destaque?: boolean;
+}
+
+// Quantidade de dados por curso varia (2 a 4): a grade acompanha, sem células vazias.
+const GRADE_DADOS: Record<number, string> = {
+  1: 'grid-cols-1',
+  2: 'grid-cols-2',
+  3: 'grid-cols-1 sm:grid-cols-3',
+  4: 'grid-cols-2 sm:grid-cols-4',
+};
 
 export const CourseDetail: React.FC = () => {
   const { slug } = useParams('/cursos/:slug');
@@ -33,26 +50,37 @@ export const CourseDetail: React.FC = () => {
     return <NotFound />;
   }
 
-  // Pre-configured WhatsApp redirection link
-  const encodedText = encodeURIComponent(`Hola! Estoy interesado en el ${course.title}. Me gustaría recibir detalles sobre fechas de inicio, horarios y modalidades de inscripción.`);
-  const whatsappUrl = `https://wa.me/584121110878?text=${encodedText}`;
+  // Preço, datas e pensum (quando não publicado) vão pelo WhatsApp oficial, com o curso na mensagem.
+  const whatsappUrl = courseEnrollLink(course);
+  const priceUrl = coursePriceLink(course);
+  const pensumUrl = coursePensumLink(course);
+  const temPensum = !!course.pensum?.length;
 
-  // Fechas e horarios não estão publicados: o CTA pede ao WhatsApp, com o curso na mensagem.
-  const datesUrl = whatsappLink(`Hola! Quisiera consultar las próximas fechas de inicio y los horarios del Curso de ${course.title}.`);
+  const courseSchema = buildCourseSchema(course);
 
-  // Build Course schema for SEO
-  const courseSchema = buildCourseSchema({
-    title: course.title,
-    description: course.description,
-    slug: course.slug,
-    price: course.price,
-    duration: course.duration,
-    hours: course.hours,
-    modality: course.modality,
-    image: course.image,
-    pensum: course.pensum,
-    learningOutcomes: course.learningOutcomes,
-  });
+  const dados: Dado[] = [
+    ...(course.level ? [{ label: 'Nivel', icon: Layers, value: course.level }] : []),
+    { label: 'Modalidad', icon: Globe, value: COURSE_MODALITY },
+    ...(course.format ? [{ label: 'Formato', icon: BookOpen, value: course.format }] : []),
+    ...(course.finalProject ? [{ label: 'Proyecto final', icon: ClipboardCheck, value: course.finalProject }] : []),
+    ...(course.certification ? [{ label: 'Certificación', icon: Award, value: course.certification, destaque: true }] : []),
+    ...(!temPensum
+      ? [{
+          label: 'Pensum',
+          icon: MessageCircle,
+          value: (
+            <a
+              href={pensumUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-block py-2 -my-2 text-[#D4AF37] hover:underline rounded-sm ${FOCO_ESCURO}`}
+            >
+              Pídelo por WhatsApp
+            </a>
+          ),
+        }]
+      : []),
+  ];
 
   const breadcrumbs = [
     { name: 'Inicio', path: '/' },
@@ -65,7 +93,7 @@ export const CourseDetail: React.FC = () => {
   const tabs: { id: Aba; label: string; className: string; content: React.ReactNode }[] = [
     {
       id: 'info',
-      label: 'Información y Beneficios',
+      label: 'Información del Curso',
       className: 'space-y-8',
       content: (
         <>
@@ -73,22 +101,26 @@ export const CourseDetail: React.FC = () => {
             <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
               <BookOpen className="w-6 h-6 text-[#D4AF37]" aria-hidden="true" /> ¿De qué se trata el curso?
             </h2>
-            <p className="text-gray-400 leading-relaxed">
-              Este programa está cuidadosamente estructurado para brindar herramientas de aplicación inmediata. Creemos que la comunicación efectiva se aprende haciendo, por lo que el plan de estudio combina teoría indispensable con prácticas intensivas.
-            </p>
+            <div className="space-y-4">
+              {course.about.map((parrafo, i) => (
+                <p key={i} className="text-gray-400 leading-relaxed">{parrafo}</p>
+              ))}
+            </div>
           </div>
 
-          <div>
-            <h2 className="text-2xl font-bold text-white mb-4">Beneficios de Estudiar en la Academia</h2>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {course.benefits?.map((benefit, i) => (
-                <li key={i} className="flex gap-3 bg-[#1C1D21]/40 p-4 rounded-xl border border-white/5">
-                  <CheckCircle className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span className="text-gray-300 text-sm leading-relaxed">{benefit}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {course.areas && course.areas.length > 0 && (
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-4">Áreas del curso</h2>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {course.areas.map((area, i) => (
+                  <li key={i} className="flex gap-3 bg-[#1C1D21]/40 p-4 rounded-xl border border-white/5">
+                    <CheckCircle className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span className="text-gray-300 text-sm leading-relaxed">{area}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {course.observations && course.observations.length > 0 && (
             <div className="bg-[#800020]/15 p-6 rounded-2xl border border-[#800020]/25">
@@ -110,46 +142,70 @@ export const CourseDetail: React.FC = () => {
       id: 'pensum',
       label: 'Contenido Académico (Pensum)',
       className: 'space-y-6',
-      content: (
+      content: course.pensum?.length ? (
         <div>
-          <h2 className="text-2xl font-bold text-white mb-2">Estructura del Plan de Estudios</h2>
-          <p className="text-gray-400 text-sm mb-6">Detalle temático semana a semana de nuestras horas teóricas y prácticas en cabina.</p>
+          <h2 className="text-2xl font-bold text-white mb-2">Aprenderás</h2>
+          <p className="text-gray-400 text-sm mb-6">
+            Pensum oficial del curso{course.format ? `, ${course.format.toLowerCase()}` : ''}. Las prácticas las realiza el alumno y las corrige el profesor.
+          </p>
 
           <ol className="space-y-3">
-            {course.pensum?.map((item, i) => (
+            {course.pensum.map((item, i) => (
               <li key={i} className="flex items-center gap-4 bg-[#1C1D21]/60 p-4 rounded-xl border border-white/5 hover:border-white/10 transition-colors">
                 <div aria-hidden="true" className="bg-[#D4AF37]/10 w-8 h-8 rounded-lg flex items-center justify-center font-bold text-[#D4AF37] text-sm shrink-0">
                   {i + 1}
                 </div>
-                <span className="text-gray-200 text-sm md:text-base font-semibold">{item}</span>
+                <span className="text-gray-200 text-sm md:text-base font-semibold">
+                  {item.title}
+                  {item.detail && <span className="block text-gray-400 text-xs md:text-sm font-normal mt-1">{item.detail}</span>}
+                </span>
               </li>
             ))}
           </ol>
         </div>
-      ),
-    },
-    {
-      id: 'outcomes',
-      label: '¿Qué vas a Lograr?',
-      className: 'space-y-6',
-      content: (
-        <div>
-          <h2 className="text-2xl font-bold text-white mb-4">Resultados Académicos Garantizados</h2>
-          <p className="text-gray-400 mb-6">Al graduarte de este diplomado formativo, habrás adquirido destrezas técnicas concretas que marcan la diferencia en el mercado laboral:</p>
-
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {course.learningOutcomes?.map((outcome, i) => (
-              <li key={i} className="flex gap-3 bg-[#1C1D21]/40 p-5 rounded-2xl border border-white/5">
-                <div aria-hidden="true" className="bg-[#D4AF37]/20 w-8 h-8 rounded-full flex items-center justify-center shrink-0">
-                  <ChevronRight className="w-5 h-5 text-[#D4AF37]" />
-                </div>
-                <span className="text-gray-300 text-sm md:text-base leading-relaxed">{outcome}</span>
-              </li>
-            ))}
-          </ul>
+      ) : (
+        // Sem pensum oficial publicado: nada inventado, o pensum vai pelo WhatsApp.
+        <div className="bg-[#800020]/15 p-6 md:p-8 rounded-2xl border border-[#800020]/25 space-y-4">
+          <h2 className="text-2xl font-bold text-white">El pensum completo te lo enviamos por WhatsApp</h2>
+          <p className="text-gray-300 text-sm md:text-base leading-relaxed">
+            Escríbenos y te enviamos los temas del {courseName(course)}, junto con el precio y las próximas fechas de inicio.
+          </p>
+          <a
+            href={pensumUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-[#121316] font-bold transition-all text-sm uppercase tracking-wider items-center gap-2 shadow-lg ${FOCO_ESCURO}`}
+          >
+            <MessageCircle className="w-4 h-4 fill-current shrink-0" aria-hidden="true" />
+            <span>Pedir el pensum por WhatsApp</span>
+          </a>
         </div>
       ),
     },
+    ...(course.learningOutcomes?.length
+      ? [{
+          id: 'outcomes' as Aba,
+          label: '¿Qué vas a Lograr?',
+          className: 'space-y-6',
+          content: (
+            <div>
+              <h2 className="text-2xl font-bold text-white mb-4">Resultados Académicos Garantizados</h2>
+              <p className="text-gray-400 mb-6">Al graduarte de este diplomado formativo, habrás adquirido destrezas técnicas concretas que marcan la diferencia en el mercado laboral:</p>
+
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {course.learningOutcomes.map((outcome, i) => (
+                  <li key={i} className="flex gap-3 bg-[#1C1D21]/40 p-5 rounded-2xl border border-white/5">
+                    <div aria-hidden="true" className="bg-[#D4AF37]/20 w-8 h-8 rounded-full flex items-center justify-center shrink-0">
+                      <ChevronRight className="w-5 h-5 text-[#D4AF37]" />
+                    </div>
+                    <span className="text-gray-300 text-sm md:text-base leading-relaxed">{outcome}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ),
+        }]
+      : []),
   ];
 
   // Abas no padrão WAI-ARIA: setas/Home/End movem o foco e ativam a aba; só a aba ativa
@@ -172,7 +228,7 @@ export const CourseDetail: React.FC = () => {
   return (
     <>
       <SEO
-        title={course.seoTitle || `Curso de ${course.title}`}
+        title={course.seoTitle || courseName(course)}
         description={course.seoDescription || course.description}
         schemaJson={courseSchema}
         breadcrumbs={breadcrumbs}
@@ -198,7 +254,7 @@ export const CourseDetail: React.FC = () => {
 
               <div>
                 <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#800020]/30 text-[#D4AF37] border border-[#D4AF37]/20 inline-block mb-4">
-                  Programa Académico Certificado
+                  {course.level ? `${course.level} · ` : ''}Curso {COURSE_MODALITY}
                 </span>
                 <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
                   Curso de <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#FFF] to-[#D4AF37]">{course.title}</span>
@@ -207,33 +263,17 @@ export const CourseDetail: React.FC = () => {
                   {course.description}
                 </p>
 
-                {/* Course fast facts grid. Rótulos em text-gray-400 (já usado no site): o gray-500
-                    a 12 px tinha contraste ~3,6:1. */}
-                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-[#1C1D21]/80 backdrop-blur-md p-6 rounded-2xl border border-white/5 shadow-lg">
-                  <div className="flex flex-col">
-                    <dt className="text-gray-400 text-xs uppercase font-semibold flex items-center gap-1 mb-1">
-                      <Clock className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" /> Duración
-                    </dt>
-                    <dd className="font-bold text-white text-sm sm:text-base">{course.duration || '8 Semanas'}</dd>
-                  </div>
-                  <div className="flex flex-col">
-                    <dt className="text-gray-400 text-xs uppercase font-semibold flex items-center gap-1 mb-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" /> Modalidad
-                    </dt>
-                    <dd className="font-bold text-white text-sm sm:text-base">{course.modality || 'Presencial'}</dd>
-                  </div>
-                  <div className="flex flex-col">
-                    <dt className="text-gray-400 text-xs uppercase font-semibold flex items-center gap-1 mb-1">
-                      <Calendar className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" /> Horas
-                    </dt>
-                    <dd className="font-bold text-white text-sm sm:text-base">{course.hours || '32 Horas'}</dd>
-                  </div>
-                  <div className="flex flex-col">
-                    <dt className="text-gray-400 text-xs uppercase font-semibold flex items-center gap-1 mb-1">
-                      <Award className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" /> Certificación
-                    </dt>
-                    <dd className="font-bold text-[#D4AF37] text-xs sm:text-sm">{course.certificateType || 'Avalado'}</dd>
-                  </div>
+                {/* Dados do curso: só o que a academia informou (sem duração, horas nem preço).
+                    Rótulos em text-gray-400 (já usado no site): o gray-500 a 12 px tinha contraste ~3,6:1. */}
+                <dl className={`grid ${GRADE_DADOS[dados.length] || GRADE_DADOS[4]} gap-4 bg-[#1C1D21]/80 backdrop-blur-md p-6 rounded-2xl border border-white/5 shadow-lg`}>
+                  {dados.map(({ label, icon: Icone, value, destaque }) => (
+                    <div key={label} className="flex flex-col">
+                      <dt className="text-gray-400 text-xs uppercase font-semibold flex items-center gap-1 mb-1">
+                        <Icone className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" /> {label}
+                      </dt>
+                      <dd className={destaque ? 'font-bold text-[#D4AF37] text-xs sm:text-sm' : 'font-bold text-white text-sm sm:text-base'}>{value}</dd>
+                    </div>
+                  ))}
                 </dl>
               </div>
 
@@ -328,48 +368,32 @@ export const CourseDetail: React.FC = () => {
             <aside aria-label="Inscripción">
               <div className="bg-[#1C1D21]/95 backdrop-blur-md p-8 rounded-3xl border border-[#D4AF37]/20 shadow-2xl sticky top-28 space-y-6">
 
-                {/* Course Header inside card */}
+                {/* Course Header inside card. Sem nota nem número de alunos (não confirmados). */}
                 <div>
                   <p className="text-2xl font-bold text-white mb-2">{course.title}</p>
                   <div className="flex items-center gap-2">
                     <div className="flex items-center text-[#D4AF37]">
-                      <Star className="w-4 h-4 fill-current" aria-hidden="true" />
-                      <span className="ml-1 text-sm font-bold text-white"><span className="sr-only">Valoración: </span>{course.rating || '5.0'}</span>
+                      <Globe className="w-4 h-4" aria-hidden="true" />
+                      <span className="ml-1 text-sm font-bold text-white">{course.level ? `${course.level} · ` : ''}Curso {COURSE_MODALITY}</span>
                     </div>
-                    <span className="text-gray-400 text-xs">({course.students}+ graduados)</span>
                   </div>
                 </div>
 
+                {/* No lugar do preço: preço e datas não são publicados e vão pelo WhatsApp. */}
                 <div className="border-t border-white/10 pt-6">
-                  {/* flex-wrap: em 360 px "Inversión Total:" + preço não cabiam na mesma linha. */}
-                  <div className="flex flex-wrap items-baseline gap-x-2 mb-2">
-                    <span className="text-gray-400 text-sm">Inversión Total:</span>
-                    <span className="text-4xl font-extrabold text-white">${course.price} USD</span>
-                  </div>
-                  <p className="text-gray-400 text-xs">Aceptamos transferencias nacionales, divisas en efectivo, Pago Móvil, Binance Pay y Zelle.</p>
-                </div>
-
-                {/* Fechas e horarios não publicados: estado claro + WhatsApp com o curso na mensagem */}
-                <div className="bg-[#121316]/60 p-4 rounded-xl border border-white/5">
-                  <span className="text-gray-400 text-xs uppercase font-semibold flex items-center gap-1 mb-1">
-                    <Calendar className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" /> Próximo inicio
+                  <span className="text-gray-400 text-sm flex items-center gap-1 mb-3">
+                    <Calendar className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" /> Inversión y próximo inicio
                   </span>
                   <a
-                    href={datesUrl}
+                    href={priceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-block py-2 -my-2 font-bold text-[#D4AF37] text-sm hover:underline rounded-sm ${FOCO_ESCURO}`}
+                    className={`w-full py-3.5 px-4 rounded-full bg-[#D4AF37] hover:bg-[#c49e27] text-[#121316] font-bold text-center block text-sm uppercase tracking-wider transition-colors mb-3 ${FOCO_ESCURO}`}
                   >
-                    Consultar próximas fechas
+                    Consulta precio y próximas fechas
                   </a>
+                  <p className="text-gray-400 text-xs">Aceptamos transferencias nacionales, divisas en efectivo, Pago Móvil, Binance Pay y Zelle.</p>
                 </div>
-
-                {course.isPromo && (
-                  <div className="bg-[#800020]/20 border border-[#800020]/45 p-4 rounded-xl text-center">
-                    <p className="text-[#D4AF37] text-xs font-bold uppercase tracking-wider">¡Descuento de Temporada Activo!</p>
-                    <p className="text-gray-300 text-xs mt-1">Pregunta por nuestro plan especial de cuotas semanales de pago sin intereses.</p>
-                  </div>
-                )}
 
                 <div className="space-y-4 pt-2">
                   <a
@@ -386,6 +410,10 @@ export const CourseDetail: React.FC = () => {
 
                 {/* Additional trust cues */}
                 <ul className="border-t border-white/5 pt-6 space-y-3">
+                  <li className="flex items-center gap-3 text-gray-400 text-xs">
+                    <CheckCircle className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+                    <span>Clases {COURSE_MODALITY}</span>
+                  </li>
                   <li className="flex items-center gap-3 text-gray-400 text-xs">
                     <CheckCircle className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
                     <span>Clases 100% prácticas</span>

@@ -1,0 +1,16 @@
+--- a/nginx/default.conf
++++ b/nginx/default.conf
+@@ -40,6 +40,13 @@
+     # /.alguma-coisa/x.png antes de um deny posto no fim.
+     location ~ /\.(?!well-known/) { deny all; }
+ 
++    # Curso removido do catalogo em 29/10/2026 ("Comunicacion y Contenido
++    # Digital"): a URL ja indexada vai para o curso mais proximo, Podcast para
++    # Redes Sociales. location exata tem prioridade sobre as regex; a forma com
++    # barra final tambem vai direto, sem dois 301 seguidos.
++    location = /cursos/comunicacion-digital  { return 301 /cursos/podcast; }
++    location = /cursos/comunicacion-digital/ { return 301 /cursos/podcast; }
++
+     # URL com barra final (/blog/) -> forma canonica sem barra (/blog), igual a
+     # <link rel="canonical"> das paginas. A raiz "/" nao casa.
+     location ~ ^(?<futuristas_sem_barra>/.+?)/+$ {

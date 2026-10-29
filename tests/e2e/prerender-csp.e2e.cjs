@@ -13,6 +13,8 @@
 // estilos pré-renderizados sem mudança visual, H1/título/canônica, overflow.
 // Fluxos: navegação SPA, botão voltar, links /#seção vindos de outras páginas,
 // abas do curso, FAQ, menu mobile, 404, barra final. Opcional: Trusted Types.
+// Fora do navegador: 301 de /cursos/comunicacion-digital (curso removido em
+// 29/10/2026) para /cursos/podcast, servido pelo vhost.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -113,8 +115,17 @@ const collect = (page) => page.evaluate(() => (window.__csp || []).splice(0));
   const sitemap = await fetchText(`${ORIGIN}/sitemap.xml`);
   const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   const extra = ['/cursos/curso-inexistente', '/blog/articulo-inexistente', '/pagina-que-no-existe'];
+  // Redirects de URLs antigas, direto na origem (o navegador do teste segue redirects
+  // dentro da interceptação e não veria o 301).
+  const redirects = [];
+  for (const [de, para] of [['/cursos/comunicacion-digital', '/cursos/podcast'], ['/cursos/comunicacion-digital/', '/cursos/podcast']]) {
+    const r = await fetch(ORIGIN + de, { redirect: 'manual' });
+    const destino = r.headers.get('location');
+    const final = destino ? await fetch(new URL(destino, ORIGIN + de), { redirect: 'manual' }) : null;
+    redirects.push({ de, status: r.status, location: destino, statusFinal: final && final.status, ok: r.status === 301 && destino === para && final && final.status === 200 });
+  }
   const browser = await chromium.launch({ chromiumSandbox: false });
-  const result = { em: new Date().toISOString(), origem: ORIGIN, trustedTypes: TRUSTED_TYPES, versao: browser.version(), viewports: [] };
+  const result = { em: new Date().toISOString(), origem: ORIGIN, trustedTypes: TRUSTED_TYPES, versao: browser.version(), redirects, viewports: [] };
 
   for (const vp of VIEWPORTS) {
     const context = await browser.newContext({ viewport: vp.viewport, isMobile: vp.isMobile, hasTouch: vp.hasTouch, deviceScaleFactor: vp.deviceScaleFactor, locale: 'es-VE', serviceWorkers: 'block' });
@@ -267,7 +278,7 @@ const collect = (page) => page.evaluate(() => (window.__csp || []).splice(0));
 
     await flow('abas-do-curso', async () => {
       await page.goto(BASE + '/cursos/locucion-profesional', { waitUntil: 'load' });
-      for (const [aba, painel] of [['Contenido Académico (Pensum)', 'panel-pensum'], ['¿Qué vas a Lograr?', 'panel-outcomes'], ['Información y Beneficios', 'panel-info']]) {
+      for (const [aba, painel] of [['Contenido Académico (Pensum)', 'panel-pensum'], ['¿Qué vas a Lograr?', 'panel-outcomes'], ['Información del Curso', 'panel-info']]) {
         await page.getByRole('tab', { name: aba }).click();
         await page.waitForTimeout(300);
         const vis = await page.evaluate((id) => !document.getElementById(id).hidden && document.getElementById(id).getBoundingClientRect().height > 0, painel);
@@ -329,6 +340,10 @@ const collect = (page) => page.evaluate(() => (window.__csp || []).splice(0));
 
   fs.writeFileSync(path.join(OUT, `e2e-prerender${TRUSTED_TYPES ? '-trusted-types' : ''}.json`), JSON.stringify(result, null, 2));
   let falhas = 0;
+  for (const r of redirects) {
+    console.log(`redirect ${r.de} → ${r.status} ${r.location || '-'} → ${r.statusFinal ?? '-'} ${r.ok ? 'ok' : 'FALHOU'}`);
+    if (!r.ok) falhas++;
+  }
   for (const v of result.viewports) {
     const ruins = v.rotas.filter((x) => {
       const esperado404 = !routes.includes(x.rota);

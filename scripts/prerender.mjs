@@ -148,18 +148,29 @@ const llmsHeader = (ssr) => {
     '',
     `> ${site.ORGANIZATION_DESCRIPTION} Dirección académica: ${site.DIRECTOR.displayName}.`,
     '',
-    `Datos tomados del sitio oficial ${site.SITE_URL}/. Los precios están en dólares estadounidenses (USD), tal como se publican en cada página de curso. Las fechas de inicio y los horarios no se publican: se consultan por WhatsApp.`,
+    `Datos tomados del sitio oficial ${site.SITE_URL}/. Los precios, las fechas de inicio y los horarios no se publican en el sitio: se consultan por WhatsApp.`,
     '',
-    `- Sede central: ${site.ADDRESS.streetAddress}, ${site.ADDRESS.addressLocality}, Venezuela. También hay clases online.`,
+    `- Modalidad: cursos ${site.COURSE_MODALITY}, para estudiantes de Venezuela y Latinoamérica.`,
     `- Inscripciones e información: WhatsApp ${site.CONTACT.whatsappDisplay} (${site.CONTACT.whatsappUrl}) y correo ${site.CONTACT.email}.`,
     `- Instagram: ${site.CONTACT.instagramUrl}`,
     '',
   ];
 };
 
-const courseFacts = (c) =>
-  [c.duration && `Duración: ${c.duration.toLowerCase()}`, c.hours && `${c.hours.toLowerCase()}`, c.modality && `modalidad ${c.modality.toLowerCase()}`, typeof c.price === 'number' && `inversión ${c.price} USD`]
-    .filter(Boolean).join(', ');
+// Só o que a academia informou: nível, modalidade, forma de dictado, projeto
+// final e certificação. Preço, duração e horas não são publicados.
+const courseName = (c) => `Curso de ${c.title}${c.level ? ` (${c.level})` : ''}`;
+const courseFacts = (c, modality) => {
+  const facts = [
+    c.level,
+    `modalidad ${modality}`,
+    c.format && c.format.toLowerCase(),
+    c.finalProject && `proyecto final: ${c.finalProject}`,
+    c.certification,
+  ].filter(Boolean).join(', ');
+  const pensum = c.pensum?.length ? '' : ' Pensum, precio y fechas por WhatsApp.';
+  return `${facts.charAt(0).toUpperCase()}${facts.slice(1)}.${pensum}`;
+};
 
 const llmsTxt = (ssr, legalPages) => {
   const url = (p) => `${ssr.site.SITE_URL}${p}`;
@@ -167,7 +178,7 @@ const llmsTxt = (ssr, legalPages) => {
     ...llmsHeader(ssr),
     '## Cursos',
     '',
-    ...ssr.courses.map((c) => `- [Curso de ${c.title}](${url(`/cursos/${c.slug}`)}): ${oneLine(c.description)} ${courseFacts(c)}.`),
+    ...ssr.courses.map((c) => `- [${courseName(c)}](${url(`/cursos/${c.slug}`)}): ${oneLine(c.description)} ${courseFacts(c, ssr.site.COURSE_MODALITY)}`),
     '',
     '## Blog',
     '',
@@ -180,7 +191,7 @@ const llmsTxt = (ssr, legalPages) => {
     '',
     '## Optional',
     '',
-    `- [Contenido completo](${url('/llms-full.txt')}): pensum y resultados de cada curso, preguntas frecuentes y el texto completo de los artículos.`,
+    `- [Contenido completo](${url('/llms-full.txt')}): descripción de cada curso, pensum publicado, preguntas frecuentes y el texto completo de los artículos.`,
     `- [Mapa del sitio](${url('/sitemap.xml')}): todas las páginas indexables.`,
     ...legalPages.map((l) => `- [${l.title}](${url(l.path)})`),
     '',
@@ -191,9 +202,11 @@ const llmsFullTxt = (ssr) => {
   const url = (p) => `${ssr.site.SITE_URL}${p}`;
   const lines = [...llmsHeader(ssr), '## Cursos', ''];
   for (const c of ssr.courses) {
-    lines.push(`### Curso de ${c.title}`, '', `URL: ${url(`/cursos/${c.slug}`)}`, '', oneLine(c.description), '', `${courseFacts(c)}.`, '');
-    if (c.pensum?.length) lines.push('Contenido académico (pensum):', '', ...c.pensum.map((x, i) => `${i + 1}. ${x}`), '');
+    lines.push(`### ${courseName(c)}`, '', `URL: ${url(`/cursos/${c.slug}`)}`, '', oneLine(c.description), '', ...c.about.map(oneLine).flatMap((x) => [x, '']), courseFacts(c, ssr.site.COURSE_MODALITY), '');
+    if (c.areas?.length) lines.push('Áreas del curso:', '', ...c.areas.map((x) => `- ${x}`), '');
+    if (c.pensum?.length) lines.push('Pensum oficial (Aprenderás):', '', ...c.pensum.map((x, i) => `${i + 1}. ${x.title}${x.detail ? ` (${x.detail})` : ''}`), '');
     if (c.learningOutcomes?.length) lines.push('Lo que vas a lograr:', '', ...c.learningOutcomes.map((x) => `- ${x}`), '');
+    if (c.observations?.length) lines.push('Observaciones:', '', ...c.observations.map((x) => `- ${x}`), '');
   }
   lines.push('## Preguntas frecuentes', '');
   for (const f of ssr.homeFaqs) lines.push(`### ${f.question}`, '', f.answer, '');

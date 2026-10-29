@@ -104,9 +104,9 @@ test('cada rota do sitemap tem head completo e conteúdo no body', () => {
   for (const loc of locs) {
     const p = pages[loc];
     assert.equal(p.titles.length, 1, `${loc}: um <title>`);
-    assert.ok(p.titles[0].length >= 20 && p.titles[0].length <= 65, `${loc}: título com ${p.titles[0].length} caracteres`);
+    assert.ok(p.titles[0].length >= 20 && p.titles[0].length <= 60, `${loc}: título com ${p.titles[0].length} caracteres`);
     assert.equal(p.description.length, 1, `${loc}: uma meta description`);
-    assert.ok(p.description[0].length >= 70 && p.description[0].length <= 160, `${loc}: description com ${p.description[0].length} caracteres`);
+    assert.ok(p.description[0].length >= 70 && p.description[0].length <= 155, `${loc}: description com ${p.description[0].length} caracteres`);
     assert.deepEqual(p.canonicals, [loc], `${loc}: canonical absoluta igual à URL`);
     assert.match(p.robots[0] || '', /^index, follow/, `${loc}: indexável`);
     assert.deepEqual(p.og('og:url'), [loc]);
@@ -146,7 +146,7 @@ test('JSON-LD válido, coerente com a página e sem dados inventados', () => {
     assert.equal(byType('WebSite').length, 1, `${loc}: WebSite`);
     assert.equal(byType('WebPage')[0]?.url, loc, `${loc}: WebPage.url`);
     const raw = p.jsonLd[0];
-    for (const forbidden of ['aggregateRating', 'ratingValue', '"review"', '"Review"', 'reviewCount', '"geo"', 'postalCode', 'foundingDate', 'numberOfStudents', 'alumni']) {
+    for (const forbidden of ['aggregateRating', 'ratingValue', '"review"', '"Review"', 'reviewCount', '"geo"', 'postalCode', 'foundingDate', 'numberOfStudents', 'alumni', '"offers"', '"price"', 'priceCurrency', 'streetAddress', 'Onsite']) {
       assert.ok(!raw.includes(forbidden), `${loc}: JSON-LD sem ${forbidden} (dado não confirmado)`);
     }
     const ids = graph.map((n) => n['@id']).filter(Boolean);
@@ -166,11 +166,11 @@ test('JSON-LD válido, coerente com a página e sem dados inventados', () => {
     }
     for (const course of byType('Course')) {
       assert.equal(course.provider['@id'], `${SITE}/#organization`);
-      if (course.offers) {
-        assert.equal(course.offers.priceCurrency, 'USD');
-        assert.ok(p.text.includes(`$${course.offers.price} USD`), `${loc}: preço do schema visível na página`);
-      }
+      // Preço não publicado (decisão do dono, 29/10/2026): sem Offer.
+      assert.ok(!course.offers, `${loc}: Course sem offers`);
       assert.ok(course.hasCourseInstance.length >= 1);
+      assert.ok(course.hasCourseInstance.every((i) => i.courseMode === 'online'), `${loc}: curso 100% online`);
+      assert.equal(course.name.replace(/ \(Nivel \d\)$/, ''), p.h1[0], `${loc}: nome do Course = H1`);
     }
     for (const post of byType('BlogPosting')) {
       assert.equal(post.headline, p.h1[0], `${loc}: headline = H1`);

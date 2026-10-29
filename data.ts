@@ -1,240 +1,127 @@
 import { Course, GraduatePhoto, Testimonial, BlogPost } from './types';
 
+// Catálogo oficial enviado pelo dono em 29/10/2026: exatamente estes 5 cursos, na
+// ordem da academia. Só o Nivel 1 tem pensum oficial; nos demais o texto sai só do
+// nome oficial e o pensum é enviado pelo WhatsApp (nada inventado). Preço, duração,
+// horas, alunos e notas não são publicados. As URLs já indexadas foram mantidas;
+// /cursos/comunicacion-digital (curso que saiu) tem 301 para /cursos/podcast no vhost.
 export const courses: Course[] = [
     {
         id: 'locucion-profesional',
         slug: 'locucion-profesional',
-        title: 'Locución Profesional',
-        description: 'Fórmate de manera integral y adquiere la certificación para ser la voz de marcas comerciales, emisoras de radio y producciones audiovisuales. Aprende técnicas avanzadas de vocalización, proyección, lectura de spots y dicción profesional.',
+        level: 'Nivel 1',
+        title: 'Locución, Dicción, Producción para Radio y Periodismo',
+        description: 'Curso completo de locución, oratoria, dicción, comunicación efectiva, producción para radio y periodismo, preparado al estilo universitario por el Lcdo. Jhonny Gutiérrez. Se dicta por materias.',
+        about: [
+            'El Curso de Locución, Dicción, Comunicación Efectiva, Producción para Radio y Periodismo es un curso completo, redactado y preparado al estilo universitario por el licenciado Jhonny Gutiérrez, con la finalidad de que el alumno aprenda conceptos y técnicas importantes de la comunicación social, la locución, la oratoria, la dicción, el periodismo y la comunicación efectiva.',
+            'Está pensado para mejorar la comunicación al hablar frente al público y ante el micrófono, y para desarrollar las habilidades expresivas en el ámbito de la locución en radio y de la comunicación personal.',
+            'Se dicta por materias y la modalidad es 100% online.'
+        ],
         icon: 'Mic',
         image: '/img/course-locution.webp',
         imageAlt: 'Locutor con audífonos hablando al micrófono en una cabina de radio',
-        rating: 5.0,
-        students: 1540,
-        price: 95,
-        isPromo: true,
-        duration: '12 Semanas',
-        modality: 'Presencial / Online',
-        hours: '48 Horas Académicas',
-        certificateType: 'Certificación Profesional Avalada',
-        seoKeywords: 'Curso de locución en Venezuela, Academia de locución en Venezuela, Curso de locución profesional, Escuela de locución, Curso de voz profesional, locución comercial, locución Caracas',
-        seoTitle: 'Curso de Locución Profesional en Caracas',
-        seoDescription: 'Curso de locución profesional en Caracas y online: respiración, dicción, voz comercial y spots, con prácticas en cabina. 12 semanas, 48 horas, 95 USD.',
-        benefits: [
-            'Acceso a cabina de grabación profesional y prácticas en vivo.',
-            'Clases grabadas y material de estudio premium en físico y digital.',
-            'Certificación académica firmada por docentes certificados de la UCV y LUZ.',
-            'Prácticas personalizadas y corrección individual de audios.',
-            'Acceso exclusivo a nuestra bolsa de trabajo y castings nacionales.'
+        format: 'Dictado por materias',
+        finalProject: '2 asignaciones',
+        seoTitle: 'Curso de Locución Online: Nivel 1',
+        seoDescription: 'Curso de locución online, Nivel 1: locución, oratoria, dicción, producción para radio y periodismo, con prácticas corregidas por el profesor.',
+        pensum: [
+            { title: 'Locución' },
+            { title: 'Oratoria y dicción' },
+            { title: 'Inadecuaciones léxicas al hablar' },
+            { title: 'Cómo utilizar conectores al hablar' },
+            { title: 'La improvisación' },
+            { title: 'Identificaciones de la radio' },
+            { title: 'Leer correctamente en lo personal y en radio', detail: 'Práctica realizada por el alumno y corrección por el profesor' },
+            { title: 'Decodificación de la lectura' },
+            { title: 'Hablar correctamente y con elocuencia', detail: 'Palabras correctas e incorrectas' },
+            { title: 'Corregir y perfeccionar las inadecuaciones léxicas al hablar', detail: 'Ejercicios, grabar audios y práctica' },
+            { title: 'Periodismo', detail: 'Tipos de noticiarios en radio y narración de noticias; práctica por el alumno' },
+            { title: 'Redactar y grabar varias formas de spot publicitario para radio' },
+            { title: 'Producción y redacción de diferentes tipos de programas de radio' },
+            { title: 'El alumno debe redactar, producir y grabar un programa de radio' },
+            { title: 'Ética de un comunicador y locutor(a) profesional' },
+            { title: 'Legislación de la radio en Venezuela' },
+            { title: 'Práctica de ejercicios de lectura, dicción, articulación, oratoria y respiración diafragmática, tips ¡y mucho más!' },
+            { title: 'Al final del curso de locución, el alumno debe realizar y entregar 2 asignaciones como proyecto final para graduarse' }
         ],
         learningOutcomes: [
-            'Dominar el manejo de la respiración diafragmática para hablar sin cansarte.',
-            'Proyección vocal y control absoluto de los tonos de la voz (agudos, medios, graves).',
-            'Lectura y decodificación correcta de spots comerciales y corporativos.',
-            'Interpretación de diferentes intenciones de voz (emotiva, corporativa, vendedora).',
-            'Dominio absoluto de las técnicas de modulación y articulación verbal.'
-        ],
-        pensum: [
-            'Introducción a la Locución y Teoría de la Comunicación.',
-            'Respiración diafragmática, apoyo vocal y salud de las cuerdas vocales.',
-            'Dicción y vocalización: ejercicios para destrabar la lengua y hablar con claridad.',
-            'La voz comercial: técnicas para grabar spots publicitarios e institucionales.',
-            'Técnicas de lectura en frío y decodificación del texto escrito.',
-            'Improvisación profesional y elocuencia al hablar.',
-            'Identificaciones de la radio, cuñas y promociones de marcas.',
-            'Ética del locutor y legislación de los medios en Venezuela (Ley RESORME).'
+            'Aprender conceptos y técnicas importantes de la comunicación social, la locución, la oratoria, la dicción, el periodismo y la comunicación efectiva.',
+            'Mejorar tu comunicación al hablar frente al público y ante el micrófono.',
+            'Desarrollar tus habilidades expresivas en la locución en radio y en la comunicación personal.',
+            'Redactar, producir y grabar un programa de radio.',
+            'Redactar y grabar varias formas de spot publicitario para radio.'
         ],
         observations: [
-            'El curso incluye guías temáticas en formato digital y físico.',
-            'Los audios y ejercicios prácticos del alumno son corregidos directamente por el Lcdo. Jhonny Gutiérrez.',
-            'Uso intensivo de cabina y micrófonos profesionales de alta gama.'
-        ]
-    },
-    {
-        id: 'oratoria',
-        slug: 'oratoria',
-        title: 'Oratoria y Comunicación Efectiva',
-        description: 'Desarrolla la confianza para hablar en público, liderar conferencias y persuadir con tus ideas. Supera el miedo escénico, mejora tu expresión corporal y domina el arte de la elocuencia y el storytelling.',
-        icon: 'Speech',
-        image: '/img/course-oratory.webp',
-        imageAlt: 'Oradora con micrófono dando una conferencia ante el público',
-        rating: 4.9,
-        students: 980,
-        price: 75,
-        isPromo: false,
-        duration: '8 Semanas',
-        modality: 'Presencial / Online',
-        hours: '32 Horas Académicas',
-        certificateType: 'Certificación en Oratoria y Liderazgo',
-        seoKeywords: 'Curso de oratoria, Comunicación efectiva, Hablar en público, Expresión verbal, Dicción y pronunciación, Oratoria persuasiva Venezuela, Superar miedo escénico',
-        seoTitle: 'Curso de Oratoria y Hablar en Público',
-        seoDescription: 'Curso de oratoria en Caracas y online: supera el miedo escénico, estructura discursos persuasivos y domina tu lenguaje corporal. 8 semanas, 32 horas.',
-        benefits: [
-            'Prácticas vivenciales de simulación de discursos frente a un auditorio.',
-            'Técnicas psicológicas comprobadas para eliminar el pánico escénico.',
-            'Feedback en video de tus discursos para analizar tu lenguaje no verbal.',
-            'Certificación profesional al culminar los proyectos oratorios prácticos.'
-        ],
-        learningOutcomes: [
-            'Superar el miedo escénico y canalizar la adrenalina de forma positiva.',
-            'Estructurar discursos lógicos, impactantes y persuasivos.',
-            'Utilizar el lenguaje no verbal (gestos, mirada, postura) con máxima eficacia.',
-            'Mejorar la dicción y pronunciar perfectamente cada palabra en discursos.',
-            'Habilidades de persuasión para ventas de proyectos y conferencias.'
-        ],
-        pensum: [
-            'El miedo escénico: origen y técnicas psicológicas para superarlo.',
-            'Cualidades del orador moderno: presencia, credibilidad y conexión.',
-            'Lenguaje corporal y expresión gestual de alto impacto.',
-            'Estructura de un discurso exitoso: introducción, desarrollo y cierre.',
-            'Storytelling: el arte de contar historias que inspiran y venden.',
-            'El manejo del auditorio: preguntas difíciles, distracciones y micrófonos.',
-            'El debate y la improvisación elocuente frente a preguntas espontáneas.',
-            'Presentación final: Defensa del discurso de graduación en público.'
-        ],
-        observations: [
-            'El alumno recibe un manual de ejercicios oratorios y dinámicas grupales.',
-            'Apto para profesionales de todas las áreas: ingenieros, médicos, abogados, docentes y estudiantes.'
+            'El alumno trabajará con cada guía en físico por materia, enviada digitalmente.',
+            'Se le enviarán audios con la explicación de cada punto por materias y ejemplos grabados por el profesor Jhonny Gutiérrez.',
+            'Utilizamos material audiovisual: videos explicativos de ejercicios y de puntos específicos, y diapositivas realizadas por el Lcdo. Jhonny Gutiérrez.'
         ]
     },
     {
         id: 'produccion-radial',
         slug: 'produccion-radial',
-        title: 'Producción Radial y Periodismo',
-        description: 'Aprende los fundamentos de la radio moderna. Diseña guiones radiales, planifica programas informativos, realiza coberturas de noticias en vivo, conoce los géneros periodísticos y domina los aspectos técnicos de la cabina.',
+        level: 'Nivel 2',
+        title: 'Producción para Radio, Dicción, Propuesta y Venta de Publicidad y Spot Publicitario para TV y Redes Sociales',
+        description: 'Segundo nivel de la academia: producción para radio, dicción, propuesta y venta de publicidad, y spot publicitario para TV y redes sociales.',
+        about: [
+            'El Nivel 2 reúne cuatro áreas de trabajo: producir para radio, cuidar la dicción, preparar y vender propuestas de publicidad, y realizar spots publicitarios para televisión y redes sociales.',
+            'Las clases son 100% online, así que puedes estudiar desde cualquier ciudad de Venezuela o de Latinoamérica. El pensum completo, con los temas de cada área, te lo enviamos por WhatsApp.'
+        ],
+        areas: ['Producción para radio', 'Dicción', 'Propuesta y venta de publicidad', 'Spot publicitario para TV y redes sociales'],
         icon: 'Radio',
+        image: '/img/about-2.webp',
+        imageAlt: 'Estudiante con audífonos grabando su voz frente a un micrófono en una cabina',
+        seoTitle: 'Curso Online de Producción para Radio y Publicidad',
+        seoDescription: 'Nivel 2 online: producción para radio, dicción, propuesta y venta de publicidad, y spot publicitario para TV y redes sociales. Pide el pensum por WhatsApp.'
+    },
+    {
+        id: 'oratoria',
+        slug: 'oratoria',
+        title: 'Oratoria y Conferencia',
+        description: 'Curso de oratoria y conferencia con Certificación Profesional e Internacional, para hablar en público y presentar conferencias.',
+        about: [
+            'La oratoria es el arte de hablar en público; la conferencia, la exposición de un tema ante una audiencia. Este curso está dedicado a ambas y otorga Certificación Profesional e Internacional.',
+            'Las clases son 100% online, así que puedes estudiar desde cualquier ciudad de Venezuela o de Latinoamérica. El pensum completo te lo enviamos por WhatsApp.'
+        ],
+        areas: ['Oratoria', 'Conferencia'],
+        icon: 'Speech',
+        image: '/img/course-oratory.webp',
+        imageAlt: 'Oradora con micrófono dando una conferencia ante el público',
+        certification: 'Certificación Profesional e Internacional',
+        seoTitle: 'Curso de Oratoria Online con Certificación',
+        seoDescription: 'Curso de oratoria y conferencia 100% online, con Certificación Profesional e Internacional, para Venezuela y Latinoamérica. Pide el pensum por WhatsApp.'
+    },
+    {
+        id: 'redaccion-y-periodismo',
+        slug: 'redaccion-y-periodismo',
+        title: 'Redacción y Periodismo',
+        description: 'Curso de redacción y periodismo de Futuristas de la Radio, para formarte en la escritura de textos y en el oficio periodístico.',
+        about: [
+            'Este curso reúne dos áreas: la redacción, que es el oficio de escribir textos, y el periodismo, el trabajo de buscar, elaborar y comunicar noticias e información.',
+            'Las clases son 100% online, así que puedes estudiar desde cualquier ciudad de Venezuela o de Latinoamérica. El pensum completo, con los temas de cada área, te lo enviamos por WhatsApp.'
+        ],
+        areas: ['Redacción', 'Periodismo'],
+        icon: 'Newspaper',
         image: '/img/course-journalism.webp',
         imageAlt: 'Presentador de noticias en un set de televisión',
-        rating: 4.8,
-        students: 620,
-        price: 80,
-        isPromo: false,
-        duration: '10 Semanas',
-        modality: 'Presencial / Online',
-        hours: '40 Horas Académicas',
-        certificateType: 'Certificación en Producción y Periodismo Radial',
-        seoKeywords: 'Producción radial, Curso de radio y locución, Escuela de locución, Periodismo radial Venezuela, Producción de radio Caracas, Guionismo de radio, Periodismo digital',
-        seoTitle: 'Curso de Producción Radial y Periodismo',
-        seoDescription: 'Aprende a producir radio: guion radial, programas informativos, entrevistas y manejo de cabina y consola. Curso presencial y online de 10 semanas en Caracas.',
-        benefits: [
-            'Prácticas técnicas directas en consolas de mezcla de audio profesionales.',
-            'Metodología orientada a la creación de formatos reales de radio.',
-            'Docentes con alta trayectoria en estaciones radiales de FM y AM.',
-            'Tutorías grupales e individuales para la producción del proyecto final.'
-        ],
-        learningOutcomes: [
-            'Redactar guiones estructurados para programas informativos, musicales y de variedades.',
-            'Organizar y coordinar la preproducción, producción y postproducción de un programa.',
-            'Dominar el lenguaje radiofónico (música, efectos, voz, silencios).',
-            'Desarrollar géneros periodísticos: redacción de noticias, reportajes y entrevistas.',
-            'Conocimiento del equipamiento técnico de una estación de radio profesional.'
-        ],
-        pensum: [
-            'Historia de la Radio y los formatos radiofónicos modernos.',
-            'La cabina de radio: consola, micrófonos, sistemas de automatización.',
-            'El guion radial: técnico, literario y la pauta de programación.',
-            'Producción de programas informativos, de opinión, musicales y deportivos.',
-            'Géneros Periodísticos Radiales: La Noticia, la Crónica y el Reportaje.',
-            'Técnicas avanzadas de entrevista periodística en cabina y exteriores.',
-            'Locución de informativos y narración de noticias al instante.',
-            'Ética periodística, derecho de réplica y normativas legales radiales.'
-        ],
-        observations: [
-            'El proyecto final consiste en producir y grabar un microprograma de radio de 10 minutos.',
-            'Se proporciona biblioteca de efectos de sonido y música de uso libre.'
-        ]
+        seoTitle: 'Curso de Redacción y Periodismo Online',
+        seoDescription: 'Curso de redacción y periodismo con clases 100% online para Venezuela y Latinoamérica. Pide el pensum, el precio y las próximas fechas por WhatsApp.'
     },
     {
         id: 'podcast',
         slug: 'podcast',
-        title: 'Podcast y Producción Audiovisual',
-        description: 'Crea, graba, edita y distribuye tu propio podcast profesional. Domina el software de edición, selecciona micrófonos y equipos adecuados, planifica tus temporadas y aprende estrategias de distribución y monetización.',
+        title: 'Podcast para Redes Sociales',
+        description: 'Curso de podcast enfocado en las redes sociales, con clases 100% online para estudiar desde Venezuela o cualquier país de Latinoamérica.',
+        about: [
+            'El podcast es un programa por episodios, en audio o en video, que el público escucha o ve cuando quiere. Este curso está dedicado al podcast pensado para las redes sociales.',
+            'Las clases son 100% online, así que puedes estudiar desde cualquier ciudad de Venezuela o de Latinoamérica. El pensum completo te lo enviamos por WhatsApp.'
+        ],
+        areas: ['Podcast', 'Redes sociales'],
         icon: 'Podcast',
         image: '/img/course-podcast.webp',
         imageAlt: 'Estudio de podcast con micrófonos y audífonos sobre una mesa de madera',
-        rating: 4.8,
-        students: 1250,
-        price: 85,
-        isPromo: false,
-        duration: '8 Semanas',
-        modality: 'Online / Semipresencial',
-        hours: '32 Horas Académicas',
-        certificateType: 'Certificación en Producción de Podcast y Medios Digitales',
-        seoKeywords: 'Curso de podcast, Creación de contenido digital, Podcast profesional, Producción audiovisual, Edición de audio podcast, Monetizar podcast Venezuela, Spotify',
-        seoTitle: 'Curso de Podcast: Graba, Edita y Publica',
-        seoDescription: 'Crea tu podcast profesional: concepto, grabación, edición de audio, publicación en Spotify y Apple Podcasts y monetización. 8 semanas, online o semipresencial.',
-        benefits: [
-            'Aprende a editar con programas líderes de la industria (Audacity, Adobe Audition).',
-            'Paso a paso para publicar tu podcast en Spotify, Apple Podcasts y Amazon Music.',
-            'Estrategias de marketing digital para conseguir oyentes y auspiciantes.',
-            'Tutoría de diseño gráfico y marca visual para tu show.'
-        ],
-        learningOutcomes: [
-            'Definir un concepto potente, nicho de mercado y formato de podcast.',
-            'Grabar audio nítido usando micrófonos dinámicos y de condensador USB.',
-            'Limpiar ruido, editar diálogos, ecualizar y masterizar pistas de audio.',
-            'Redactar guiones interesantes y dinámicos para tus episodios.',
-            'Estrategias para monetizar a través de patrocinadores, afiliados y membresías.'
-        ],
-        pensum: [
-            'El universo del Podcast: diferencias con la radio y análisis de mercado.',
-            'Planificación y diseño conceptual de tu podcast (Nombre, Nicho, Logo).',
-            'Equipos recomendados para todos los presupuestos (Micrófonos, Interfaces).',
-            'El guion y la escaleta: estructura de un episodio inolvidable.',
-            'Técnicas de grabación, acústica casera y software de captura.',
-            'Edición digital: limpieza de voz, mezcla con música de fondo, transiciones.',
-            'Exportación, configuración de Hosting RSS (Anchor/Spotify for Podcasters).',
-            'Lanzamiento, SEO para podcasts, marketing de contenidos y monetización.'
-        ],
-        observations: [
-            'Al egresar tendrás tu primer episodio grabado, editado y listo para ser publicado en plataformas mundiales.'
-        ]
-    },
-    {
-        id: 'comunicacion-digital',
-        slug: 'comunicacion-digital',
-        title: 'Comunicación y Contenido Digital',
-        description: 'Aprende a hablarle a las cámaras, diseñar estrategias de marca personal y crear contenido audiovisual dinámico para redes sociales (Instagram, TikTok, YouTube). Mejora tu expresión corporal y redacta copies persuasivos.',
-        icon: 'Tv',
-        image: '/img/about-2.webp',
-        imageAlt: 'Estudiante de locución grabando en la cabina de Futuristas de la Radio',
-        rating: 4.9,
-        students: 850,
-        price: 70,
-        isPromo: false,
-        duration: '6 Semanas',
-        modality: 'Online / Presencial',
-        hours: '24 Horas Académicas',
-        certificateType: 'Certificación en Creación de Contenidos y Redes',
-        seoKeywords: 'Comunicación profesional, Creación de contenido digital, Hablar ante la cámara, Marca personal, TikTok Instagram YouTube creador, Storytelling digital',
-        seoTitle: 'Curso de Comunicación Digital y Redes',
-        seoDescription: 'Aprende a hablar frente a la cámara y a crear contenido para Instagram, TikTok y YouTube: guiones con gancho, edición en CapCut y marca personal. 6 semanas.',
-        benefits: [
-            'Ejercicios prácticos de grabación y edición rápida desde tu propio teléfono inteligente.',
-            'Técnicas corporales y vocales específicas para vídeos de formato corto (Reels/TikTok).',
-            'Diseño de guiones ganadores basados en ganchos de retención psicológica.',
-            'Certificación de alto impacto digital para tu currículum laboral.'
-        ],
-        learningOutcomes: [
-            'Vencer el miedo y la rigidez corporal frente al lente de la cámara.',
-            'Hablar con entusiasmo, claridad y dinamismo adaptado a formatos breves.',
-            'Escribir guiones atractivos con la estructura: Gancho - Cuerpo - Llamado a la Acción.',
-            'Iluminación, encuadre y sonido básico para contenidos multimedia con celular.',
-            'Estrategias de posicionamiento y marca personal en entornos digitales competitivos.'
-        ],
-        pensum: [
-            'Diferencias entre la comunicación cara a cara, micrófono y lente de cámara.',
-            'Lenguaje corporal: postura, manos, mirada y contacto visual en video.',
-            'Entonación y ritmo: cómo retener la atención del usuario en los primeros 3 segundos.',
-            'Estructuras narrativas digitales: el gancho de enganche inmediato.',
-            'Dirección técnica casera: iluminación natural/anillo, micrófonos solapa.',
-            'Edición ágil con CapCut: cortes, subtítulos dinámicos y efectos visuales.',
-            'Construcción de Marca Personal en Instagram, TikTok y YouTube.',
-            'Proyecto Final: Creación, grabación y entrega de un vídeo de marca personal.'
-        ],
-        observations: [
-            'Totalmente enfocado en emprendedores, locutores, coaches, conferencistas y creadores de contenido que quieren dar el salto audiovisual.'
-        ]
+        seoTitle: 'Curso de Podcast Online para Redes Sociales',
+        seoDescription: 'Curso de podcast online para redes sociales, con clases 100% online para Venezuela y Latinoamérica. Pide el pensum, el precio y las fechas por WhatsApp.'
     }
 ];
 
@@ -249,7 +136,7 @@ export const graduatePhotos: GraduatePhoto[] = [
     {
         id: 'entrega-2',
         image: '/img/graduado-1.webp',
-        imageAlt: 'Dos graduadas muestran sus certificados en la sede de Futuristas de la Radio'
+        imageAlt: 'Dos graduadas muestran sus certificados de Futuristas de la Radio'
     },
     {
         id: 'entrega-3',
@@ -264,7 +151,7 @@ export const graduatePhotos: GraduatePhoto[] = [
     {
         id: 'entrega-5',
         image: '/img/graduado-9b562520.webp',
-        imageAlt: 'Un graduado muestra su certificado en la sede de Futuristas de la Radio'
+        imageAlt: 'Un graduado posa con su certificado de Futuristas de la Radio'
     }
 ];
 
@@ -277,8 +164,8 @@ export const blogPosts: BlogPost[] = [
         slug: 'como-ser-locutor-profesional-en-venezuela',
         title: 'Cómo ser locutor profesional en Venezuela: Guía Completa de Éxito',
         seoTitle: 'Cómo Ser Locutor Profesional en Venezuela: Guía Completa',
-        seoDescription: 'Requisitos, certificación y técnicas para ser locutor profesional en Venezuela: preparación vocal, práctica en radio y dónde formarte en Caracas.',
-        description: 'Descubre los requisitos legales, académicos y las mejores técnicas para convertirte en locutor profesional certificado en Caracas, Valencia y todo el territorio de Venezuela.',
+        seoDescription: 'Requisitos, certificación y técnicas para ser locutor profesional en Venezuela: preparación vocal, práctica en radio y cómo formarte online.',
+        description: 'Descubre los requisitos legales, académicos y las mejores técnicas para convertirte en locutor profesional certificado en Venezuela, con formación 100% online.',
         category: 'Locución',
         author: 'Lcdo. Jhonny Gutiérrez',
         date: '2026-05-15',
@@ -310,7 +197,7 @@ Un locutor completo no solo lee textos; también es productor de su propio conte
 
 ## 3. ¿Dónde formarse profesionalmente?
 
-En la **Academia Futuristas de la Radio**, bajo la dirección académica del **Lcdo. Jhonny Gutiérrez** (egresado y certificado por prestigiosas casas de estudio como la UCV y LUZ), llevamos más de 21 años formando a los futuros líderes de la radiodifusión nacional. Ofrecemos programas de estudio presenciales en ciudades clave como **Caracas, Valencia, Maracay, Barquisimeto y Maracaibo**, además de una modalidad online interactiva para alumnos de toda Venezuela y América Latina. Conoce el pensum completo del [Curso de Locución Profesional](/cursos/locucion-profesional).
+En la **Academia Futuristas de la Radio**, bajo la dirección académica del **Lcdo. Jhonny Gutiérrez** (egresado y certificado por prestigiosas casas de estudio como la UCV y LUZ), llevamos más de 21 años formando a los futuros líderes de la radiodifusión nacional. Nuestros cursos son 100% online, para alumnos de toda Venezuela y América Latina. Conoce el pensum completo del [Nivel 1: Locución, Dicción, Producción para Radio y Periodismo](/cursos/locucion-profesional).
 
 ## 4. El Salto al Mercado Digital
 
@@ -325,7 +212,8 @@ La clave del éxito radica en la constancia, la ética y una formación de calid
         id: '2',
         slug: 'tecnicas-de-locucion-comercial-y-publicitaria',
         title: 'Técnicas de locución comercial y de radio para sonar profesional',
-        seoDescription: 'Técnicas de locución comercial para spots de radio: interpretación, énfasis en palabras clave, control del aire, sonrisa al micrófono y efecto de proximidad.',
+        seoTitle: 'Técnicas de Locución Comercial para Sonar Profesional',
+        seoDescription: 'Técnicas de locución comercial para spots de radio: interpretación, énfasis en palabras clave, control del aire, sonrisa y efecto de proximidad.',
         description: 'Aprende las técnicas más efectivas de la locución comercial para captar la atención de tu audiencia, modular tu voz e interpretar guiones publicitarios con soltura.',
         category: 'Locución',
         author: 'Lcdo. Jhonny Gutiérrez',
@@ -365,12 +253,13 @@ Para ensayar estas técnicas de forma profesional, es fundamental estar familiar
 * Si te acercas mucho al micrófono, los tonos graves se acentuarán (ideal para locuciones íntimas y nocturnas).
 * Si te alejas a unos 15 o 20 centímetros, la respuesta de frecuencia será más equilibrada, ideal para locuciones comerciales enérgicas de estilo retail.
 
-En nuestra **Escuela de Locución Futuristas de la Radio**, enseñamos estas técnicas de forma 100% práctica en estudios reales de grabación. Entrenamos a nuestros alumnos en Caracas, Valencia, Maracay y a nivel online para dominar el mercado comercial de la locución publicitaria mundial. Revisa el programa del [Curso de Locución Profesional](/cursos/locucion-profesional). ¡Tu talento merece la técnica correcta!`
+En nuestra **Escuela de Locución Futuristas de la Radio**, con clases 100% online, el Nivel 1 incluye la redacción y grabación de varias formas de spot publicitario para radio, y el Nivel 2 trabaja el spot publicitario para TV y redes sociales. Revisa el programa del [Nivel 1: Locución, Dicción, Producción para Radio y Periodismo](/cursos/locucion-profesional) y conoce el [Nivel 2: Producción para Radio, Dicción, Propuesta y Venta de Publicidad y Spot Publicitario para TV y Redes Sociales](/cursos/produccion-radial). ¡Tu talento merece la técnica correcta!`
     },
     {
         id: '3',
         slug: 'como-mejorar-la-voz-y-la-diccion',
         title: 'Cómo mejorar la voz y la dicción: Ejercicios prácticos diarios',
+        seoTitle: 'Cómo Mejorar la Voz y la Dicción: Ejercicios Diarios',
         description: 'Aprende a vocalizar perfectamente, proyectar tu voz sin esfuerzo y realizar ejercicios diarios que transformarán tu dicción y oratoria profesional.',
         category: 'Voz',
         author: 'Lcdo. Jhonny Gutiérrez',
@@ -410,7 +299,7 @@ Tu cuerpo tiene cajas de resonancia naturales: los resonadores nasales, bucales 
 * Para activar tus resonadores bucales y pectorales, inhala aire y, con la boca cerrada, emite un sonido constante de la consonante "M" (*"Mmmmm..."*). Siente la vibración en tus labios y en tu pecho.
 * Modula el sonido de arriba a abajo en la escala musical (de agudo a grave). Esto ampliará tu registro de voz y te permitirá hablar con matices mucho más cálidos e inspiradores.
 
-La clave de la elocuencia y una **expresión verbal** fascinante es la práctica diaria. En nuestros programas de **Locución y Oratoria en Futuristas de la Radio**, el **Lcdo. Jhonny Gutiérrez** y nuestro equipo docente evalúan de forma personalizada a cada alumno, ayudándoles a pulir su dicción y desbloquear el máximo potencial de su voz. Conoce el [Curso de Locución Profesional](/cursos/locucion-profesional) y el [Curso de Oratoria y Comunicación Efectiva](/cursos/oratoria). ¡Empieza a practicar hoy y hazte escuchar con autoridad!`
+La clave de la elocuencia y una **expresión verbal** fascinante es la práctica diaria. En nuestros programas de **Locución y Oratoria en Futuristas de la Radio**, el **Lcdo. Jhonny Gutiérrez** y nuestro equipo docente evalúan de forma personalizada a cada alumno, ayudándoles a pulir su dicción y desbloquear el máximo potencial de su voz. Conoce el [Nivel 1: Locución, Dicción, Producción para Radio y Periodismo](/cursos/locucion-profesional) y el [Curso de Oratoria y Conferencia](/cursos/oratoria). ¡Empieza a practicar hoy y hazte escuchar con autoridad!`
     },
     {
         id: '4',
@@ -455,7 +344,7 @@ Evita a toda costa sonar monótono. Si hablas siempre al mismo volumen y velocid
 * **Disminuye el Ritmo y Baja el Volumen**: Hazlo al confesar un dato importante, reflexivo o íntimo. Esto atrae al público hacia ti, obligándolos a prestar el doble de atención.
 * **El Silencio Estratégico**: Haz una pausa de 2 segundos después de lanzar una pregunta importante. Deja que la pregunta resuene en la mente del auditorio antes de dar la respuesta.
 
-En la **Academia de Locución y Oratoria Futuristas de la Radio**, enseñamos estas técnicas de forma totalmente vivencial en nuestros talleres presenciales en Caracas, Valencia, Maracay y online. Preparamos a empresarios, estudiantes universitarios y comunicadores para brillar en cualquier tarima con el [Curso de Oratoria y Comunicación Efectiva](/cursos/oratoria). ¡Atrévete a romper las barreras del miedo escénico y exprésate con elocuencia profesional!`
+En la **Academia de Locución y Oratoria Futuristas de la Radio** preparamos a empresarios, estudiantes universitarios y comunicadores para brillar en cualquier tarima con el [Curso de Oratoria y Conferencia](/cursos/oratoria), 100% online y con Certificación Profesional e Internacional. ¡Atrévete a romper las barreras del miedo escénico y exprésate con elocuencia profesional!`
     },
     {
         id: '5',
@@ -507,7 +396,7 @@ Una vez grabado, debes limpiar el audio. Utiliza programas de edición gratuitos
 Para que tu podcast aparezca en plataformas mundiales como **Spotify, Apple Podcasts, Amazon Music y Google Podcasts**, no subes los archivos directamente a ellos. Necesitas un **Hosting de Podcast** (un sitio que almacena tus archivos de audio y genera un enlace especial llamado Feed RSS).
 * El hosting gratuito de Spotify, conocido como **Spotify for Podcasters** (anteriormente Anchor), es excelente para empezar. Subes tu audio, agregas la descripción y el sistema se encargará de distribuirlo automáticamente a todas las plataformas del planeta de forma 100% gratuita.
 
-En la **Academia Futuristas de la Radio**, dictamos el [Curso de Podcast y Producción Audiovisual](/cursos/podcast) definitivo, con asesoría paso a paso para que estructures, grabes en nuestra cabina profesional y lances tu show al mundo digital con éxito garantizado. ¡Haz que tu mensaje se escuche en cada rincón del planeta!`
+En la **Academia Futuristas de la Radio** dictamos el [Curso de Podcast para Redes Sociales](/cursos/podcast), 100% online, para que lleves tu podcast a las redes sociales. ¡Haz que tu mensaje se escuche en cada rincón del planeta!`
     },
     {
         id: '6',
@@ -529,7 +418,7 @@ Hoy, analizaremos cómo funciona este nuevo ecosistema y por qué representa el 
 
 ## De las Ondas AM/FM a la Nube Global
 
-La radio tradicional (analógica) depende de costosas antenas transmisoras, asignación de frecuencias gubernamentales y una cobertura de alcance local limitado. Si transmitías en Caracas, difícilmente te escuchaban en Valencia o Maracaibo, y mucho menos en Bogotá, Santiago de Chile o Madrid.
+La radio tradicional (analógica) depende de costosas antenas transmisoras, asignación de frecuencias gubernamentales y una cobertura de alcance local limitado. Si transmitías en Caracas, difícilmente te escuchaban en el otro extremo del país, y mucho menos en Bogotá, Santiago de Chile o Madrid.
 
 La **radio digital online** rompe todas estas barreras:
 * **Cobertura Mundial**: Una estación que transmite vía streaming puede ser escuchada instantáneamente con calidad digital cristalina en cualquier dispositivo conectado a internet en todo el planeta.
@@ -549,7 +438,7 @@ En Venezuela y en toda la región latinoamericana, el auge de las radios por int
 
 Esto ha creado una **demanda gigantesca de locutores certificados, productores de radio creativos y editores de audio capacitados** para integrarse a estos nuevos medios alternativos de comunicación.
 
-En la **Academia de Locución Futuristas de la Radio**, bajo la dirección de nuestro director académico, el **Lcdo. Jhonny Gutiérrez**, preparamos a nuestros estudiantes para esta realidad competitiva. Fusionamos lo mejor de la escuela tradicional (dicción perfecta, ética comunicacional profunda, redacción de guiones impecables) con las herramientas tecnológicas de vanguardia digital del streaming y producción multiplataforma en el [Curso de Producción Radial y Periodismo](/cursos/produccion-radial).
+En la **Academia de Locución Futuristas de la Radio**, bajo la dirección de nuestro director académico, el **Lcdo. Jhonny Gutiérrez**, preparamos a nuestros estudiantes para esta realidad competitiva con clases 100% online, desde cualquier ciudad de Venezuela o de Latinoamérica. Conoce el [Nivel 1: Locución, Dicción, Producción para Radio y Periodismo](/cursos/locucion-profesional) y el [Nivel 2: Producción para Radio, Dicción, Propuesta y Venta de Publicidad y Spot Publicitario para TV y Redes Sociales](/cursos/produccion-radial).
 
 ¡El futuro de la radio ya está aquí y se transmite online en todo el planeta! ¿Estás listo para ser parte de esta revolución de las voces?`
     }

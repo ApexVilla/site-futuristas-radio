@@ -4,6 +4,7 @@ import { CommentType } from '../types';
 import { courses } from '../data';
 import { Link } from './Router';
 import { LEGAL_ROUTES, WHATSAPP_DISPLAY, buildWhatsAppUrl } from './legalInfo';
+import { courseLabel, courseName } from '../lib/courses';
 
 const TYPE_LABELS: Record<CommentType, string> = {
     duda: 'Duda / Pregunta',
@@ -16,33 +17,21 @@ const NAME_MAX = 80;
 const MESSAGE_MAX = 1000;
 const RESEND_LOCK_MS = 2500;
 
-/** Modalidades tal como las publica data.ts («Presencial / Online» → Presencial, Online). */
-function splitModalities(value?: string): string[] {
-    return (value || '').split('/').map((m) => m.trim()).filter(Boolean);
-}
-
-const ALL_MODALITIES = Array.from(new Set(courses.flatMap((c) => splitModalities(c.modality))));
-
-function modalitiesFor(courseId: string): string[] {
-    const course = courses.find((c) => c.id === courseId);
-    return course ? splitModalities(course.modality) : ALL_MODALITIES;
-}
-
+// Sem campo de modalidade: todos os cursos são 100% online (decisão do dono, 29/10/2026).
 export interface OrientationRequest {
     name: string;
     courseId: string;
-    modality: string;
     type: CommentType;
     message: string;
 }
 
 /** Texto que llega al WhatsApp oficial, legible para el equipo. */
-export function buildOrientationMessage({ name, courseId, modality, type, message }: OrientationRequest): string {
+export function buildOrientationMessage({ name, courseId, type, message }: OrientationRequest): string {
     const course = courses.find((c) => c.id === courseId);
     const interest = course
-        ? `Me interesa el curso de ${course.title}`
+        ? `Me interesa el ${courseName(course)}`
         : 'Aún no sé qué curso elegir y me gustaría recibir orientación';
-    const lines = [`Hola, soy ${name.trim()}. ${interest}${modality ? ` (modalidad ${modality.toLowerCase()})` : ''}.`];
+    const lines = [`Hola, soy ${name.trim()}. ${interest}.`];
     if (message.trim()) lines.push(`${TYPE_LABELS[type]}: ${message.trim()}`);
     lines.push('', 'Enviado desde futuristasdelaradio.com');
     return lines.join('\n');
@@ -89,7 +78,6 @@ const CommentForm: React.FC = () => {
     const [form, setForm] = useState<OrientationRequest>({
         name: '',
         courseId: '',
-        modality: '',
         type: 'duda',
         message: '',
     });
@@ -110,8 +98,6 @@ const CommentForm: React.FC = () => {
 
     const update = (patch: Partial<OrientationRequest>) => {
         const next = { ...form, ...patch };
-        // Si el curso nuevo no ofrece la modalidad elegida, se limpia.
-        if (next.modality && !modalitiesFor(next.courseId).includes(next.modality)) next.modality = '';
         setForm(next);
         if (attempted) setErrors(validate(next));
     };
@@ -143,7 +129,6 @@ const CommentForm: React.FC = () => {
     const describedBy = (field: Field, extra?: string) =>
         [errors[field] ? fieldId(`${field}-error`) : '', extra || ''].filter(Boolean).join(' ') || undefined;
 
-    const modalityOptions = modalitiesFor(form.courseId);
     const isMessageRequired = messageRequired(form.type);
 
     const requiredMark = (
@@ -202,7 +187,7 @@ const CommentForm: React.FC = () => {
                         </select>
                     </div>
 
-                    <div className="md:col-span-2">
+                    <div className="md:col-span-3">
                         <label htmlFor={fieldId('curso')} className="block text-sm font-medium text-gray-700 mb-1">
                             Curso de interés{requiredMark}
                         </label>
@@ -218,28 +203,11 @@ const CommentForm: React.FC = () => {
                         >
                             <option value="">Elige un curso…</option>
                             {courses.map((course) => (
-                                <option key={course.id} value={course.id}>{course.title}</option>
+                                <option key={course.id} value={course.id}>{courseLabel(course)}</option>
                             ))}
                             <option value={OTHER_COURSE}>Otro / no estoy seguro</option>
                         </select>
                         <FieldError id={fieldId('course-error')} message={errors.course} />
-                    </div>
-
-                    <div>
-                        <label htmlFor={fieldId('modalidad')} className="block text-sm font-medium text-gray-700 mb-1">
-                            Modalidad <span className="text-gray-500 font-normal">(opcional)</span>
-                        </label>
-                        <select
-                            id={fieldId('modalidad')}
-                            value={form.modality}
-                            onChange={(e) => update({ modality: e.target.value })}
-                            className={`${inputBase} border-gray-200 appearance-none bg-white`}
-                        >
-                            <option value="">Sin preferencia</option>
-                            {modalityOptions.map((m) => (
-                                <option key={m} value={m}>{m}</option>
-                            ))}
-                        </select>
                     </div>
                 </div>
 

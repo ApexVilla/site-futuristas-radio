@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mic, Speech, BookA, Radio, Podcast, Tv, UserCheck, Newspaper, ArrowRight, Star, Users } from 'lucide-react';
+import { Mic, Speech, BookA, Radio, Podcast, Tv, UserCheck, Newspaper, ArrowRight, Globe, Layers } from 'lucide-react';
 import { m } from 'framer-motion';
 import { Reveal } from './Reveal';
 import { TextReveal } from './TextReveal';
@@ -7,6 +7,7 @@ import { courses } from '../data';
 import { Link } from './Router';
 import { FOCO_ESCURO } from './foco';
 import { imageProps, fallbackTo } from '../images';
+import { COURSE_MODALITY } from '../lib/site';
 
 // Card: 1/3 da largura util (~384 px) em lg, metade em md, largura total no celular.
 const CARD_SIZES = '(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw';
@@ -43,7 +44,7 @@ export const Courses: React.FC = () => {
                 />
               </h2>
               <p className="text-lg text-gray-400">
-                Programas de excelencia certificada, presenciales y online, diseñados para potenciar tus habilidades de locución, oratoria y contenidos digitales.
+                Programas de excelencia certificada, {COURSE_MODALITY}, diseñados para potenciar tus habilidades de locución, oratoria, producción para radio, periodismo y podcast.
               </p>
             </div>
           </Reveal>
@@ -54,22 +55,10 @@ export const Courses: React.FC = () => {
             <Reveal key={course.id} delay={0.1 * index} variant="fade-up" className="h-full">
               <m.div
                 whileHover={{ y: -12, transition: { duration: 0.4, ease: "easeOut" } }}
-                className={`group bg-[#1C1D21]/90 rounded-3xl shadow-[0_10px_40px_-15px_rgba(0,0,0,0.3)] hover:shadow-[0_40px_80px_-15px_rgba(128,0,32,0.4)] transition-[box-shadow,border-color] duration-500 border h-full flex flex-col overflow-hidden relative ${course.isPromo ? 'border-[#D4AF37]/60 ring-8 ring-[#D4AF37]/5 md:scale-[1.02] z-10' : 'border-white/5'}`}
+                className="group bg-[#1C1D21]/90 rounded-3xl shadow-[0_10px_40px_-15px_rgba(0,0,0,0.3)] hover:shadow-[0_40px_80px_-15px_rgba(128,0,32,0.4)] transition-[box-shadow,border-color] duration-500 border border-white/5 h-full flex flex-col overflow-hidden relative"
               >
-                {/* Promo Badge */}
-                {course.isPromo && (
-                  <div className="absolute top-0 inset-x-0 bg-gradient-to-r from-[#800020] via-[#D4AF37] to-[#800020] text-[#121316] text-[11px] font-black py-2 text-center uppercase tracking-[0.3em] shadow-lg z-30 font-semibold">
-                    Oferta Única de Temporada
-                  </div>
-                )}
-
-                {/* Popular Badge */}
-                {!course.isPromo && course.students && course.students > 800 && (
-                  <div className="absolute top-6 left-6 z-20 bg-[#D4AF37] text-[#121316] text-[11px] font-black px-4 py-2 rounded-full shadow-lg uppercase tracking-wider font-semibold">
-                    Más Solicitado
-                  </div>
-                )}
-
+                {/* Sem selos de promoção, "Más Solicitado", notas nem número de alunos:
+                    dados não confirmados pelo dono (29/10/2026). */}
                 {/* Course Image */}
                 <div className="relative h-72 overflow-hidden">
                   <img
@@ -87,15 +76,18 @@ export const Courses: React.FC = () => {
                 </div>
 
                 <div className="p-8 md:p-10 flex flex-col flex-grow">
-                  {/* text-gray-400 (já usado no site): o gray-500 a 12 px tinha contraste 3,5:1 sobre o cartão. */}
-                  <div className="flex items-center gap-6 mb-6 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400">
-                    <div className="flex items-center gap-2 text-[#D4AF37]">
-                      <Star size={16} fill="currentColor" className="text-[#D4AF37]" aria-hidden="true" />
-                      <span><span className="sr-only">Valoración: </span>{(course.rating || 5.0).toFixed(1)}</span>
-                    </div>
+                  {/* Mesma linha onde ficavam nota e alunos: agora nível (se houver) e modalidade.
+                      text-gray-400 (já usado no site): o gray-500 a 12 px tinha contraste 3,5:1 sobre o cartão. */}
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-6 text-[12px] font-black uppercase tracking-[0.2em] text-gray-400">
+                    {course.level && (
+                      <div className="flex items-center gap-2 text-[#D4AF37]">
+                        <Layers size={16} className="text-[#D4AF37]" aria-hidden="true" />
+                        <span>{course.level}</span>
+                      </div>
+                    )}
                     <div className="flex items-center gap-2">
-                      <Users size={16} className="text-[#D4AF37]" aria-hidden="true" />
-                      <span>{course.students || 100}+ alumnos</span>
+                      <Globe size={16} className="text-[#D4AF37]" aria-hidden="true" />
+                      <span>{COURSE_MODALITY}</span>
                     </div>
                   </div>
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { m } from 'framer-motion';
-import { Award, Mic, BookOpen, Briefcase, Sparkles, MapPin } from 'lucide-react';
+import { Award, Mic, BookOpen, Briefcase, Sparkles, Globe } from 'lucide-react';
 
 export const Benefits: React.FC = () => {
   const benefitsList = [
@@ -11,8 +11,8 @@ export const Benefits: React.FC = () => {
     },
     {
       icon: <Mic className="w-8 h-8 text-[#D4AF37]" aria-hidden="true" />,
-      title: 'Prácticas Reales en Cabina',
-      description: 'Entrena desde el primer día en estudios reales de grabación. Micrófonos de condensador Shure y Røde y consolas de transmisión profesional.'
+      title: 'Práctica con Corrección del Profesor',
+      description: 'Grabas tus ejercicios de lectura, dicción y locución, y el profesor los corrige para que perfecciones tu forma de hablar ante el micrófono.'
     },
     {
       icon: <BookOpen className="w-8 h-8 text-[#D4AF37]" aria-hidden="true" />,
@@ -25,9 +25,9 @@ export const Benefits: React.FC = () => {
       description: 'Acceso a castings comerciales exclusivos y bolsa de trabajo activa para agencias de publicidad nacionales e internacionales y radios locales.'
     },
     {
-      icon: <MapPin className="w-8 h-8 text-[#D4AF37]" aria-hidden="true" />,
-      title: 'Sedes y Cobertura Nacional',
-      description: 'Sedes presenciales equipadas en Caracas, Valencia, Maracay, Barquisimeto y Maracaibo, además de nuestra plataforma interactiva online.'
+      icon: <Globe className="w-8 h-8 text-[#D4AF37]" aria-hidden="true" />,
+      title: 'Clases 100% Online',
+      description: 'Estudia desde cualquier ciudad de Venezuela o de Latinoamérica: las guías, los audios del profesor y la corrección de tus prácticas llegan por vía digital.'
     },
     {
       icon: <Sparkles className="w-8 h-8 text-[#D4AF37]" aria-hidden="true" />,

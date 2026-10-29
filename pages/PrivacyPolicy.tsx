@@ -10,8 +10,8 @@ const sections: LegalSection[] = [
       <>
         <LegalP>
           El responsable del tratamiento de los datos personales relacionados con este sitio web es la Academia{' '}
-          <LegalStrong>«Futuristas de la Radio»</LegalStrong> (en adelante, «Futuristas de la Radio» o «nosotros»), con sede central
-          en La Campiña, Caracas, Venezuela.
+          <LegalStrong>«Futuristas de la Radio»</LegalStrong> (en adelante, «Futuristas de la Radio» o «nosotros»), con base en
+          Venezuela.
         </LegalP>
         <LegalP>Puedes comunicarte con nosotros por cualquiera de estos medios:</LegalP>
         <LegalList
@@ -59,7 +59,7 @@ const sections: LegalSection[] = [
         <h3 className="text-xl font-bold text-white mt-6 mb-3">b) Formulario de orientación y mensajes por WhatsApp</h3>
         <LegalP>
           En la página de inicio puedes pedir orientación o dejarnos una duda, un comentario o una sugerencia. El formulario te pide tu
-          nombre, el curso que te interesa, la modalidad que prefieres (opcional), el tipo de mensaje y el mensaje.{' '}
+          nombre, el curso que te interesa, el tipo de mensaje y el mensaje.{' '}
           <LegalStrong>El sitio no envía ni guarda esos datos</LegalStrong>: al pulsar «Enviar por WhatsApp», tu navegador abre el
           WhatsApp oficial de la academia con el texto ya escrito, para que lo revises y decidas si lo envías. Si cierras WhatsApp sin
           enviarlo, no recibimos nada. Lo mismo ocurre con los botones de inscripción, de consulta y el botón flotante de WhatsApp, que

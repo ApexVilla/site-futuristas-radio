@@ -18,12 +18,12 @@ const COURSE_CATEGORIES: Record<string, string[]> = {
   'locucion-profesional': ['locución', 'voz', 'radio'],
   'oratoria': ['oratoria', 'voz'],
   'produccion-radial': ['radio', 'locución', 'podcast'],
+  'redaccion-y-periodismo': ['radio', 'locución'],
   'podcast': ['podcast', 'radio'],
-  'comunicacion-digital': ['podcast', 'oratoria', 'radio'],
 };
 
 export const courseForPost = (post: BlogPost): Course => {
-  const slug = CATEGORY_COURSE[post.category.toLowerCase()] || 'comunicacion-digital';
+  const slug = CATEGORY_COURSE[post.category.toLowerCase()] || 'locucion-profesional';
   return courses.find(c => c.slug === slug) || courses[0];
 };
 

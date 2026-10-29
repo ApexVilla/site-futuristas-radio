@@ -22,17 +22,16 @@ const sections: LegalSection[] = [
   },
   {
     id: 'cursos',
-    title: 'Información sobre cursos, precios y promociones',
+    title: 'Información sobre cursos y precios',
     content: (
       <>
         <LegalP>
-          La información sobre los cursos (contenidos, duración, horas, modalidades, sedes, certificaciones, precios, formas de pago y
-          promociones) es orientativa y puede cambiar sin previo aviso. Los precios se muestran en dólares estadounidenses (USD) como
-          referencia.
+          La información sobre los cursos (contenidos, modalidad, certificaciones y formas de pago) es orientativa y puede cambiar sin
+          previo aviso. El sitio no publica precios: el precio de cada curso se informa por WhatsApp.
         </LegalP>
         <LegalNote>
           Antes de inscribirte, confirma por WhatsApp al <LegalLink to={buildWhatsAppUrl()}>{WHATSAPP_DISPLAY}</LegalLink> las
-          condiciones vigentes: fecha de inicio, horario, sede o modalidad, disponibilidad de cupos, precio final y forma de pago. La
+          condiciones vigentes: fecha de inicio, horario, disponibilidad de cupos, precio y forma de pago. La
           información del sitio no constituye por sí sola una oferta vinculante; la inscripción se formaliza con la confirmación de
           nuestro equipo y el pago acordado.
         </LegalNote>

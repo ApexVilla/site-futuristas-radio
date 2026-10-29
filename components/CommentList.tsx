@@ -1,5 +1,5 @@
 import React from 'react';
-import { HelpCircle, MapPin, Wallet, ShieldCheck } from 'lucide-react';
+import { HelpCircle, Globe, Wallet, ShieldCheck } from 'lucide-react';
 import { Reveal } from './Reveal';
 
 /**
@@ -18,7 +18,7 @@ export interface FaqItem {
 
 const ICONS: Record<string, React.ReactNode> = {
     inscripciones: <HelpCircle size={18} className="text-orange-500" aria-hidden="true" />,
-    sedes: <MapPin size={18} className="text-blue-500" aria-hidden="true" />,
+    modalidad: <Globe size={18} className="text-blue-500" aria-hidden="true" />,
     pagos: <Wallet size={18} className="text-yellow-500" aria-hidden="true" />,
     privacidad: <ShieldCheck size={18} className="text-blue-500" aria-hidden="true" />,
 };

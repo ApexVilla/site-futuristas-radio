@@ -12,12 +12,14 @@ import CommentsSection from '../components/CommentsSection';
 import { courses } from '../data';
 import { homeFaqs } from '../lib/faq';
 import { SITE_NAME, SITE_URL } from '../lib/site';
+import { courseName } from '../lib/courses';
 
-// Palavra-chave principal: "academia de locución en Caracas" (instituição).
-// Os cursos disputam "curso de …" e o blog as perguntas informativas, sem canibalizar.
-const pageTitle = 'Academia de Locución en Caracas';
+// Palavra-chave principal: "academia de locución online" para Venezuela e
+// Latinoamérica (instituição; aulas 100% online desde 29/10/2026). Os cursos
+// disputam "curso de … online" e o blog as perguntas informativas, sem canibalizar.
+const pageTitle = 'Academia de Locución Online en Venezuela';
 const pageDescription =
-  'Academia de locución en Caracas: cursos de locución, oratoria, radio y podcast, presenciales y online, con prácticas en cabina. Inscríbete por WhatsApp.';
+  'Academia de locución online: cursos de locución, oratoria, producción para radio, periodismo y podcast, 100% online para Venezuela y Latinoamérica.';
 
 const coursesListSchema = {
   '@type': 'ItemList',
@@ -26,7 +28,7 @@ const coursesListSchema = {
   itemListElement: courses.map((course, index) => ({
     '@type': 'ListItem',
     position: index + 1,
-    name: `Curso de ${course.title}`,
+    name: courseName(course),
     url: `${SITE_URL}/cursos/${course.slug}`,
   })),
 };
