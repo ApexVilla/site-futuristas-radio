@@ -144,3 +144,23 @@ Build do commit `ddf6270`: 106 arquivos e 16 páginas mais o 404. Evidências em
    - "excelencia certificada": `components/Courses.tsx`;
    - credenciais do diretor e "En línea ahora": `components/Director.tsx`;
    - página do Facebook.
+
+## Publicado em 29/10/2026, 02:00 CET
+
+O dono autorizou na sessão. A publicação rodou por `/root/audit-artifacts/futuristas-cursos-20261029/publicar/publicar.sh`, o mesmo modelo da publicação de 28/10.
+
+- **Ensaio antes:** numa cópia do dist e do vhost vivos, servida por um nginx descartável, publicação e rollback rodaram com 0 GET sem 200/301. O rollback voltou os dois byte a byte.
+- **Guardas:**
+  - dist vivo = os 106 arquivos da publicação de 28/10;
+  - candidato = build do main `0466a68`, com `test:build` 26/26;
+  - vhost `43115875…` → `f10093eb…` (o patch desta pasta), validado com `nginx -t`.
+- **Correção no script:** as checagens liam a página por pipe para `grep -q`. Com `pipefail`, o `curl` interrompido por SIGPIPE pode dar falha falsa em páginas grandes e disparar rollback sem motivo. Agora o corpo inteiro é lido antes do `grep`.
+- **Parada:** 0 de 402 GETs sem 200/301.
+- **Depois, pelo Cloudflare:**
+  - os 5 cursos dão 200, com os títulos novos;
+  - `/cursos/comunicacion-digital` dá 301 para `/cursos/podcast`;
+  - o sitemap não traz mais o slug removido;
+  - as páginas de curso não têm preço em USD, "presencial" nem sedes.
+- **Navegador no domínio real** (1365 e 390 px; home e os 5 cursos): 0 erro de console, 0 violação de CSP, 0 terceiros, sem overflow.
+
+**Rollback:** `ROLLBACK=1 bash /root/audit-artifacts/futuristas-cursos-20261029/publicar/publicar.sh` volta o vhost `43115875…` e o dist de 28/10 a partir de `publicar/dist-vivo-backup/`.
