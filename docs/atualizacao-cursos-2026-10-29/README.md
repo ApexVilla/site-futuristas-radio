@@ -100,14 +100,17 @@ Sem `offers`, os cursos deixam de ser elegíveis ao resultado rico "Course info"
 
 ## Validação (build `/root/audit-artifacts/futuristas-cursos-20261029/dist`)
 
-Os números finais estão no commit e na resposta da tarefa. Evidências em `/root/audit-artifacts/futuristas-cursos-20261029/`:
+Build do commit `ddf6270`: 106 arquivos e 16 páginas mais o 404. Evidências em `/root/audit-artifacts/futuristas-cursos-20261029/`:
 - `e2e/`;
 - `screenshots/`, com antes e depois em 1365 e 390 px e o `relatorio.json`;
 - `curl-301.txt`;
 - `vhost/`, com o vivo em `a/` e o candidato em `b/`.
 
-- `tsc --noEmit`, `npm run test:security`, `SECURITY_DIST=… npm run test:build`.
-- **e2e** sob a CSP de produção do teste, servido por `nginx@sha256:47928bf6…` com o vhost vivo e o patch, numa cópia: todas as rotas hidratam, 0 violação, 0 erro, e o 301 confere.
+- `tsc --noEmit` sem erro, `npm run test:security` 6/6 e `SECURITY_DIST=… npm run test:build` 26/26.
+- **e2e** sob a CSP de produção do teste, servido por `nginx@sha256:47928bf6…` com o vhost vivo e o patch, numa cópia:
+  - 19/19 rotas hidratadas em 1365 e em 390 px, 0 violação de CSP, 0 erro ou aviso de console e 9/9 fluxos;
+  - o mesmo com Trusted Types;
+  - os dois 301 conferem.
 - **Vhost:** o patch aplica limpo sobre o vivo (`43115875…` → `f10093eb…`), e `nginx -t` passa na imagem fixada.
 - **Screenshots:**
   - mesmo layout e mesmas cores;
@@ -115,7 +118,7 @@ Os números finais estão no commit e na resposta da tarefa. Evidências em `/ro
   - o bloco do preço virou o botão;
   - sem buracos;
   - o título longo do Nivel 2 deixa a primeira linha de cartões mais alta, com espaço sobrando nos cartões 1 e 3, como já acontecia antes com "Locución Profesional".
-- `grep -ri "presencial\|valencia\|maracay\|barquisimeto\|maracaibo\|campiña\|USD\|comunicacion-digital"` no dist: 0 ocorrências.
+- `grep -ri "presencial\|valencia\|maracay\|barquisimeto\|maracaibo\|campiña\|USD\|comunicacion-digital"` no dist: 0 ocorrências em texto (só bytes aleatórios em PNG/WebP antigos). "sede"/"sedes" como palavra: 0.
 
 ## Publicação (só com autorização do dono)
 
