@@ -86,7 +86,6 @@ const Footer: React.FC = () => {
                 <li><a href="/" onClick={(e) => handleNavClick(e, '/')} className={LINK_RAPIDO}>Inicio</a></li>
                 <li><a href="/#about" onClick={(e) => handleNavClick(e, '/#about')} className={LINK_RAPIDO}>Nosotros</a></li>
                 <li><a href="/#courses" onClick={(e) => handleNavClick(e, '/#courses')} className={LINK_RAPIDO}>Nuestros Cursos</a></li>
-                <li><a href="/#beneficios" onClick={(e) => handleNavClick(e, '/#beneficios')} className={LINK_RAPIDO}>Beneficios</a></li>
                 <li><a href="/blog" onClick={(e) => handleNavClick(e, '/blog')} className={`${LINK_RAPIDO} font-semibold`}>Blog Educativo</a></li>
               </ul>
             </Reveal>

@@ -3,7 +3,6 @@ import { SEO, buildFAQSchema } from '../components/SEO';
 import Hero from '../components/Hero';
 import About from '../components/About';
 import Audience from '../components/Audience';
-import { Benefits } from '../components/Benefits';
 import Courses from '../components/Courses';
 import Graduates from '../components/Graduates';
 import Director from '../components/Director';
@@ -46,7 +45,6 @@ export const Homepage: React.FC = () => {
       <Hero />
       <About />
       <Audience />
-      <Benefits />
       <Courses />
       <Graduates />
       <Director />

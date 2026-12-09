@@ -11,7 +11,6 @@ const navItems: NavItem[] = [
   { label: 'Inicio', href: '/' },
   { label: 'Nosotros', href: '/#about' },
   { label: 'Cursos', href: '/#courses' },
-  { label: 'Beneficios', href: '/#beneficios' },
   { label: 'Graduados', href: '/#graduados' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contacto', href: '/#contact' },
@@ -22,7 +21,6 @@ const navItems: NavItem[] = [
 const SECOES: Record<string, string> = {
   home: '/',
   about: '/#about',
-  beneficios: '/#beneficios',
   courses: '/#courses',
   graduados: '/#graduados',
   // Depoimentos reais (quando houver) também contam como "Graduados".
